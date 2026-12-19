@@ -1,0 +1,289 @@
+{
+  "suite": "verify_highdim_coupled_v4.py",
+  "dependencies": {
+    "numpy": "1.21.5",
+    "scipy": "scipy.sparse"
+  },
+  "status": "ALL_PASS",
+  "total_runtime_sec": 30.749,
+  "T1_highdim_shared_handle": {
+    "d": 768,
+    "n_nodes": 1200,
+    "n_intra_edges": 2400,
+    "n_tear_edges": 18,
+    "k_handle_max": 3,
+    "n_handles_naive": 18,
+    "n_handles_compressed": 2,
+    "handle_reduction_pct": 88.89,
+    "wm_cap_satisfied": true,
+    "equiv_class_sizes": [
+      14,
+      4
+    ],
+    "h1_obstruction_before": 7.9363,
+    "h1_obstruction_after": 0.0,
+    "naive_local_metric_distortion": 5.6291,
+    "surgery_local_metric_distortion": 0.0,
+    "max_zero_shot_transfer_error": 7.915110196439318e-16,
+    "negative_control_bad_merge_holonomy_fro": 7.191,
+    "negative_control_bad_merge_h1": 7.191,
+    "runtime_sec": 0.849
+  },
+  "T2_highdim_layer_b_mnar_sweep": {
+    "d": 768,
+    "n_nodes": 1200,
+    "n_sessions": 1500,
+    "k_stiff_true": 8,
+    "cluster_size": 25,
+    "layer_b_signature_zero_oracle": [
+      "obs_errors",
+      "obs_mask",
+      "k_rank"
+    ],
+    "mnar_skew_description": "item_pop~N(0,0.85^2) + sess_act~N(0,0.60^2) - 0.55*is_stiff",
+    "min_obs_frac_for_grassmann_ge_080": 0.2,
+    "max_obs_frac_below_grassmann_080": 0.1,
+    "min_obs_frac_for_rif_reduction_ge_50pct": 0.2,
+    "sweep_results": [
+      {
+        "target_obs_frac": 0.05,
+        "actual_obs_frac": 0.0501,
+        "mean_pairwise_obs": 5.0,
+        "min_pairwise_obs": 0,
+        "frac_pairs_lt5": 0.6578,
+        "grassmann_overlap_node_space": 0.0704,
+        "chordal_dist_node_space": 2.727,
+        "mean_principal_angle_deg": 77.24,
+        "max_principal_angle_deg": 89.81,
+        "grassmann_overlap_d768": 0.2936,
+        "rif_reduction_pct": 11.99,
+        "plasticity_retention_pct": 97.75,
+        "pos_edge_rate": 0.0056,
+        "noise_control_detrended_edge_rate": 0.0048
+      },
+      {
+        "target_obs_frac": 0.1,
+        "actual_obs_frac": 0.1,
+        "mean_pairwise_obs": 18.8,
+        "min_pairwise_obs": 0,
+        "frac_pairs_lt5": 0.2138,
+        "grassmann_overlap_node_space": 0.2847,
+        "chordal_dist_node_space": 2.3922,
+        "mean_principal_angle_deg": 59.65,
+        "max_principal_angle_deg": 83.07,
+        "grassmann_overlap_d768": 0.633,
+        "rif_reduction_pct": 29.98,
+        "plasticity_retention_pct": 96.53,
+        "pos_edge_rate": 0.0045,
+        "noise_control_detrended_edge_rate": 0.0036
+      },
+      {
+        "target_obs_frac": 0.2,
+        "actual_obs_frac": 0.2,
+        "mean_pairwise_obs": 70.4,
+        "min_pairwise_obs": 0,
+        "frac_pairs_lt5": 0.0137,
+        "grassmann_overlap_node_space": 0.8126,
+        "chordal_dist_node_space": 1.2245,
+        "mean_principal_angle_deg": 25.28,
+        "max_principal_angle_deg": 34.1,
+        "grassmann_overlap_d768": 0.8945,
+        "rif_reduction_pct": 93.6,
+        "plasticity_retention_pct": 84.82,
+        "pos_edge_rate": 0.0037,
+        "noise_control_detrended_edge_rate": 0.0017
+      },
+      {
+        "target_obs_frac": 0.35,
+        "actual_obs_frac": 0.3501,
+        "mean_pairwise_obs": 202.3,
+        "min_pairwise_obs": 1,
+        "frac_pairs_lt5": 0.0001,
+        "grassmann_overlap_node_space": 0.9593,
+        "chordal_dist_node_space": 0.5707,
+        "mean_principal_angle_deg": 11.2,
+        "max_principal_angle_deg": 18.44,
+        "grassmann_overlap_d768": 0.9106,
+        "rif_reduction_pct": 99.87,
+        "plasticity_retention_pct": 80.12,
+        "pos_edge_rate": 0.0041,
+        "noise_control_detrended_edge_rate": 0.0011
+      },
+      {
+        "target_obs_frac": 0.5,
+        "actual_obs_frac": 0.5,
+        "mean_pairwise_obs": 396.7,
+        "min_pairwise_obs": 10,
+        "frac_pairs_lt5": 0.0,
+        "grassmann_overlap_node_space": 0.9935,
+        "chordal_dist_node_space": 0.2278,
+        "mean_principal_angle_deg": 4.53,
+        "max_principal_angle_deg": 5.89,
+        "grassmann_overlap_d768": 0.9137,
+        "rif_reduction_pct": 99.93,
+        "plasticity_retention_pct": 80.76,
+        "pos_edge_rate": 0.0044,
+        "noise_control_detrended_edge_rate": 0.0008
+      },
+      {
+        "target_obs_frac": 0.8,
+        "actual_obs_frac": 0.8003,
+        "mean_pairwise_obs": 970.9,
+        "min_pairwise_obs": 139,
+        "frac_pairs_lt5": 0.0,
+        "grassmann_overlap_node_space": 0.9987,
+        "chordal_dist_node_space": 0.1029,
+        "mean_principal_angle_deg": 2.06,
+        "max_principal_angle_deg": 2.67,
+        "grassmann_overlap_d768": 0.9142,
+        "rif_reduction_pct": 100.0,
+        "plasticity_retention_pct": 80.06,
+        "pos_edge_rate": 0.0043,
+        "noise_control_detrended_edge_rate": 0.0008
+      },
+      {
+        "target_obs_frac": 1.0,
+        "actual_obs_frac": 1.0,
+        "mean_pairwise_obs": 1500.0,
+        "min_pairwise_obs": 1500,
+        "frac_pairs_lt5": 0.0,
+        "grassmann_overlap_node_space": 0.9992,
+        "chordal_dist_node_space": 0.0779,
+        "mean_principal_angle_deg": 1.57,
+        "max_principal_angle_deg": 1.76,
+        "grassmann_overlap_d768": 0.9142,
+        "rif_reduction_pct": 100.0,
+        "plasticity_retention_pct": 80.04,
+        "pos_edge_rate": 0.0043,
+        "noise_control_detrended_edge_rate": 0.0008
+      }
+    ],
+    "runtime_sec": 29.695
+  },
+  "T3_coupled_optimal_steps": {
+    "transfer_path_L": 4.0,
+    "n_trials_per_N": 1000,
+    "n_opt_analytical": 4,
+    "n_opt_sim_cost": 4,
+    "n_opt_sim_lure_safe_efficiency": 3,
+    "t_switch_sweep": {
+      "t_switch_1.5s": {
+        "c_switch": 0.75,
+        "n_continuous_opt": 4.6188,
+        "n_discrete_opt": 5,
+        "j_opt": 6.95
+      },
+      "t_switch_2.0s": {
+        "c_switch": 1.0,
+        "n_continuous_opt": 4.0,
+        "n_discrete_opt": 4,
+        "j_opt": 8.0
+      },
+      "t_switch_2.5s": {
+        "c_switch": 1.25,
+        "n_continuous_opt": 3.5777,
+        "n_discrete_opt": 4,
+        "j_opt": 9.0
+      }
+    },
+    "sde_results": [
+      {
+        "N": 1,
+        "mean_w_diss": 11.2033,
+        "target_acc": 0.778,
+        "lure_rate": 0.222,
+        "total_time_s": 26.0,
+        "lure_safe_efficiency": 0.02328,
+        "sim_total_cost": 11.9233
+      },
+      {
+        "N": 2,
+        "mean_w_diss": 5.5986,
+        "target_acc": 0.861,
+        "lure_rate": 0.139,
+        "total_time_s": 28.0,
+        "lure_safe_efficiency": 0.026476,
+        "sim_total_cost": 7.0386
+      },
+      {
+        "N": 3,
+        "mean_w_diss": 3.7704,
+        "target_acc": 0.921,
+        "lure_rate": 0.079,
+        "total_time_s": 30.0,
+        "lure_safe_efficiency": 0.028275,
+        "sim_total_cost": 5.9304
+      },
+      {
+        "N": 4,
+        "mean_w_diss": 2.9069,
+        "target_acc": 0.936,
+        "lure_rate": 0.064,
+        "total_time_s": 32.0,
+        "lure_safe_efficiency": 0.027378,
+        "sim_total_cost": 5.7869
+      },
+      {
+        "N": 5,
+        "mean_w_diss": 2.4775,
+        "target_acc": 0.978,
+        "lure_rate": 0.022,
+        "total_time_s": 34.0,
+        "lure_safe_efficiency": 0.028132,
+        "sim_total_cost": 6.0775
+      },
+      {
+        "N": 8,
+        "mean_w_diss": 1.9261,
+        "target_acc": 0.986,
+        "lure_rate": 0.014,
+        "total_time_s": 40.0,
+        "lure_safe_efficiency": 0.024305,
+        "sim_total_cost": 7.6861
+      },
+      {
+        "N": 12,
+        "mean_w_diss": 1.6844,
+        "target_acc": 0.988,
+        "lure_rate": 0.012,
+        "total_time_s": 48.0,
+        "lure_safe_efficiency": 0.020336,
+        "sim_total_cost": 10.3244
+      },
+      {
+        "N": 20,
+        "mean_w_diss": 1.5676,
+        "target_acc": 0.998,
+        "lure_rate": 0.002,
+        "total_time_s": 64.0,
+        "lure_safe_efficiency": 0.015563,
+        "sim_total_cost": 15.9676
+      }
+    ],
+    "runtime_sec": 0.189
+  },
+  "T4_highdim_escape_valve": {
+    "d": 768,
+    "phase1_false_triggers": 0,
+    "phase1_5_low_conf_false_triggers": 0,
+    "phase1_ir_protection_pct": 98.87,
+    "phase1_drift_ev": 0.00472,
+    "phase2_trigger_episode": 3,
+    "phase2_std_rg_frozen_err": 1.34572,
+    "phase2_escape_valve_err": 0.00885,
+    "phase3_promoted_to_ir": true,
+    "phase3_exception_cleared": true,
+    "phase3_escape_valve_err": 0.00614,
+    "runtime_sec": 0.006
+  },
+  "coupled_checks": {
+    "t1_handles_within_wm_cap": true,
+    "t1_h1_annihilated": true,
+    "t1_transfer_exact": true,
+    "t2_zero_oracle_signature": true,
+    "t2_full_obs_grassmann_high": true,
+    "t2_breakdown_threshold_identified": true,
+    "t3_finite_optimal_n_star": true,
+    "t4_escape_valve_verified": true
+  }
+}
