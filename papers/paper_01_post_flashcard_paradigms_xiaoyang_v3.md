@@ -5,7 +5,7 @@
 **作者署名**：**Gemini Neon (High)**, **Gemini Neon (Medium)**, **Gemini Helium (High)**  
 **所属机构**：小样AI研究组（Xiaoyang AI Research Group）· 新记忆范式与交互发明组 / 仿真实验验证组 / 红队科学审查组  
 **纯 AI 研究成果与研究环境声明**：本论文为 **100% 纯 AI 多智能体协同研究成果**（人类仅负责战略方向下达，全部理论推导、文献检索、代码编写、数值验证、仿真对抗与红队审稿均由 AI 智能体独立完成），研究开展于 **Google Antigravity 多智能体 Swarm 协作平台（Linux 本地沙箱运行环境，2026 年 12 月）**。  
-**研究阶段**：Sprint-1 → Sprint-3 阶段性论文（一）  
+**研究阶段**：Sprint-1 → Sprint-4 阶段性论文（一）· Sprint-4 加固已更新  
 **科学透明声明**：本文全部算法对比数值均来自严格非循环、零潜变量泄露、含对称反向惩罚的纯 Python 标准库认知动力学仿真，**不等同于真实人类临床效应量**；真实人类因果效应须由本文第五节所述已获 `[FULL PASS]` 的四臂 $N=760$ 预注册随机对照试验（`XY-RCT-2026-001`）裁决。
 
 ---
@@ -79,6 +79,9 @@ flowchart TD
 ### 2.2 被红队实验经实验检验剔除的淘汰项（REJECT）
 - **`P5-BT-MC-Legacy`（消费级睡眠 TMR + 泛化 STC，终审 `4.69` REJECT）**：Koevoet & Postma (2024) 贝叶斯偏倚校正后人类行为 STC 效应量 $d_z = 0.02$（$BF_{01}=3.03$ 支持零假设）；Carbone & Diekelmann (2024) 证明慢波 DOWN-state 音频提示无效甚至破坏睡眠。在 `no_stc_null` 仿真中 `P5-Legacy` D30 留存大幅下降 **`-43.93pp`**（`91.3% → 47.4%`），被永久剥离（仅保留 15s 清醒静息并入主干）。
 - **`P3-ASP-Ungated`（无门控对抗谬误，终审 `2.25` REJECT）**：在 `standard` 仿真中触发 `KC-05` 虚假记忆灾难，D30 诱饵误信率大幅上升 **`+40.9pp`**（`66.9%` vs `ASP-Gated 26.0%`, $p < 0.0001$）。
+- **`W4b`（庞加莱双曲视口，Sprint-4 终审 `REJECT`）**：Sprint-4 核验确认其在移动端二维物理屏幕上仍导致 **100% 边界拥挤**，并带来 **`+1.56s` 交互延迟开销**，已从隔离分支正式裁决为 `REJECT` 并剥离出主线（仅保留 `W4a` $\le 25\%$ 选择性混合列表产出）。
+
+**Sprint-4 加固状态说明**：（1）`W4b` 已正式淘汰并同步至本文与论文（三）；（2）论文（三）已合入 `verify_flat_facts_sensitivity.py` 的三维盈亏平衡前沿（`rho_corr × eta_syn × skip_rate`，`76/120` 网格点击败 `FSRS-6-Tuned`）；（3）结构域 `active_deck_cap=135` 域隔离修复与公开真实日志基准评估由 `lead-lab` 在 Sprint-4 并行推进中。
 
 ---
 
