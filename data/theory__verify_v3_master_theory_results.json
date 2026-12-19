@@ -1,0 +1,266 @@
+{
+  "spec_id": "XY-REV-2026-003",
+  "suite": "verify_v3_master_theory.py",
+  "status": "ALL_PASS",
+  "T1_shared_handle_compression": {
+    "k_handle_max": 3,
+    "num_tear_edges": 5,
+    "n_handles_naive": 5,
+    "wm_fragmentation_naive": true,
+    "n_handles_compressed": 2,
+    "wm_cap_satisfied": true,
+    "handle_reduction_pct": 60.0,
+    "equiv_class_sizes": [
+      4,
+      1
+    ],
+    "dim_h0_before": 0,
+    "dim_h0_after": 2,
+    "lambda_min_before": 0.4084336740003947,
+    "lambda_min_after": 1.6161924420542877e-16,
+    "h1_obstruction_before": 0.9981889845449554,
+    "h1_obstruction_after": 0.0,
+    "naive_local_metric_distortion": 0.2684500582284106,
+    "surgery_local_metric_distortion": 0.0,
+    "max_zero_shot_transfer_error": 2.220446049250313e-16,
+    "negative_control_bad_merge_dim_h0": 0,
+    "negative_control_bad_merge_lambda_min": 0.01282562070301053,
+    "negative_control_bad_merge_h1": 1.1136371346001004,
+    "negative_control_bad_merge_coord_drift": 3.0366337190200072,
+    "negative_control_bad_merge_local_distortion": 0.29827081893269414
+  },
+  "T2_layer_a_vs_layer_b": {
+    "n_learners": 900,
+    "dim_total": 12,
+    "dim_stiff_true": 4,
+    "layer_b_signature_zero_oracle": [
+      "public_error_log",
+      "nmph_coactivation"
+    ],
+    "layer_a_exact_rif_reduction_pct": 100.0,
+    "layer_a_exact_plasticity_pct": 82.0,
+    "layer_a_tikhonov_rif_reduction_pct": 99.4,
+    "layer_a_tikhonov_plasticity_pct": 83.56,
+    "layer_b_stiff_rank_recovered": 4,
+    "layer_b_stiff_items_recovered": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "layer_b_pos_edges": 2,
+    "layer_b_subspace_overlap": 1.0,
+    "layer_b_nmph_beta_eff": 0.9736,
+    "layer_b_tau_mp": 0.02083,
+    "layer_b_rif_reduction_pct": 99.997,
+    "layer_b_plasticity_pct": 82.027,
+    "layer_b_pc1_ablation_rif_reduction_pct": 7.733,
+    "layer_b_pc1_ablation_plasticity_pct": 50.607,
+    "rif_kl_sgd": 0.015256,
+    "rif_kl_layer_a_exact": 0.0,
+    "rif_kl_layer_b_proxy": 0.0,
+    "contaminated_raw_edge_rate": 1.0,
+    "noise_control_raw_edge_rate": 1.0,
+    "noise_control_detrended_edge_rate": 0.0,
+    "noise_control_twosided_bias_corr_rate": 0.0
+  },
+  "T3_optimal_human_steps": {
+    "k": 2.0,
+    "L": 4.0,
+    "w_diss_1step": 16.0,
+    "t_switch_nominal_s": 2.0,
+    "alpha_time": 0.5,
+    "n_opt_analytical": 4,
+    "naive_zero_switch_best_in_grid": 20,
+    "w2_speed_limit_bound": 4.0,
+    "w_geodesic": 4.0,
+    "t_switch_sweep": {
+      "t_switch_1.5s": {
+        "c_switch": 0.75,
+        "n_continuous_opt": 4.6188,
+        "n_discrete_opt": 5,
+        "j_opt": 6.95
+      },
+      "t_switch_2.0s": {
+        "c_switch": 1.0,
+        "n_continuous_opt": 4.0,
+        "n_discrete_opt": 4,
+        "j_opt": 8.0
+      },
+      "t_switch_2.5s": {
+        "c_switch": 1.25,
+        "n_continuous_opt": 3.5777,
+        "n_discrete_opt": 4,
+        "j_opt": 9.0
+      }
+    },
+    "analytical_curve": [
+      {
+        "N": 1,
+        "J_with_switch": 17.0,
+        "J_naive_zero_switch": 16.0
+      },
+      {
+        "N": 2,
+        "J_with_switch": 10.0,
+        "J_naive_zero_switch": 8.0
+      },
+      {
+        "N": 3,
+        "J_with_switch": 8.3333,
+        "J_naive_zero_switch": 5.3333
+      },
+      {
+        "N": 4,
+        "J_with_switch": 8.0,
+        "J_naive_zero_switch": 4.0
+      },
+      {
+        "N": 5,
+        "J_with_switch": 8.2,
+        "J_naive_zero_switch": 3.2
+      },
+      {
+        "N": 8,
+        "J_with_switch": 10.0,
+        "J_naive_zero_switch": 2.0
+      },
+      {
+        "N": 12,
+        "J_with_switch": 13.3333,
+        "J_naive_zero_switch": 1.3333
+      },
+      {
+        "N": 20,
+        "J_with_switch": 20.8,
+        "J_naive_zero_switch": 0.8
+      }
+    ],
+    "n_opt_sim_cost": 4,
+    "n_opt_sim_lure_safe_efficiency": 3,
+    "sde_results": [
+      {
+        "N": 1,
+        "mean_w_diss": 11.2324,
+        "target_acc": 0.7833,
+        "lure_rate": 0.2167,
+        "total_time_s": 26.0,
+        "lure_safe_recall": 0.6136,
+        "lure_safe_efficiency": 0.0236,
+        "raw_efficiency": 0.030128,
+        "sim_total_cost": 11.9524
+      },
+      {
+        "N": 2,
+        "mean_w_diss": 5.5556,
+        "target_acc": 0.8483,
+        "lure_rate": 0.1517,
+        "total_time_s": 28.0,
+        "lure_safe_recall": 0.7197,
+        "lure_safe_efficiency": 0.025702,
+        "raw_efficiency": 0.030298,
+        "sim_total_cost": 6.9956
+      },
+      {
+        "N": 3,
+        "mean_w_diss": 3.78,
+        "target_acc": 0.9233,
+        "lure_rate": 0.0767,
+        "total_time_s": 30.0,
+        "lure_safe_recall": 0.8525,
+        "lure_safe_efficiency": 0.028418,
+        "raw_efficiency": 0.030778,
+        "sim_total_cost": 5.94
+      },
+      {
+        "N": 4,
+        "mean_w_diss": 2.9202,
+        "target_acc": 0.945,
+        "lure_rate": 0.055,
+        "total_time_s": 32.0,
+        "lure_safe_recall": 0.893,
+        "lure_safe_efficiency": 0.027907,
+        "raw_efficiency": 0.029531,
+        "sim_total_cost": 5.8002
+      },
+      {
+        "N": 5,
+        "mean_w_diss": 2.5167,
+        "target_acc": 0.9733,
+        "lure_rate": 0.0267,
+        "total_time_s": 34.0,
+        "lure_safe_recall": 0.9474,
+        "lure_safe_efficiency": 0.027864,
+        "raw_efficiency": 0.028627,
+        "sim_total_cost": 6.1167
+      },
+      {
+        "N": 8,
+        "mean_w_diss": 1.9367,
+        "target_acc": 0.985,
+        "lure_rate": 0.015,
+        "total_time_s": 40.0,
+        "lure_safe_recall": 0.9702,
+        "lure_safe_efficiency": 0.024256,
+        "raw_efficiency": 0.024625,
+        "sim_total_cost": 7.6967
+      },
+      {
+        "N": 12,
+        "mean_w_diss": 1.6889,
+        "target_acc": 0.9883,
+        "lure_rate": 0.01,
+        "total_time_s": 48.0,
+        "lure_safe_recall": 0.9784,
+        "lure_safe_efficiency": 0.020384,
+        "raw_efficiency": 0.02059,
+        "sim_total_cost": 10.3289
+      },
+      {
+        "N": 20,
+        "mean_w_diss": 1.5569,
+        "target_acc": 0.9967,
+        "lure_rate": 0.0033,
+        "total_time_s": 64.0,
+        "lure_safe_recall": 0.9933,
+        "lure_safe_efficiency": 0.015521,
+        "raw_efficiency": 0.015573,
+        "sim_total_cost": 15.9569
+      }
+    ]
+  },
+  "T4_escape_valve_rg": {
+    "streak_requirement": 3,
+    "confidence_threshold": 0.75,
+    "residual_threshold": 0.35,
+    "phase1_false_triggers": 0,
+    "phase1_5_low_conf_false_triggers": 0,
+    "phase1_drift_flat": 0.43791,
+    "phase1_drift_std_rg": 0.00717,
+    "phase1_drift_escape_valve_rg": 0.00717,
+    "phase1_ir_protection_pct": 98.362,
+    "uv_plasticity_acc_pct": 99.476,
+    "phase2_trigger_episode": 3,
+    "phase2_std_rg_frozen_err": 1.34637,
+    "phase2_escape_valve_err": 0.0133,
+    "phase3_promoted_to_ir": true,
+    "phase3_exception_cleared": true,
+    "phase3_std_rg_err": 0.31266,
+    "phase3_escape_valve_err": 0.01048
+  },
+  "T5_end_to_end_coupling": {
+    "all_coupled_checks_passed": true,
+    "checks": {
+      "t1_handles_within_wm_cap": true,
+      "t1_cohomology_annihilated": true,
+      "t1_metric_preserved": true,
+      "t2_layer_b_zero_oracle": true,
+      "t2_layer_b_rif_and_plasticity": true,
+      "t2_fatigue_noise_safe": true,
+      "t3_finite_optimal_n_star": true,
+      "t4_ir_protected_p1": true,
+      "t4_escape_valve_p2_p3": true
+    },
+    "pipeline_summary": "T1(5->2 handles, H1=0.0e+00) -> T2(LayerB RIF-100.0%, plast 82.0%) -> T3(N*=3 steps) -> T4(P1 prot 98.4%, P2 err 0.0133, P3 promoted=True)"
+  }
+}

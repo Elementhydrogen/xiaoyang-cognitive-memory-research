@@ -1,0 +1,208 @@
+{
+  "scan": {
+    "scanned_files": 57,
+    "legacy_violations": [],
+    "red_pseudoscience_hits": [],
+    "latent_leak_hits": [],
+    "trap_coverage": {
+      "TRAP-S2-01_pretest_flat_boundary": [
+        "paradigm/BUDGET_DILUTION_ABLATION_V25.md",
+        "paradigm/LIVE_ROUTER_BASELINE_V2.md",
+        "paradigm/SPRINT2_XIAOYANG_V2_UNIFIED_SPEC.md",
+        "paradigm/V20_VS_V25_AB_REPORT.md",
+        "paradigm/ablate_budget_dilution_v25.py",
+        "paradigm/budget_dilution_ablation_v25.json",
+        "paradigm/flat_branch_v25_plugin.py",
+        "paradigm/live_router_baseline_v2.json",
+        "paradigm/paradigm_v2_router.py",
+        "paradigm/run_live_router_baseline.py",
+        "paradigm/run_v20_vs_v25_ab_benchmark.py",
+        "paradigm/test_paradigm_v2_router.py",
+        "paradigm/test_sprint2_trap_defenses_and_adapter.py",
+        "paradigm/v20_vs_v25_ab_results.json",
+        "theory/flat_branch_nmph_bridge.md",
+        "lab/LAB_CHARTER_V2.md",
+        "lab/LAB_SPRINT1_SUMMARY.md",
+        "lab/experiments/BENCHMARK_REPORT_V2.md",
+        "lab/experiments/benchmark_results_v2.json",
+        "lab/experiments/paradigms.py",
+        "lab/experiments/run_experiments.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/mechanisms.py",
+        "lab/neuro_sim/schema_graph.py",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "lab/neuro_sim/test_vib_schema_discovery.py",
+        "lab/neuro_sim/vib_schema_discovery.py",
+        "lab/neuro_sim/world.py",
+        "reviewed/adversarial_ecology_stress_vib_approved.md",
+        "reviewed/flat_arbitrary_facts_approved.md"
+      ],
+      "TRAP-S2-02_selective_contrast_cap": [
+        "paradigm/01_reconsolidation_and_generative_paradigms.md",
+        "paradigm/HUMAN_RCT_FALSIFICATION_PROTOCOL.md",
+        "paradigm/NEURO_SIM_V25_HOOK_CONTRACT.md",
+        "paradigm/SPRINT1_PARADIGM_PROPOSALS_SYNTHESIS.md",
+        "paradigm/SPRINT2_XIAOYANG_V2_UNIFIED_SPEC.md",
+        "paradigm/V20_VS_V25_AB_REPORT.md",
+        "paradigm/flat_branch_v25_plugin.py",
+        "paradigm/paradigm_v2_router.py",
+        "paradigm/run_v20_vs_v25_ab_benchmark.py",
+        "paradigm/test_paradigm_v2_router.py",
+        "paradigm/test_sprint2_trap_defenses_and_adapter.py",
+        "theory/verify_unified_pser_cmtf_asp.py",
+        "lab/experiments/paradigms.py",
+        "reviewed/flat_arbitrary_facts_approved.md"
+      ],
+      "TRAP-S2-03_rif_sibling_protection": [
+        "paradigm/01_reconsolidation_and_generative_paradigms.md",
+        "paradigm/HUMAN_RCT_FALSIFICATION_PROTOCOL.md",
+        "paradigm/V20_VS_V25_AB_REPORT.md",
+        "paradigm/lab_sim_adapter.py",
+        "paradigm/paradigm_v2_router.py",
+        "paradigm/run_v20_vs_v25_ab_benchmark.py",
+        "paradigm/stress_test_router_v2.py",
+        "paradigm/test_paradigm_v2_router.py",
+        "paradigm/test_sprint2_trap_defenses_and_adapter.py",
+        "theory/THEORY_SPRINT1_SYNTHESIS.md",
+        "theory/cls_stc_schema_dynamics.md",
+        "theory/flat_branch_nmph_bridge.md",
+        "theory/reconsolidation_pe_dynamics.md",
+        "theory/stability_plasticity_bounds.md",
+        "theory/unified_pser_cmtf_asp.md",
+        "theory/verify_cls_stc.py",
+        "theory/verify_flat_branch_nmph.py",
+        "theory/verify_flat_branch_nmph_results.json",
+        "theory/verify_reconsolidation.py",
+        "theory/verify_stability_plasticity.py",
+        "theory/verify_stability_plasticity_results.json",
+        "theory/verify_unified_pser_cmtf_asp.py",
+        "lab/LAB_SPRINT1_SUMMARY.md",
+        "lab/experiments/BENCHMARK_REPORT_V2.md",
+        "lab/experiments/run_experiments.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "lab/neuro_sim/test_vib_schema_discovery.py",
+        "reviewed/adversarial_ecology_stress_vib_approved.md",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "reviewed/stability_plasticity_tear_approved.md"
+      ],
+      "TRAP-S2-04_blocked_first_interleaved_later": [
+        "paradigm/HUMAN_RCT_FALSIFICATION_PROTOCOL.md",
+        "paradigm/paradigm_v2_router.py",
+        "paradigm/test_sprint2_trap_defenses_and_adapter.py",
+        "theory/flat_branch_nmph_bridge.md",
+        "theory/verify_flat_branch_nmph.py",
+        "reviewed/adversarial_ecology_stress_vib_approved.md",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "reviewed/stability_plasticity_tear_approved.md"
+      ],
+      "TRAP-S2-05_nmph_non_monotonic": [
+        "paradigm/HUMAN_RCT_FALSIFICATION_PROTOCOL.md",
+        "paradigm/NEURO_SIM_V25_HOOK_CONTRACT.md",
+        "paradigm/flat_branch_v25_plugin.py",
+        "theory/flat_branch_nmph_bridge.md",
+        "theory/verify_flat_branch_nmph.py",
+        "theory/verify_flat_branch_nmph_results.json",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "reviewed/stability_plasticity_tear_approved.md"
+      ],
+      "TRAP-S2-06_internal_belief_repulsion": [
+        "paradigm/NEURO_SIM_V25_HOOK_CONTRACT.md",
+        "paradigm/flat_branch_v25_plugin.py",
+        "theory/flat_branch_nmph_bridge.md",
+        "theory/verify_flat_branch_nmph.py",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "reviewed/stability_plasticity_tear_approved.md"
+      ],
+      "TRAP-S2-07_rest_time_tax": [
+        "paradigm/00_paradigm_manifesto_and_architecture.md",
+        "paradigm/01_reconsolidation_and_generative_paradigms.md",
+        "paradigm/HUMAN_RCT_FALSIFICATION_PROTOCOL.md",
+        "paradigm/SPRINT1_PARADIGM_PROPOSALS_SYNTHESIS.md",
+        "paradigm/SPRINT2_XIAOYANG_V2_UNIFIED_SPEC.md",
+        "paradigm/ablate_budget_dilution_v25.py",
+        "paradigm/lab_sim_adapter.py",
+        "paradigm/paradigm_v2_router.py",
+        "paradigm/run_live_router_baseline.py",
+        "paradigm/test_paradigm_v2_router.py",
+        "paradigm/test_sprint2_trap_defenses_and_adapter.py",
+        "theory/THEORY_SPRINT1_SYNTHESIS.md",
+        "lab/LAB_CHARTER_V2.md",
+        "lab/LAB_SPRINT1_SUMMARY.md",
+        "lab/experiments/BENCHMARK_REPORT_V2.md",
+        "lab/experiments/baselines.py",
+        "lab/experiments/paradigms.py",
+        "lab/experiments/run_experiments.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/mechanisms.py",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "lab/neuro_sim/world.py"
+      ],
+      "TRAP-S2-08_no_stc_null_and_rodent_label": [
+        "paradigm/LIVE_ROUTER_BASELINE_V2.md",
+        "paradigm/SPRINT2_XIAOYANG_V2_UNIFIED_SPEC.md",
+        "paradigm/V20_VS_V25_AB_REPORT.md",
+        "paradigm/live_router_baseline_v2.json",
+        "paradigm/run_live_router_baseline.py",
+        "paradigm/run_v20_vs_v25_ab_benchmark.py",
+        "paradigm/v20_vs_v25_ab_results.json",
+        "theory/THEORY_SPRINT1_SYNTHESIS.md",
+        "theory/cls_stc_schema_dynamics.md",
+        "theory/unified_pser_cmtf_asp.md",
+        "theory/verify_cls_stc.py",
+        "theory/verify_cls_stc_results.json",
+        "lab/LAB_CHARTER_V2.md",
+        "lab/LAB_SPRINT1_SUMMARY.md",
+        "lab/experiments/BENCHMARK_REPORT_V2.md",
+        "lab/experiments/benchmark_results_v2.json",
+        "lab/experiments/paradigms.py",
+        "lab/experiments/run_experiments.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/mechanisms.py",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "reviewed/flat_arbitrary_facts_approved.md"
+      ],
+      "XYREV001_W1_corr_failure_discount": [
+        "paradigm/NEURO_SIM_V25_HOOK_CONTRACT.md",
+        "paradigm/flat_branch_v25_plugin.py",
+        "theory/verify_flat_branch_nmph.py",
+        "reviewed/flat_arbitrary_facts_approved.md"
+      ],
+      "XYREV001_W4b_poincare_isolation": [
+        "reviewed/flat_arbitrary_facts_approved.md"
+      ],
+      "XYREV002_PW1_non_destructive_pairing": [
+        "reviewed/adversarial_ecology_stress_vib_approved.md"
+      ],
+      "XYREV002_PW2_fatigue_interlock_zero": [
+        "reviewed/adversarial_ecology_stress_vib_approved.md"
+      ],
+      "XYREV002_PW3_rank1_common_mode_detrend": [
+        "lab/neuro_sim/test_vib_schema_discovery.py",
+        "lab/neuro_sim/vib_schema_discovery.py",
+        "reviewed/adversarial_ecology_stress_vib_approved.md"
+      ]
+    }
+  },
+  "benchmark": {
+    "status": "OK",
+    "file": "lab/experiments/benchmark_results_v2.json",
+    "is_v2": true,
+    "regimes_found": [
+      "standard",
+      "high_interference",
+      "no_stc_null",
+      "flat_arbitrary_facts"
+    ],
+    "baseline_separation_check": {
+      "Anki-SM2_D90": null,
+      "FSRS-6_D90": null,
+      "FSRS-6-Tuned_D90": null,
+      "diverged": false
+    },
+    "sprint2_gates": {
+      "has_no_stc_null": true,
+      "has_flat_arbitrary_facts": true
+    }
+  }
+}

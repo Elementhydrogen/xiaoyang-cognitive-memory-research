@@ -1,0 +1,161 @@
+{
+  "theorem_1_blocked_to_interleaved": {
+    "P_c_interleaved_ss": 0.1429,
+    "Omega_interleaved_ss": 0.96,
+    "P_c_blocked_8": 0.8999,
+    "Omega_blocked_8": 0.1051,
+    "sim_interleaved_omega": 0.9587,
+    "sim_blocked_omega": 0.2688,
+    "R_0_star_unrelated_J0": 1.29,
+    "J_crit_high_WMC": 0.0727,
+    "transitions_J0.80": {
+      "high_WMC": {
+        "wmc": 1.0,
+        "tau_cont": 3.758,
+        "tau_trial": 4,
+        "P_c_at_tau": 0.6608,
+        "R_0_at_tau": 0.5424,
+        "R_0_star_at_tau": 0.5424
+      },
+      "mid_WMC": {
+        "wmc": 0.6,
+        "tau_cont": 4.482,
+        "tau_trial": 5,
+        "P_c_at_tau": 0.7246,
+        "R_0_at_tau": 0.5984,
+        "R_0_star_at_tau": 0.5984
+      },
+      "low_WMC": {
+        "wmc": 0.35,
+        "tau_cont": 5.827,
+        "tau_trial": 6,
+        "P_c_at_tau": 0.8129,
+        "R_0_at_tau": 0.6847,
+        "R_0_star_at_tau": 0.6847
+      }
+    }
+  },
+  "theorem_2_w1_correlated_simplex": {
+    "p_base": 0.5,
+    "kappa_crit": 0.375,
+    "p_rif_sibling": 0.4369,
+    "R_open_mean_direct": 0.4684,
+    "R_open_all3_indep": 0.3851,
+    "by_rho": {
+      "0.00": {
+        "BB_R_any": 0.875,
+        "BB_R_reach": 0.625,
+        "BB_margin_vs_iso_pp": 12.5,
+        "BB_margin_vs_open_direct_pp": 15.66,
+        "BB_margin_vs_open_all3_pp": 23.99,
+        "GC_rho_z": 0.0,
+        "GC_R_any": 0.875,
+        "GC_R_reach": 0.625,
+        "GC_margin_vs_iso_pp": 12.5
+      },
+      "0.20": {
+        "BB_R_any": 0.8,
+        "BB_R_reach": 0.6,
+        "BB_margin_vs_iso_pp": 10.0,
+        "BB_margin_vs_open_direct_pp": 13.16,
+        "BB_margin_vs_open_all3_pp": 21.49,
+        "GC_rho_z": 0.309,
+        "GC_R_any": 0.8,
+        "GC_R_reach": 0.6,
+        "GC_margin_vs_iso_pp": 10.0
+      },
+      "0.35": {
+        "BB_R_any": 0.7438,
+        "BB_R_reach": 0.5813,
+        "BB_margin_vs_iso_pp": 8.12,
+        "BB_margin_vs_open_direct_pp": 11.28,
+        "BB_margin_vs_open_all3_pp": 19.62,
+        "GC_rho_z": 0.5225,
+        "GC_R_any": 0.7437,
+        "GC_R_reach": 0.5812,
+        "GC_margin_vs_iso_pp": 8.12
+      },
+      "0.50": {
+        "BB_R_any": 0.6875,
+        "BB_R_reach": 0.5625,
+        "BB_margin_vs_iso_pp": 6.25,
+        "BB_margin_vs_open_direct_pp": 9.41,
+        "BB_margin_vs_open_all3_pp": 17.74,
+        "GC_rho_z": 0.7071,
+        "GC_R_any": 0.6875,
+        "GC_R_reach": 0.5625,
+        "GC_margin_vs_iso_pp": 6.25
+      }
+    },
+    "asymmetric_rho05": {
+      "p=0.20": {
+        "BB_R_reach": 0.232,
+        "BB_margin_pp": 3.2,
+        "GC_R_reach": 0.231,
+        "GC_margin_pp": 3.1,
+        "GC_rho_z": 0.7464
+      },
+      "p=0.35": {
+        "BB_R_reach": 0.4012,
+        "BB_margin_pp": 5.12,
+        "GC_R_reach": 0.4006,
+        "GC_margin_pp": 5.06,
+        "GC_rho_z": 0.7159
+      },
+      "p=0.50": {
+        "BB_R_reach": 0.5625,
+        "BB_margin_pp": 6.25,
+        "GC_R_reach": 0.5625,
+        "GC_margin_pp": 6.25,
+        "GC_rho_z": 0.7071
+      },
+      "p=0.65": {
+        "BB_R_reach": 0.7126,
+        "BB_margin_pp": 6.26,
+        "GC_R_reach": 0.7132,
+        "GC_margin_pp": 6.32,
+        "GC_rho_z": 0.7159
+      },
+      "p=0.80": {
+        "BB_R_reach": 0.848,
+        "BB_margin_pp": 4.8,
+        "GC_R_reach": 0.849,
+        "GC_margin_pp": 4.9,
+        "GC_rho_z": 0.7464
+      }
+    }
+  },
+  "theorem_3_nmph_repulsion_bifurcation": {
+    "a_opt_repulsion": 0.449,
+    "delta_at_a_opt": -0.209,
+    "a_flip_LTD_to_LTP": 0.6114,
+    "delta_at_a0.75_blend": 0.2848,
+    "delta_at_a0.45_ui_noise": 0.00267,
+    "u_SN_bifurcation": 0.4926,
+    "s_SN_bifurcation": 0.088,
+    "fps_safe_u0.30": [
+      [
+        0.0013,
+        "stable"
+      ],
+      [
+        0.7888,
+        "unstable"
+      ],
+      [
+        0.9762,
+        "stable"
+      ]
+    ],
+    "fps_trap_u0.65": [
+      [
+        1.0,
+        "stable"
+      ]
+    ],
+    "traj_s0_0.45_spaced_belief": 0.0013,
+    "traj_s0_0.45_same_screen": 1.0,
+    "traj_s0_0.45_ui_noise": 1.0
+  },
+  "all_assertions_passed": true
+}

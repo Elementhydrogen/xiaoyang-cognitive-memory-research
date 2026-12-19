@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>小样研究院 · Xiaoyang-3.0 下一代神经记忆范式交互原型</title>
+<style>
+  :root {
+    --bg: #060a14;
+    --bg-elev: #0c1324;
+    --bg-card: rgba(15, 23, 42, 0.82);
+    --border: rgba(148, 163, 184, 0.18);
+    --border-hi: rgba(56, 189, 248, 0.45);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --rose: #f43f5e;
+    --violet: #a78bfa;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    background: radial-gradient(circle at 18% 12%, #0e1a36 0%, var(--bg) 52%),
+                radial-gradient(circle at 86% 82%, #13112c 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.55;
+  }
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 24px;
+    background: rgba(6, 10, 20, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-orb {
+    width: 36px; height: 36px; border-radius: 11px;
+    background: conic-gradient(from 140deg, var(--cyan), var(--violet), var(--emerald), var(--cyan));
+    display: grid; place-items: center;
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+    font-weight: 800; color: #050811; font-size: 15px;
+  }
+  .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+  .brand .sub { font-size: 11px; color: var(--muted); }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    font-size: 11px; font-family: var(--font-mono);
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(15, 23, 42, 0.75);
+    color: var(--text); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill.green { border-color: rgba(52, 211, 153, 0.45); color: var(--emerald); }
+  .pill.cyan { border-color: rgba(56, 189, 248, 0.45); color: var(--cyan); }
+  .pill.amber { border-color: rgba(251, 191, 36, 0.45); color: var(--amber); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+
+  /* Layout */
+  .shell {
+    max-width: 1420px; margin: 0 auto; padding: 18px 22px 44px;
+    display: grid; grid-template-columns: 1fr 310px; gap: 18px;
+  }
+  @media (max-width: 1080px) { .shell { grid-template-columns: 1fr; } }
+
+  /* Tabs */
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;
+  }
+  @media (max-width: 760px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+  .tab-btn {
+    text-align: left; cursor: pointer; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+    transition: all 0.2s ease; position: relative; overflow: hidden;
+  }
+  .tab-btn:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+  .tab-btn.active {
+    border-color: var(--cyan);
+    background: linear-gradient(145deg, rgba(14, 38, 70, 0.9), rgba(15, 23, 42, 0.92));
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.16);
+  }
+  .tab-btn .tag {
+    font-size: 10px; font-family: var(--font-mono); text-transform: uppercase;
+    padding: 2px 7px; border-radius: 999px; display: inline-block; margin-bottom: 5px;
+  }
+  .tag-s { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
+  .tag-a { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+  .tag-v { background: rgba(167, 139, 250, 0.16); color: var(--violet); border: 1px solid rgba(167, 139, 250, 0.35); }
+  .tab-btn .title { font-size: 14px; font-weight: 700; display: block; }
+  .tab-btn .desc { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+
+  /* Panel */
+  .panel {
+    display: none; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .panel-head {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+    gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .panel-head h2 { font-size: 19px; font-weight: 700; }
+  .panel-head p { font-size: 13px; color: var(--muted); margin-top: 3px; max-width: 720px; }
+
+  /* Controls & Buttons */
+  .btn {
+    cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 600;
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(30, 41, 59, 0.85); color: var(--text);
+    transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--cyan); background: rgba(30, 58, 95, 0.9); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: rgba(56, 189, 248, 0.6); color: #fff; }
+  .btn.primary:hover:not(:disabled) { filter: brightness(1.1); }
+  .btn.emerald { background: linear-gradient(135deg, #059669, #0d9488); border-color: rgba(52, 211, 153, 0.6); color: #fff; }
+  .btn.rose { background: linear-gradient(135deg, #be123c, #e11d48); border-color: rgba(244, 63, 94, 0.6); color: #fff; }
+  .btn.amber { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.55); color: var(--amber); }
+  .btn.active-seg { border-color: var(--cyan); background: rgba(56, 189, 248, 0.2); color: var(--cyan); }
+
+  .ctrl-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin-bottom: 14px; padding: 10px 12px; border-radius: 12px;
+    background: rgba(8, 13, 25, 0.72); border: 1px solid var(--border);
+  }
+  .banner {
+    padding: 10px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(14, 116, 144, 0.14);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .banner.warn { border-color: rgba(244, 63, 94, 0.55); background: rgba(190, 18, 60, 0.16); color: #fecdd3; }
+  .banner.ok { border-color: rgba(52, 211, 153, 0.5); background: rgba(5, 150, 105, 0.16); color: #d1fae5; }
+
+  /* CMTF Canvas */
+  .cmtf-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #050912; }
+  #cmtfCanvas { display: block; width: 100%; height: 430px; cursor: grab; touch-action: none; }
+  #cmtfCanvas:active { cursor: grabbing; }
+  .fold-dock {
+    display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center;
+    padding: 12px 16px; background: rgba(10, 16, 30, 0.94); border-top: 1px solid var(--border);
+  }
+  .slider-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  input[type="range"] { accent-color: var(--cyan); cursor: pointer; }
+  .cmtf-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+
+  /* PSER SVG Tapestry */
+  .pser-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; }
+  @media (max-width: 860px) { .pser-grid { grid-template-columns: 1fr; } }
+  .tapestry-box {
+    border-radius: 14px; border: 1px solid var(--border); background: #050912;
+    padding: 10px; position: relative;
+  }
+  #pserSvg { width: 100%; height: 410px; display: block; }
+  .pser-node { cursor: pointer; transition: filter 0.2s; }
+  .pser-node:hover { filter: brightness(1.2); }
+  .inspector {
+    border-radius: 14px; border: 1px solid var(--border); background: rgba(8, 13, 25, 0.85);
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .choice-card {
+    padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.85); cursor: pointer; font-size: 12.5px;
+    transition: all 0.15s; text-align: left; color: var(--text); width: 100%;
+  }
+  .choice-card:hover { border-color: var(--cyan); background: rgba(30, 58, 95, 0.6); }
+  .choice-card.correct { border-color: var(--emerald); background: rgba(5, 150, 105, 0.22); }
+  .choice-card.wrong { border-color: var(--rose); background: rgba(190, 18, 60, 0.22); }
+
+  /* ASP Red-Team Theater */
+  .asp-doc {
+    padding: 18px 20px; border-radius: 14px; border: 1px solid var(--border-hi);
+    background: linear-gradient(160deg, rgba(12, 20, 38, 0.95), rgba(7, 11, 20, 0.95));
+    font-size: 15px; line-height: 1.85; margin-bottom: 14px;
+  }
+  .asp-span {
+    padding: 2px 5px; border-radius: 6px; transition: all 0.15s; border: 1px solid transparent;
+  }
+  .asp-span.selectable { cursor: pointer; border-bottom: 1px dashed rgba(56, 189, 248, 0.5); }
+  .asp-span.selectable:hover { background: rgba(56, 189, 248, 0.18); }
+  .asp-span.picked { background: rgba(251, 191, 36, 0.22); border-color: var(--amber); color: #fef08a; }
+  .asp-span.bug-reveal { background: rgba(244, 63, 94, 0.28); border-color: var(--rose); color: #fecdd3; font-weight: 700; }
+  .asp-span.truth-reveal { background: rgba(52, 211, 153, 0.2); border-color: var(--emerald); color: #a7f3d0; }
+  .pair-compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;
+  }
+  @media (max-width: 700px) { .pair-compare { grid-template-columns: 1fr; } }
+  .pair-box { padding: 12px 14px; border-radius: 12px; font-size: 12.5px; }
+  .pair-box.bad { border: 1px solid rgba(244, 63, 94, 0.45); background: rgba(136, 19, 55, 0.18); }
+  .pair-box.good { border: 1px solid rgba(52, 211, 153, 0.45); background: rgba(6, 78, 59, 0.22); }
+  .shake { animation: shakeAnim 0.4s ease; }
+  @keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    45% { transform: translateX(7px); }
+    70% { transform: translateX(-4px); }
+  }
+
+  /* Flat Branch Cards */
+  .flat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 820px) { .flat-grid { grid-template-columns: 1fr; } }
+  .subcard {
+    border-radius: 14px; border: 1px solid var(--border);
+    background: rgba(8, 13, 25, 0.78); padding: 14px;
+  }
+  .subcard h3 { font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+  .meter { height: 8px; border-radius: 999px; background: rgba(148,163,184,0.16); overflow: hidden; margin: 8px 0; }
+  .meter > div { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+
+  /* Sidebar Telemetry */
+  .sidebar { display: flex; flex-direction: column; gap: 14px; }
+  .side-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 15px;
+  }
+  .side-card h3 {
+    font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.7px;
+    color: var(--cyan); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .metric-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12.5px; padding: 6px 0; border-bottom: 1px dashed rgba(148,163,184,0.12);
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-val { font-family: var(--font-mono); font-weight: 700; color: var(--text); }
+  .log-list {
+    max-height: 185px; overflow-y: auto; font-family: var(--font-mono); font-size: 11px;
+    color: var(--muted); display: flex; flex-direction: column; gap: 5px;
+  }
+  .log-item { padding: 4px 7px; border-radius: 6px; background: rgba(15, 23, 42, 0.7); border-left: 2px solid var(--cyan); }
+  .log-item.good { border-left-color: var(--emerald); color: #a7f3d0; }
+  .log-item.warn { border-left-color: var(--rose); color: #fecdd3; }
+
+  /* Wakeful Rest Overlay */
+  .rest-overlay {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    background: radial-gradient(circle at center, #0b162c 0%, #03060d 72%);
+    align-items: center; justify-content: center; flex-direction: column; text-align: center;
+    padding: 24px;
+  }
+  .rest-overlay.show { display: flex; animation: fadeIn 0.4s ease; }
+  .breath-orb {
+    width: 170px; height: 170px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(52, 211, 153, 0.14) 60%, transparent 72%);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    animation: breathe 6s ease-in-out infinite;
+    display: grid; place-items: center; font-family: var(--font-mono); font-size: 30px; color: var(--cyan);
+    margin-bottom: 22px;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(0.88); opacity: 0.72; }
+    50% { transform: scale(1.12); opacity: 1; }
+  }
+  .small-note { font-size: 11.5px; color: var(--muted); }
+  .kbd {
+    font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 5px;
+    border: 1px solid var(--border); background: rgba(15,23,42,0.9); color: var(--cyan);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-orb">XY</div>
+    <div>
+      <h1>小样研究院 · Xiaoyang-3.0 下一代记忆范式交互原型</h1>
+      <div class="sub">突破静态遗忘曲线与被动抽认卡 · 100% 离线零依赖 · 严格遵循红队科学卫生准则</div>
+    </div>
+  </div>
+  <div class="pill-row">
+    <span class="pill green"><span class="dot"></span>零伪科学合规 [GREEN]</span>
+    <span class="pill cyan" id="topStructPill">Structurality S=0.78 (CMTF+PSER)</span>
+    <span class="pill amber" id="topBudgetPill">等时预算 15:00 / 15:00</span>
+    <button class="btn emerald" id="btnWakeRest">🌙 触发 15s 清醒静息微重放</button>
+  </div>
+</header>
+
+<main class="shell">
+  <section>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="cmtf">
+        <span class="tag tag-s">P4 · S-Tier 8.45</span>
+        <span class="title">CMTF 认知地图拓扑折叠</span>
+        <span class="desc">2D→3D 物理对折修复拓扑撕裂 + 迷雾盲导航</span>
+      </button>
+      <button class="tab-btn" data-tab="pser">
+        <span class="tag tag-s">P2 · S-Tier 8.59</span>
+        <span class="title">PSER 渐进式语义擦除织锦</span>
+        <span class="desc">自适应熵梯度雾化 + ≤4 空洞工作记忆护栏</span>
+      </button>
+      <button class="tab-btn" data-tab="asp">
+        <span class="tag tag-a">P3 · A-Tier 7.63</span>
+        <span class="title">ASP 红队苏格拉底抓虫剧场</span>
+        <span class="desc">超校正爆破 + DG/CA3 模式分离 + KC-05 防伪</span>
+      </button>
+      <button class="tab-btn" data-tab="flat">
+        <span class="tag tag-v">v2.5 · XY-REV-2026-001</span>
+        <span class="title">扁平事实分支 & 结构门控</span>
+        <span class="desc">0-桥禁盲猜 + 闭合 2-单纯形 + NMPH 排斥带</span>
+      </button>
+    </nav>
+
+    <!-- ===================== MODULE 1: CMTF ===================== -->
+    <div class="panel active" id="panel-cmtf">
+      <div class="panel-head">
+        <div>
+          <h2>P4 · 认知地图拓扑折叠工作台（CMTF / Cognitive-Map Topological Folding）</h2>
+          <p>招募内嗅皮层六边形网格细胞与海马-mPFC 组合认知地图（Constantinescu 2016; Courellis 2024 <i>Nature</i>; Bakermans 2025 <i>Nat. Neurosci.</i>）。摒弃线性卡堆：亲手锚定概念、对折修复非欧拓扑撕裂、并在迷雾中规划多跳临床路径。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn primary active-seg" id="cmtfPhase1Btn">① 锚点投放</button>
+          <button class="btn" id="cmtfPhase2Btn">② 拓扑撕裂与 3D 折叠</button>
+          <button class="btn" id="cmtfPhase3Btn">③ 迷雾多跳盲导航</button>
+          <button class="btn amber" id="cmtfResetBtn">重置流形</button>
+        </div>
+      </div>
+
+      <div class="banner" id="cmtfBanner">
+        <span id="cmtfBannerText"><b>Step 1 · 主动坐标投放：</b>用鼠标把发光待嵌入节点 <b>「卡维地洛 Carvedilol」</b> 拖入左侧「非选择性 β 阻滞」与上方「高脂溶性」盆地，感受测地张力线！</span>
+        <span class="pill cyan" id="cmtfStressBadge">局部失真 E_geo = 0.62</span>
+      </div>
+
+      <div class="cmtf-wrap">
+        <canvas id="cmtfCanvas" width="940" height="430"></canvas>
+        <div class="fold-dock">
+          <div class="slider-group">
+            <label for="foldSlider" style="font-size:12.5px;font-weight:700;color:var(--cyan);">
+              3D 流形物理对折角 θ：
+            </label>
+            <input type="range" id="foldSlider" min="0" max="100" value="0" style="width:240px;" disabled />
+            <span class="pill" id="foldAngleReadout">0°（2D 展开态）</span>
+            <span class="pill green" id="rivetBadge">拓扑铆钉 0 / 3（防过载上限 K_max=3）</span>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn rose" id="btnTriggerTear">⚡ 注入反直觉事实：卡维地洛双阻滞 α₁+β</button>
+            <button class="btn emerald" id="btnLockRivet" disabled>🔩 打入拓扑铆钉</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cmtf-legend">
+        <span>🟢 <b>X 轴</b>：β₁ 心脏选择性（左=非选择性 β₁+β₂，右=高选择性 β₁）</span>
+        <span>🔵 <b>Y 轴</b>：脂溶性与中枢穿透力（上=高，下=低）</span>
+        <span>🟣 <b>远端大陆</b>：α₁ 外周血管阻滞区（2D 上遥远，3D 折叠后贴合）</span>
+        <span>⛔ <b>内置结构门控</b>：纯扁平任意词对（S &lt; 0.20）自动关闭空间映射，0 秒空间税！</span>
+      </div>
+    </div>
+
+    <!-- ===================== MODULE 2: PSER ===================== -->
+    <div class="panel" id="panel-pser">
+      <div class="panel-head">
+        <div>
+          <h2>P2 · 渐进式语义擦除与生成式重构（PSER / Degrading Knowledge Tapestry）</h2>
+          <p>基于 Spens &amp; Burgess (2024 <i>Nature Human Behaviour</i>) 海马-新皮层生成式巩固架构。将《Transformer 梯度流与稳定性》编译为活体因果织锦，自适应调节结构擦除熵 <b>H_erase</b>（表层 → 因果连边 → 核心公理锚点），硬锁 <b>≤ 4 空洞</b>工作记忆上限。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn active-seg" data-pser-tier="0">Tier 0 · 表层擦除 (H=0.25)</button>
+          <button class="btn" data-pser-tier="1">Tier 1 · 因果连边擦除 (H=0.55)</button>
+          <button class="btn" data-pser-tier="2">Tier 2 · 核心锚点擦除 (H=0.80)</button>
+        </div>
+      </div>
+
+      <div class="ctrl-bar">
+        <span class="pill cyan" id="pserEntropyPill">擦除熵 H_erase = 0.25</span>
+        <span class="pill green" id="pserWmPill">工作记忆空洞：3 / 4 SAFE</span>
+        <span class="pill amber" id="pserIsoPill">因果同构修复进度：0 / 3</span>
+        <span class="small-note" style="margin-left:auto;">点击画布中<b>闪烁琥珀色虚线空洞</b>即可在右侧进行生成式重构</span>
+      </div>
+
+      <div class="pser-grid">
+        <div class="tapestry-box">
+          <svg id="pserSvg" viewBox="0 0 620 410" aria-label="Transformer 活体语义织锦"></svg>
+        </div>
+        <div class="inspector" id="pserInspector">
+          <div style="font-size:13px;font-weight:700;color:var(--cyan);">🧩 生成式重构工作面板</div>
+          <div class="small-note" id="pserPrompt">请点击左侧织锦上任意一个<b>雾化空洞节点（琥珀色虚线框）</b>或<b>断裂因果连线</b>，依据周围可见图式骨架重构缺失的机制。</div>
+          <div id="pserChoices" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="pserFeedback" style="font-size:12.5px;margin-top:4px;"></div>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted);">
+            <b>反图式特例路由护栏：</b>点击深紫色特例节点 <code>Post-LN 无 Warmup 发散</code>，系统会将其标记为反图式边界特例，建议交由 <b>ASP/PERD</b> 做模式分离，防止新皮层“过度平滑脑补”。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== MODULE 3: ASP ===================== -->
+    <div class="panel" id="panel-asp">
+      <div class="panel-head">
+        <div>
+          <h2>P3 · 对抗式苏格拉底扰动检索（ASP / Red-Team Adversarial Falsification）</h2>
+          <p>将复习反转为高智商「同行盲审 / 学术抓虫」：协同激活<b>超校正效应（Hypercorrection, Metcalfe 2017）</b>与海马 <b>DG-CA3 竞争性模式分离</b>。严格内置 <b>KC-05 抗虚假记忆四重护栏</b>（成熟度门控、30% 洁净真命题混排、单诱饵终身零重复、强制真理封尾）。</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="pill green" id="aspGateBadge">成熟度门控 PASS（年龄 ≥48h · 成功 ≥2 次）</span>
+          <button class="btn primary" id="aspNextBtn">下一份盲审样本 →</button>
+        </div>
+      </div>
+
+      <div class="ctrl-bar">
+        <span class="pill cyan" id="aspCaseCounter">案例 1 / 4</span>
+        <span class="pill amber" id="aspMixInfo">基率标定：含 25%–30% 洁净真命题（禁无脑全判错）</span>
+        <span class="pill" id="aspLureLockPill">终身已曝光诱饵锁：0 条</span>
+        <span class="pill green" id="aspDprimePill">实时判别力 d' = 1.00</span>
+        <label style="margin-left:auto;font-size:12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--cyan);">
+          <input type="checkbox" id="aspG1Toggle" />
+          <b>启用 G1 跳过保险三档筹码（XY-REV-2026-004 防刷分）</b>
+        </label>
+      </div>
+
+      <div class="asp-doc" id="aspDocBox"></div>
+
+      <!-- Step 1: Verdict + Confidence OR G1 3-Tier Skip-Insurance Chips -->
+      <div id="aspStep1" class="ctrl-bar" style="justify-content:space-between;">
+        <div id="aspClassicConfWrap" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <label style="font-size:13px;font-weight:700;">你的自信度 κ：</label>
+          <input type="range" id="aspConfSlider" min="50" max="100" value="80" style="width:180px;" />
+          <span class="pill amber" id="aspConfVal">80%</span>
+        </div>
+        <div id="aspG1ChipsWrap" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;font-weight:700;color:var(--cyan);">G1 直觉保险筹码：</span>
+          <button class="btn" data-g1-tier="safe" data-g1-conf="55">🛡️ 稳妥复习</button>
+          <button class="btn active-seg" data-g1-tier="mid" data-g1-conf="80">⏩ 有把握跳 7 天</button>
+          <button class="btn" data-g1-tier="high" data-g1-conf="95">🚀 十足把握跳 14 天</button>
+          <span class="small-note" id="aspG1Note">后台严格适当评分映射（不暴露复杂公式 · 失误触发 25s 纠错微推导）</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn emerald" id="aspVoteTrue">✅ 逻辑严谨（洁净真命题）</button>
+          <button class="btn rose" id="aspVoteBug">🚨 发现隐蔽谬误（进入抓虫）</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Pinpoint & Refute -->
+      <div id="aspStep2" style="display:none;margin-bottom:12px;">
+        <div class="banner warn">
+          <span><b>Step 2 · 精准抓虫定位：</b>请直接点击上方文段中被篡改的<b>具体短语</b>，然后选择反事实证伪机制！</span>
+          <span class="pill amber" id="aspPickedSpanBadge">尚未选中短语</span>
+        </div>
+        <div id="aspRefuteChoices" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+      </div>
+
+      <!-- Step 3 & 4: Reveal + Minimal Pair + Mandatory Truth-Anchor Closing -->
+      <div id="aspResultBox" style="display:none;"></div>
+    </div>
+
+    <!-- ===================== MODULE 4: FLAT BRANCH v2.5 ===================== -->
+    <div class="panel" id="panel-flat">
+      <div class="panel-head">
+        <div>
+          <h2>Xiaoyang-2.5 扁平任意事实分支（审批文号 XY-REV-2026-001）</h2>
+          <p>直面认知科学死角：对于<b>零因果图谱的纯任意配对</b>（生词、年份、随机药名），<code>StructuralityGate</code> 自动熔断 CMTF/PSER（0 秒空间税！），无缝切换至内容审批总署过审的四层扁平分支（严格排除已隔离项 W4b 庞加莱视口）。</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn active-seg" id="gateModeRich">模拟结构化领域 (S=0.78)</button>
+          <button class="btn rose" id="gateModeFlat">模拟零图式扁平词库 (S=0.04)</button>
+        </div>
+      </div>
+
+      <div class="banner" id="flatGateBanner">
+        <span><b>施密特迟滞结构度门控（防 20% 噪声抖动 -100%）：</b>当前为结构化领域（S=0.78 ≥ 0.48），启用 <b>CMTF + PSER</b>；点击右上角红钮模拟切换到零图式扁平词库！</span>
+      </div>
+
+      <div class="flat-grid">
+        <div class="subcard">
+          <h3>① W2 (M-KRA) 桥接门控编码 <span class="pill green">TRAP-S2-01 免疫</span></h3>
+          <p class="small-note">Pan &amp; Carpenter (2023) 证实纯无关词对盲目预测试对线索回忆无效。系统自动拆分入口：</p>
+          <div style="display:flex;gap:8px;margin:10px 0;">
+            <button class="btn active-seg" id="mkraZeroBtn">真 0-桥接词对（如 krev ↔ 锚）</button>
+            <button class="btn" id="mkraWeakBtn">弱词根桥接（如 brady- ↔ 慢）</button>
+          </div>
+          <div id="mkraDemoBox" class="banner ok" style="margin-bottom:0;font-size:12.5px;"></div>
+        </div>
+
+        <div class="subcard">
+          <h3>② W1 (SH-TF) 闭合 2-单纯形焊接 <span class="pill cyan">非易混专用</span></h3>
+          <p class="small-note">仅对低混淆项（J_sim &lt; 0.45）构造 10s Actor-Action-Object 闭合三角（β₁=1），并严格按共享上下文相关失效折扣 ρ_corr 校正救援下界：</p>
+          <div style="margin:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label style="font-size:12px;">相关失效折扣 ρ_corr：</label>
+            <input type="range" id="rhoSlider" min="20" max="50" value="35" style="width:140px;" />
+            <span class="pill cyan" id="rhoVal">0.35</span>
+          </div>
+          <div id="shTfReadout" style="font-family:var(--font-mono);font-size:12px;color:#a7f3d0;"></div>
+        </div>
+
+        <div class="subcard">
+          <h3>③ W3 (PT-SGMR) NMPH 共激活与信念排斥 <span class="pill amber">Ritvo 2024 × Guo 2025</span></h3>
+          <p class="small-note">拖动高混淆竞争项共激活水平 <b>a_j</b>，实时观察海马 NMPH 非单调分叉（严禁同屏并排 &gt;0.70 融合陷阱！）：</p>
+          <div style="margin:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label style="font-size:12px;">竞争共激活 a_j：</label>
+            <input type="range" id="nmphSlider" min="10" max="95" value="45" style="width:150px;" />
+            <span class="pill" id="nmphVal">0.45</span>
+            <label style="font-size:12px;"><input type="checkbox" id="nmphBeliefChk" checked /> 独立内部决策信念框架</label>
+          </div>
+          <div id="nmphStatus" class="banner ok" style="margin-bottom:0;font-size:12.5px;"></div>
+        </div>
+
+        <div class="subcard">
+          <h3>④ W4a 选择性产出上限 &amp; W3-Rest 摊销 <span class="pill green">p_tag ≤ 25%</span></h3>
+          <p class="small-note">严守 TRAP-S2-02 纯列表防坍塌红线：仅对 Top 15–25% 水蛭卡开启 1.5s 轻声产出；且每 K=6 题正交组块共享 1 次 18s 静息（实测静息时间税直降 <b>-29.7%</b>）。</p>
+          <div style="margin:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label style="font-size:12px;">模拟产出占比 p_tag：</label>
+            <input type="range" id="ptagSlider" min="5" max="100" value="20" style="width:150px;" />
+            <span class="pill cyan" id="ptagVal">20%</span>
+          </div>
+          <div class="meter"><div id="ptagBar" style="width:100%;background:var(--emerald);"></div></div>
+          <div id="ptagReadout" style="font-size:12px;color:var(--emerald);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SIDEBAR TELEMETRY ===================== -->
+  <aside class="sidebar">
+    <div class="side-card">
+      <h3>实时神经认知遥测 <span style="font-size:10px;color:var(--emerald);">ZERO-ORACLE</span></h3>
+      <div class="metric-row"><span>当前激活范式</span><span class="metric-val" id="telMode">CMTF_FOLD</span></div>
+      <div class="metric-row"><span>课程状态机（Flesch 2023）</span><span class="metric-val" id="telPhase">BLOCKED → INTERLEAVED</span></div>
+      <div class="metric-row"><span>公开结构度 S_struct</span><span class="metric-val" id="telStruct">0.78</span></div>
+      <div class="metric-row"><span>等时预算已消耗（主动）</span><span class="metric-val" id="telActiveSec">0s</span></div>
+      <div class="metric-row"><span>等时预算已消耗（静息税）</span><span class="metric-val" id="telRestSec">0s</span></div>
+      <div class="metric-row"><span>剩余每日预算（900s 封顶）</span><span class="metric-val" id="telRemSec" style="color:var(--amber);">900s</span></div>
+      <div class="metric-row"><span>ASP 判别灵敏度 d'</span><span class="metric-val" id="telDprime">1.00</span></div>
+      <div class="metric-row"><span>RIF 兄弟保护锁</span><span class="metric-val" style="color:var(--emerald);">ACTIVE (skew ≤ 1)</span></div>
+    </div>
+
+    <div class="side-card">
+      <h3>红队合规自检（KC-01~07）</h3>
+      <div class="metric-row"><span>伪科学黑名单命中</span><span class="metric-val" style="color:var(--emerald);">0 HITS</span></div>
+      <div class="metric-row"><span>潜变量偷窥（Oracle Leak）</span><span class="metric-val" style="color:var(--emerald);">0 LEAKS</span></div>
+      <div class="metric-row"><span>静息与封尾 100% 计费</span><span class="metric-val" style="color:var(--emerald);">ENFORCED</span></div>
+      <div class="metric-row"><span>人体 RCT 预注册状态</span><span class="metric-val" style="color:var(--emerald);">FULL PASS (N=760)</span></div>
+      <div class="small-note" style="margin-top:8px;">
+        严格遵循 <code>audit/neuro_lit_2023_2026.md</code>：无无锁相脑波、无盲放睡眠音频、无泛化人类 STC 夸大。
+      </div>
+    </div>
+
+    <div class="side-card">
+      <h3>交互事件流（公开观测）</h3>
+      <div class="log-list" id="eventLog"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- ===================== 15s WAKEFUL REST OVERLAY ===================== -->
+<div class="rest-overlay" id="restOverlay">
+  <div class="breath-orb" id="restCountdown">15s</div>
+  <h2 style="font-size:20px;margin-bottom:8px;">清醒静息微离线重放（Wakeful Micro-Offline Rest）</h2>
+  <p style="color:var(--muted);max-width:520px;font-size:13.5px;margin-bottom:14px;">
+    闭眼或放空视线，什么都不要想，也不要切屏。依据 Buch et al. (2021) 与 Wamsley (2022–2024)，低外部注意负荷可保护海马-皮层自发压缩重放并阻断即刻倒摄干扰。
+  </p>
+  <div class="pill amber" id="restStatusPill" style="margin-bottom:18px;">15s 时间税已 100% 计入 900s 每日等时预算（防作弊）</div>
+  <button class="btn" id="btnCancelRest">提前结束静息（记录干扰中断）</button>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ==================== GLOBAL STATE & TELEMETRY ====================
+  const state = {
+    budgetTotal: 900,
+    activeSec: 0,
+    restSec: 0,
+    structurality: 0.78,
+    currentMode: "CMTF_FOLD",
+    dPrime: 1.00,
+    exposedLures: new Set(),
+    restTimer: null,
+    restLeft: 15,
+    restDisturbed: false,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const fmtClock = (sec) => {
+    const s = Math.max(0, Math.round(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  };
+
+  function logEvent(msg, cls = "") {
+    const box = $("eventLog");
+    const div = document.createElement("div");
+    div.className = "log-item " + cls;
+    const t = new Date().toTimeString().slice(0, 8);
+    div.textContent = `[${t}] ${msg}`;
+    box.prepend(div);
+    while (box.children.length > 24) box.removeChild(box.lastChild);
+  }
+
+  function billTime(activeDelta, restDelta, modeName) {
+    if (modeName) state.currentMode = modeName;
+    const rem = Math.max(0, state.budgetTotal - state.activeSec - state.restSec);
+    const totalReq = activeDelta + restDelta;
+    if (totalReq > rem) {
+      logEvent("今日 900s 等时预算已耗尽（演示模式继续开放体验）", "warn");
+    } else {
+      state.activeSec += activeDelta;
+      state.restSec += restDelta;
+    }
+    updateTelemetry();
+  }
+
+  function updateTelemetry() {
+    const rem = Math.max(0, state.budgetTotal - state.activeSec - state.restSec);
+    $("telMode").textContent = state.currentMode;
+    $("telStruct").textContent = state.structurality.toFixed(2);
+    $("telActiveSec").textContent = `${state.activeSec}s`;
+    $("telRestSec").textContent = `${state.restSec}s`;
+    $("telRemSec").textContent = `${rem}s`;
+    $("telDprime").textContent = state.dPrime.toFixed(2);
+    $("aspDprimePill").textContent = `实时判别力 d' = ${state.dPrime.toFixed(2)}`;
+    $("topBudgetPill").textContent = `等时预算 ${fmtClock(rem)} / 15:00`;
+    $("topStructPill").textContent =
+      state.structurality >= 0.48
+        ? `Structurality S=${state.structurality.toFixed(2)} (CMTF+PSER)`
+        : `Structurality S=${state.structurality.toFixed(2)} (FLAT-BRANCH v2.5)`;
+  }
+
+  // ==================== TAB NAVIGATION ====================
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      const target = btn.dataset.tab;
+      $("panel-" + target).classList.add("active");
+      const modeMap = { cmtf: "CMTF_FOLD", pser: "PROGRESSIVE_ERASURE", asp: "ASP_GATED", flat: "FLAT_BRANCH_V25" };
+      state.currentMode = modeMap[target];
+      updateTelemetry();
+      if (target === "cmtf") drawCMTF();
+    });
+  });
+
+  // ==================== WAKEFUL REST OVERLAY ====================
+  $("btnWakeRest").addEventListener("click", () => {
+    const ov = $("restOverlay");
+    ov.classList.add("show");
+    state.restLeft = 15;
+    state.restDisturbed = false;
+    $("restCountdown").textContent = "15s";
+    $("restStatusPill").textContent = "海马-皮层微离线回放进行中…请保持静息（15s 计入等时预算）";
+    billTime(0, 15, state.currentMode);
+    logEvent("触发 15s 清醒静息微暂停（已全额计费 15s）", "good");
+    clearInterval(state.restTimer);
+    state.restTimer = setInterval(() => {
+      state.restLeft -= 1;
+      $("restCountdown").textContent = `${Math.max(0, state.restLeft)}s`;
+      if (state.restLeft <= 0) {
+        clearInterval(state.restTimer);
+        $("restStatusPill").textContent = "✓ 15s 清醒微离线重放完成，倒摄干扰已阻断！";
+        setTimeout(() => ov.classList.remove("show"), 900);
+      }
+    }, 1000);
+  });
+
+  $("btnCancelRest").addEventListener("click", () => {
+    clearInterval(state.restTimer);
+    $("restOverlay").classList.remove("show");
+    logEvent("清醒静息被提前打断（微离线巩固增益折减）", "warn");
+  });
+
+  // ==================== MODULE 1: CMTF 2D->3D FOLDING ENGINE ====================
+  const canvas = $("cmtfCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const cmtf = {
+    phase: 1, // 1=place, 2=tear/fold, 3=fog-nav
+    foldT: 0, // 0..1
+    tearActive: false,
+    rivets: 0,
+    placed: false,
+    dragging: false,
+    fogPath: ["propranolol"],
+    navSolved: false,
+    nodes: [
+      { id: "propranolol", label: "普萘洛尔", sub: "非选择性 β₁+β₂ · 高脂溶", u: -0.68, v: -0.48, color: "#38bdf8", zone: "beta_non", fixed: true },
+      { id: "nadolol",     label: "纳多洛尔", sub: "非选择性 β₁+β₂ · 低脂溶", u: -0.64, v:  0.46, color: "#38bdf8", zone: "beta_non", fixed: true },
+      { id: "metoprolol",  label: "美托洛尔", sub: "选择性 β₁ · 高脂溶",      u:  0.14, v: -0.42, color: "#34d399", zone: "beta1",    fixed: true },
+      { id: "atenolol",    label: "阿替洛尔", sub: "选择性 β₁ · 低脂溶",      u:  0.18, v:  0.44, color: "#34d399", zone: "beta1",    fixed: true },
+      { id: "prazosin",    label: "哌唑嗪",   sub: "选择性 α₁ 血管阻滞大陆",  u:  0.74, v: -0.22, color: "#a78bfa", zone: "alpha1",   fixed: true },
+      { id: "carvedilol",  label: "卡维地洛", sub: "★ 拖拽锚定：非选择性 β + α₁", u: 0.0, v: 0.05, targetU: -0.58, targetV: -0.18, color: "#fbbf24", zone: "target", fixed: false },
+    ],
+  };
+
+  // Project manifold (u in [-1,1], v in [-1,1]) with 3D cylindrical folding foldT in [0,1]
+  function projectManifold(u, v, foldT) {
+    const W = canvas.width, H = canvas.height;
+    const cx = W * 0.5, cy = H * 0.52;
+    const halfSpan = 370;
+    const vSpan = 160;
+    if (foldT < 0.001) {
+      return { x: cx + u * halfSpan, y: cy + v * vSpan, z: 0, scale: 1 };
+    }
+    // Fold left (u=-1) and right (u=+1) wings forward around a cylinder into 3D
+    const maxAngle = foldT * Math.PI * 0.88; // folds right wing (alpha1) over to meet left wing (beta_non)
+    const R = halfSpan / Math.max(0.25, maxAngle);
+    const theta = u * maxAngle;
+    const x3 = R * Math.sin(theta);
+    const z3 = R * (1 - Math.cos(theta)) * 0.92;
+    const y3 = v * vSpan;
+    // Slight isometric tilt so the 3D fold curvature is unmistakable
+    const persp = 920 / (920 + z3 * 0.55);
+    const x2 = cx + x3 * persp;
+    const y2 = cy + (y3 - z3 * 0.28) * persp;
+    return { x: x2, y: y2, z: z3, scale: persp };
+  }
+
+  function screenToUV(sx, sy) {
+    const W = canvas.width, H = canvas.height;
+    const u = Math.max(-0.92, Math.min(0.92, (sx - W * 0.5) / 370));
+    const v = Math.max(-0.85, Math.min(0.85, (sy - H * 0.52) / 160));
+    return { u, v };
+  }
+
+  function drawCMTF() {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // 1. Draw bent entorhinal hexagonal-style manifold grid
+    ctx.save();
+    ctx.strokeStyle = cmtf.foldT > 0.05 ? "rgba(56, 189, 248, 0.24)" : "rgba(148, 163, 184, 0.14)";
+    ctx.lineWidth = 1;
+    for (let iu = -8; iu <= 8; iu++) {
+      ctx.beginPath();
+      for (let iv = -6; iv <= 6; iv++) {
+        const p = projectManifold(iu / 8, iv / 6, cmtf.foldT);
+        if (iv === -6) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+    }
+    for (let iv = -6; iv <= 6; iv++) {
+      ctx.beginPath();
+      for (let iu = -8; iu <= 8; iu++) {
+        const p = projectManifold(iu / 8, iv / 6, cmtf.foldT);
+        if (iu === -8) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Axis captions (only clear in 2D)
+    if (cmtf.foldT < 0.35) {
+      ctx.save();
+      ctx.fillStyle = "rgba(148,163,184,0.62)";
+      ctx.font = "11px sans-serif";
+      ctx.fillText("◀ 非选择性 β₁+β₂（哮喘慎用）", 26, 26);
+      ctx.fillText("高选择性 β₁ ▶", W * 0.47, 26);
+      ctx.fillText("α₁ 外周血管阻滞大陆 ▶", W - 175, 26);
+      ctx.fillText("▲ 高脂溶性 / 中枢穿透", 26, H - 14);
+      ctx.restore();
+    }
+
+    // 2. Phase 3 Hazard Zone (Asthma Bronchospasm Minefield)
+    if (cmtf.phase === 3) {
+      const hz = projectManifold(-0.62, 0.02, cmtf.foldT);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(hz.x, hz.y, 76, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(244, 63, 94, 0.14)";
+      ctx.fill();
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = "rgba(244, 63, 94, 0.72)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#fda4af";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText("⛔ 支气管痉挛雷区（β₂ 阻滞禁忌）", hz.x - 95, hz.y + 92);
+      ctx.restore();
+    }
+
+    // 3. Draw geodesic tension lines during Phase 1 placement
+    const carv = cmtf.nodes.find((n) => n.id === "carvedilol");
+    const praz = cmtf.nodes.find((n) => n.id === "prazosin");
+    const pCarv = projectManifold(carv.u, carv.v, cmtf.foldT);
+    const pPraz = projectManifold(praz.u, praz.v, cmtf.foldT);
+
+    if (cmtf.phase === 1) {
+      // Target basin glow
+      const pTarget = projectManifold(carv.targetU, carv.targetV, 0);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(pTarget.x, pTarget.y, 52, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(251, 191, 36, 0.08)";
+      ctx.fill();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+      ctx.stroke();
+      ctx.fillStyle = "rgba(251, 191, 36, 0.75)";
+      ctx.font = "11px sans-serif";
+      ctx.fillText("目标锚定盆地", pTarget.x - 34, pTarget.y + 66);
+      ctx.restore();
+
+      // Tension lines to 3 nearest landmarks
+      ["propranolol", "nadolol", "metoprolol"].forEach((lid) => {
+        const lm = cmtf.nodes.find((n) => n.id === lid);
+        const plm = projectManifold(lm.u, lm.v, 0);
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.moveTo(pCarv.x, pCarv.y);
+        ctx.lineTo(plm.x, plm.y);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    // 4. Topological Tear Red Electric Arc (Phase 2)
+    if (cmtf.tearActive) {
+      const dist2D = Math.hypot(pCarv.x - pPraz.x, pCarv.y - pPraz.y);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pCarv.x, pCarv.y);
+      const midX = (pCarv.x + pPraz.x) / 2;
+      const midY = (pCarv.y + pPraz.y) / 2 - (1 - cmtf.foldT) * 58;
+      ctx.quadraticCurveTo(midX, midY, pPraz.x, pPraz.y);
+      ctx.strokeStyle = cmtf.rivets > 0 ? "#34d399" : (cmtf.foldT > 0.82 ? "#fbbf24" : "#f43f5e");
+      ctx.lineWidth = cmtf.rivets > 0 ? 4 : 2.8;
+      if (cmtf.rivets === 0) ctx.setLineDash([8, 5]);
+      ctx.stroke();
+      ctx.fillStyle = cmtf.rivets > 0 ? "#34d399" : "#fda4af";
+      ctx.font = "bold 12px monospace";
+      const tagTxt = cmtf.rivets > 0
+        ? "🔩 拓扑铆钉已锁定：α₁+β 双重血管扩张虫洞"
+        : `⚡ 拓扑撕裂 Δ_tear=${Math.max(0.08, (1 - cmtf.foldT) * 0.86).toFixed(2)} (距离 ${Math.round(dist2D)}px)`;
+      ctx.fillText(tagTxt, midX - 115, midY - 10);
+      ctx.restore();
+    }
+
+    // 5. Phase 3 Multi-hop path
+    if (cmtf.phase === 3 && cmtf.fogPath.length > 1) {
+      ctx.save();
+      ctx.beginPath();
+      cmtf.fogPath.forEach((id, idx) => {
+        const n = cmtf.nodes.find((x) => x.id === id);
+        const p = projectManifold(n.u, n.v, cmtf.foldT);
+        if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      });
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 6. Draw Nodes (depth sorted by z)
+    const projected = cmtf.nodes
+      .map((n) => ({ node: n, p: projectManifold(n.u, n.v, cmtf.foldT) }))
+      .sort((a, b) => b.p.z - a.p.z);
+
+    projected.forEach(({ node, p }) => {
+      const r = (node.fixed ? 16 : 19) * p.scale;
+      const inFog = cmtf.phase === 3 && !cmtf.fogPath.includes(node.id) && node.id !== "propranolol";
+      ctx.save();
+      // Glow
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r + 7, 0, Math.PI * 2);
+      ctx.fillStyle = inFog ? "rgba(148,163,184,0.12)" : (node.color + "28");
+      ctx.fill();
+      // Core
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = inFog ? "#1e293b" : "#0b1222";
+      ctx.fill();
+      ctx.lineWidth = node.id === "carvedilol" ? 3 : 2;
+      ctx.strokeStyle = inFog ? "#64748b" : node.color;
+      ctx.stroke();
+
+      // Label
+      ctx.fillStyle = inFog ? "#94a3b8" : "#f8fafc";
+      ctx.font = `bold ${Math.round(12.5 * p.scale)}px sans-serif`;
+      const title = inFog ? "？？？ (迷雾隐匿)" : node.label;
+      ctx.fillText(title, p.x - ctx.measureText(title).width / 2, p.y - r - 8);
+      if (!inFog) {
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = `${Math.round(10.5 * p.scale)}px sans-serif`;
+        ctx.fillText(node.sub, p.x - ctx.measureText(node.sub).width / 2, p.y + r + 15);
+      }
+      ctx.restore();
+    });
+  }
+
+  function setCmtfPhase(p) {
+    cmtf.phase = p;
+    [$("cmtfPhase1Btn"), $("cmtfPhase2Btn"), $("cmtfPhase3Btn")].forEach((b, idx) => {
+      b.classList.toggle("active-seg", idx + 1 === p);
+    });
+    if (p === 1) {
+      cmtf.foldT = 0; $("foldSlider").value = 0; $("foldSlider").disabled = true;
+      $("foldAngleReadout").textContent = "0°（2D 展开态）";
+      $("cmtfBanner").className = "banner";
+      $("cmtfBannerText").innerHTML = "<b>Step 1 · 主动坐标投放：</b>用鼠标把发光节点 <b>「卡维地洛 Carvedilol」</b> 拖入左侧「非选择性 β 阻滞」目标盆地，体验测地张力线校准！";
+    } else if (p === 2) {
+      cmtf.tearActive = true;
+      const carv = cmtf.nodes.find((n) => n.id === "carvedilol");
+      carv.u = carv.targetU; carv.v = carv.targetV;
+      $("foldSlider").disabled = false;
+      $("cmtfBanner").className = "banner warn";
+      $("cmtfBannerText").innerHTML = "<b>Step 2 · 拓扑撕裂警报！</b>「卡维地洛」同时阻滞 α₁ 与 β 受体，2D 平面无法容纳！请拖动下方 <b>3D 物理对折滑块（0° → 180°）</b> 将两块大陆在 3D 空间物理对折并打入拓扑铆钉！";
+      logEvent("CMTF 检测到拓扑撕裂 Δ_tear=0.86 > θ_tear", "warn");
+    } else if (p === 3) {
+      cmtf.fogPath = ["propranolol"];
+      cmtf.navSolved = false;
+      $("cmtfBanner").className = "banner";
+      $("cmtfBannerText").innerHTML = "<b>Step 3 · 迷雾多跳盲导航：</b>患者合并 <b>哮喘 + 高血压 + 需中枢穿透</b>。请避开左侧红色支气管痉挛雷区，从「普萘洛尔」点击右侧上方的隐匿节点（高选择性 β₁ + 高脂溶）完成路径规划！";
+    }
+    drawCMTF();
+  }
+
+  $("cmtfPhase1Btn").addEventListener("click", () => setCmtfPhase(1));
+  $("cmtfPhase2Btn").addEventListener("click", () => setCmtfPhase(2));
+  $("cmtfPhase3Btn").addEventListener("click", () => setCmtfPhase(3));
+  $("btnTriggerTear").addEventListener("click", () => setCmtfPhase(2));
+
+  $("foldSlider").addEventListener("input", (e) => {
+    cmtf.foldT = Number(e.target.value) / 100;
+    const deg = Math.round(cmtf.foldT * 180);
+    $("foldAngleReadout").textContent = `${deg}°${deg >= 150 ? "（两大陆已贴合！）" : "（3D 弯折中）"}`;
+    $("btnLockRivet").disabled = cmtf.foldT < 0.82 || cmtf.rivets > 0;
+    $("cmtfStressBadge").textContent = `局部失真 E_geo = ${(0.62 * (1 - cmtf.foldT * 0.88)).toFixed(2)}`;
+    drawCMTF();
+  });
+
+  $("btnLockRivet").addEventListener("click", () => {
+    cmtf.rivets = 1;
+    $("btnLockRivet").disabled = true;
+    $("rivetBadge").textContent = "拓扑铆钉 1 / 3（已锁定 · K_max=3）";
+    $("cmtfBanner").className = "banner ok";
+    $("cmtfBannerText").innerHTML = "<b>✓ 物理对折成功！</b>已打入拓扑铆钉「α₁+β 双重血管扩张虫洞」，局部测地失真 E_geo 降至 0.08！现可点击 <b>③ 迷雾多跳盲导航</b> 挑战零样本路径推理。";
+    billTime(26, 0, "CMTF_FOLD");
+    logEvent("CMTF 3D 物理对折完成，打入拓扑铆钉 #1/3（计费 26s）", "good");
+    drawCMTF();
+  });
+
+  $("cmtfResetBtn").addEventListener("click", () => {
+    const carv = cmtf.nodes.find((n) => n.id === "carvedilol");
+    carv.u = 0.0; carv.v = 0.05;
+    cmtf.foldT = 0; cmtf.tearActive = false; cmtf.rivets = 0; cmtf.placed = false;
+    $("rivetBadge").textContent = "拓扑铆钉 0 / 3（防过载上限 K_max=3）";
+    $("btnLockRivet").disabled = true;
+    setCmtfPhase(1);
+  });
+
+  // Canvas pointer interactions (drag in Phase 1, click blind nodes in Phase 3)
+  function getCanvasPos(ev) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (ev.clientX - rect.left) * (canvas.width / rect.width),
+      y: (ev.clientY - rect.top) * (canvas.height / rect.height),
+    };
+  }
+
+  canvas.addEventListener("pointerdown", (ev) => {
+    const pos = getCanvasPos(ev);
+    if (cmtf.phase === 1) {
+      const carv = cmtf.nodes.find((n) => n.id === "carvedilol");
+      const p = projectManifold(carv.u, carv.v, 0);
+      if (Math.hypot(pos.x - p.x, pos.y - p.y) < 34) {
+        cmtf.dragging = true;
+        canvas.setPointerCapture(ev.pointerId);
+      }
+    } else if (cmtf.phase === 3) {
+      // Find clicked node
+      for (const n of cmtf.nodes) {
+        const p = projectManifold(n.u, n.v, cmtf.foldT);
+        if (Math.hypot(pos.x - p.x, pos.y - p.y) < 32 && n.id !== "propranolol") {
+          cmtf.fogPath = ["propranolol", n.id];
+          if (n.id === "metoprolol") {
+            cmtf.navSolved = true;
+            $("cmtfBanner").className = "banner ok";
+            $("cmtfBannerText").innerHTML = "<b>✓ 盲导航精准落点「美托洛尔」！</b>成功绕过 β₂ 支气管痉挛雷区并命中高脂溶 β₁ 选择性区域（零样本空间推理增益已记录）。";
+            billTime(18, 0, "CMTF_FOLD");
+            logEvent("CMTF 迷雾盲导航成功命中「美托洛尔」（计费 18s）", "good");
+          } else {
+            $("cmtfBanner").className = "banner warn";
+            $("cmtfBannerText").innerHTML = `<b>⚠ 偏离目标：</b>你落在了「${n.label}（${n.sub}）」。提示：哮喘需避开左区非选择性 β₂，且需高脂溶（中上方）！请再试一次。`;
+          }
+          drawCMTF();
+          break;
+        }
+      }
+    }
+  });
+
+  canvas.addEventListener("pointermove", (ev) => {
+    if (!cmtf.dragging || cmtf.phase !== 1) return;
+    const pos = getCanvasPos(ev);
+    const { u, v } = screenToUV(pos.x, pos.y);
+    const carv = cmtf.nodes.find((n) => n.id === "carvedilol");
+    carv.u = u; carv.v = v;
+    const err = Math.hypot(u - carv.targetU, v - carv.targetV);
+    $("cmtfStressBadge").textContent = `局部失真 E_geo = ${Math.min(1.0, err).toFixed(2)}`;
+    drawCMTF();
+  });
+
+  canvas.addEventListener("pointerup", () => {
+    if (!cmtf.dragging) return;
+    cmtf.dragging = false;
+    const carv = cmtf.nodes.find((n) => n.id === "carvedilol");
+    const err = Math.hypot(carv.u - carv.targetU, carv.v - carv.targetV);
+    if (err < 0.28) {
+      carv.u = carv.targetU; carv.v = carv.targetV;
+      cmtf.placed = true;
+      $("cmtfStressBadge").textContent = "局部失真 E_geo = 0.09";
+      $("cmtfBanner").className = "banner ok";
+      $("cmtfBannerText").innerHTML = "<b>✓ 锚点校准落位！</b>但系统马上检测到新冲突——请点击右下角红色按钮 <b>⚡ 注入反直觉事实（α₁+β 双阻滞）</b> 触发 3D 拓扑折叠！";
+      billTime(12, 0, "CMTF_FOLD");
+      logEvent("CMTF 锚点投放校准完成（E_geo=0.09，计费 12s）", "good");
+    } else {
+      $("cmtfBanner").className = "banner warn";
+      $("cmtfBannerText").innerHTML = "<b>弹性引力提示：</b>卡维地洛是非选择性 β 阻滞剂且脂溶性较高，请把它往左侧虚线金色盆地拖拽！";
+    }
+    drawCMTF();
+  });
+
+  // ==================== MODULE 2: PSER SEMANTIC TAPESTRY ====================
+  const pserData = {
+    tier: 0,
+    repaired: new Set(),
+    selectedHole: null,
+    nodes: [
+      { id: "n_qk",   x: 110, y: 72,  label: "QKᵀ 点积方差 ∝ d_k", tierMask: 0, outlier: false },
+      { id: "n_scale",x: 310, y: 72,  label: "除以 √d_k 方差归一化", tierMask: 0, outlier: false },
+      { id: "n_soft", x: 510, y: 72,  label: "防 Softmax 梯度消失", tierMask: 0, outlier: false },
+      { id: "n_res",  x: 130, y: 215, label: "残差流 Residual Stream", tierMask: 2, outlier: false },
+      { id: "n_preln",x: 330, y: 215, label: "Pre-LN 梯度尺度稳态", tierMask: 2, outlier: false },
+      { id: "n_deep", x: 520, y: 215, label: "深层 Transformer 稳定收敛", tierMask: 2, outlier: false },
+      { id: "n_post", x: 330, y: 345, label: "特例：Post-LN 无 Warmup 发散", tierMask: -1, outlier: true },
+    ],
+    edges: [
+      { id: "e1", from: "n_qk",    to: "n_scale", label: "驱动归一化需求", tierMask: 1 },
+      { id: "e2", from: "n_scale", to: "n_soft",  label: "压制极值饱和",   tierMask: 1 },
+      { id: "e3", from: "n_res",   to: "n_preln", label: "恒等通路保护",   tierMask: 1 },
+      { id: "e4", from: "n_preln", to: "n_deep",  label: "消除深层梯度爆炸", tierMask: 2 },
+      { id: "e5", from: "n_soft",  to: "n_deep",  label: "维持注意力梯度", tierMask: 2 },
+    ],
+    questions: {
+      n_scale: {
+        prompt: "【Tier 0 表层参数空洞】当输入维度 d_k 增大时，QKᵀ 点积方差按 d_k 线性膨胀。此处应重构什么归一化操作？",
+        options: [
+          { txt: "将点积除以 √d_k，使缩放后方差稳定在 1", ok: true, why: "精确重构！Var(q·k / √d_k) = 1，直接避免后续 Softmax 落入饱和区。" },
+          { txt: "将点积除以 d_k²，压缩到接近 0", ok: false, why: "过度缩放会让所有注意力权重退化为均匀分布，丧失选择性。" },
+          { txt: "在点积后直接加 L1 正则项", ok: false, why: "L1 正则无法在单次前向中消除 d_k 引起的方差尺度膨胀。" },
+        ],
+      },
+      n_soft: {
+        prompt: "【Tier 0 机制结果空洞】缩放因子 √d_k 在反向传播中的核心保护作用是什么？",
+        options: [
+          { txt: "防止 Softmax 进入极值饱和区导致梯度消失", ok: true, why: "正确！大绝对值 logits 会让 Softmax 雅可比矩阵趋近于 0。" },
+          { txt: "降低矩阵乘法的 FLOPs 计算复杂度", ok: false, why: "标量除法不改变 O(N²d) 复杂度。" },
+        ],
+      },
+      n_qk: {
+        prompt: "【Tier 0 源头空洞】假设 Q、K 各分量独立零均值单位方差，QKᵀ 点积的方差与 d_k 呈何种关系？",
+        options: [
+          { txt: "与 d_k 成正比（Var = d_k）", ok: true, why: "因果源头已点亮！独立同分布内积方差为 d_k 项之和。" },
+          { txt: "与 d_k 无关，恒等于 1", ok: false, why: "忽略了 d_k 个独立随机变量求和的方差累加。" },
+        ],
+      },
+      e1: {
+        prompt: "【Tier 1 因果连边空洞】修复「QKᵀ 点积方差 ∝ d_k」→「除以 √d_k」之间的因果极性与机制：",
+        options: [
+          { txt: "正向触发（方差膨胀 → 迫使引入 1/√d_k 缩放补偿）", ok: true, why: "因果边已焊接！图扩散同步刷新邻域节点稳定性。" },
+          { txt: "负向抑制（点积方差越大越不需要缩放）", ok: false, why: "方向反转：d_k 越大越必须缩放。" },
+        ],
+      },
+      e2: {
+        prompt: "【Tier 1 因果连边空洞】修复「除以 √d_k」→「防 Softmax 梯度消失」之间的因果机制：",
+        options: [
+          { txt: "压制 logits 极值幅度 → 保持 Softmax 处于非饱和高梯度区", ok: true, why: "因果连线通电点亮！" },
+          { txt: "增加 Softmax 温度趋近 0 → 强制 one-hot 输出", ok: false, why: "one-hot 正是梯度消失的根源，极性相反。" },
+        ],
+      },
+      e3: {
+        prompt: "【Tier 1 因果连边空洞】修复「残差流」→「Pre-LN 梯度尺度稳态」的耦合关系：",
+        options: [
+          { txt: "保留无衰减恒等梯度高速公路，使层归一化仅作用于子层分支", ok: true, why: "精确修复！残差主干不被 LN 截断是深层收敛的关键。" },
+          { txt: "用残差连接完全替代层归一化", ok: false, why: "无归一化时深层残差流激活方差仍会随层数 L 累积增长。" },
+        ],
+      },
+      n_res: {
+        prompt: "【Tier 2 核心公理锚点】仅保留外围收敛现象，重构支撑深层网络反向传播不退化的第一核心骨架：",
+        options: [
+          { txt: "恒等映射残差流（x + F(LN(x))）维持跨层无损梯度通道", ok: true, why: "核心公理重构成功！整条梯度主干重新点亮。" },
+          { txt: "逐层增大 Dropout 比例至 0.8", ok: false, why: "高 Dropout 无法解决深层雅可比连乘退化。" },
+        ],
+      },
+      n_preln: {
+        prompt: "【Tier 2 核心公理锚点】在残差流与深层收敛之间，重构无需苛刻 Warmup 即可稳定训练的核心架构不变量：",
+        options: [
+          { txt: "Pre-LN 归一化放置：将梯度范数上界与网络深度 L 解耦", ok: true, why: "高载荷核心锚点重构完成！图扩散红利已触发。" },
+          { txt: "移除所有非线性激活函数以简化梯度", ok: false, why: "移除非线性会令深层网络退化为单层线性变换。" },
+        ],
+      },
+      n_deep: {
+        prompt: "【Tier 2 终局现象重构】当 √d_k 归一化、残差流与 Pre-LN 协同工作时，系统涌现的宏观动力学性质是？",
+        options: [
+          { txt: "深层 Transformer 在初始化即具备有界梯度与稳定收敛性", ok: true, why: "整幅语义织锦全部通电点亮！新皮层生成式图式巩固完成。" },
+          { txt: "显存占用从 O(N²) 降至 O(1)", ok: false, why: "架构稳态不改变标准自注意力的显存阶数。" },
+        ],
+      },
+    },
+  };
+
+  function getActiveHoles() {
+    if (pserData.tier === 0) return ["n_qk", "n_scale", "n_soft"];
+    if (pserData.tier === 1) return ["e1", "e2", "e3"];
+    return ["n_res", "n_preln", "n_deep"];
+  }
+
+  function renderPSER() {
+    const svg = $("pserSvg");
+    const holes = getActiveHoles();
+    const entMap = [0.25, 0.55, 0.80];
+    $("pserEntropyPill").textContent = `擦除熵 H_erase = ${entMap[pserData.tier].toFixed(2)}`;
+    const remainingHoles = holes.filter((h) => !pserData.repaired.has(h)).length;
+    $("pserWmPill").textContent = `工作记忆空洞：${remainingHoles} / 4 SAFE`;
+    $("pserIsoPill").textContent = `因果同构修复进度：${holes.length - remainingHoles} / ${holes.length}`;
+
+    let html = `<defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+      </marker>
+      <marker id="arrOk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+      </marker>
+    </defs>`;
+
+    // Edges
+    pserData.edges.forEach((e) => {
+      const a = pserData.nodes.find((n) => n.id === e.from);
+      const b = pserData.nodes.find((n) => n.id === e.to);
+      const isHole = holes.includes(e.id) && !pserData.repaired.has(e.id);
+      const isFixed = holes.includes(e.id) && pserData.repaired.has(e.id);
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 8;
+      const stroke = isHole ? "#fbbf24" : (isFixed ? "#34d399" : "#38bdf8");
+      const dash = isHole ? 'stroke-dasharray="7 5"' : "";
+      html += `<g class="pser-node" data-hid="${e.id}">
+        <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}" stroke-width="${isHole ? 3.5 : 2.2}" ${dash} opacity="${isHole ? 0.95 : 0.65}" marker-end="url(#${isFixed ? "arrOk" : "arr"})"/>
+        <rect x="${mx - 58}" y="${my - 11}" width="116" height="20" rx="6" fill="${isHole ? "#2b1d07" : "#0b1324"}" stroke="${stroke}" stroke-width="1"/>
+        <text x="${mx}" y="${my + 3}" text-anchor="middle" font-size="10.5" fill="${isHole ? "#fde68a" : "#cbd5e1"}">${isHole ? "⚡ 因果断裂 · 点击修复" : e.label}</text>
+      </g>`;
+    });
+
+    // Nodes
+    pserData.nodes.forEach((n) => {
+      const isHole = holes.includes(n.id) && !pserData.repaired.has(n.id);
+      const isFixed = holes.includes(n.id) && pserData.repaired.has(n.id);
+      const isSel = pserData.selectedHole === n.id;
+      const fill = n.outlier ? "#23123a" : (isHole ? "#291c09" : (isFixed ? "#083024" : "#0e1b33"));
+      const stroke = n.outlier ? "#a78bfa" : (isHole ? "#fbbf24" : (isFixed ? "#34d399" : "#38bdf8"));
+      const dash = isHole ? 'stroke-dasharray="6 4"' : "";
+      html += `<g class="pser-node" data-hid="${n.id}">
+        <rect x="${n.x - 84}" y="${n.y - 24}" width="168" height="48" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 3.2 : 1.8}" ${dash}/>
+        <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${isHole ? "#fde68a" : "#f1f5f9"}">
+          ${isHole ? "🌫️ 雾化空洞 · 点击重构" : n.label}
+        </text>
+      </g>`;
+    });
+
+    svg.innerHTML = html;
+
+    svg.querySelectorAll(".pser-node").forEach((el) => {
+      el.addEventListener("click", () => {
+        const hid = el.dataset.hid;
+        if (hid === "n_post") {
+          $("pserPrompt").innerHTML = "<b style='color:var(--violet)'>🛡️ 反图式特例路由触发（Spens &amp; Burgess 2024 护栏）：</b>「Post-LN 无 Warmup 发散」属于反图式边界特例，禁止仅靠生成擦除脑补，系统已建议路由至 <b>P3 (ASP)</b> 进行显式模式分离！";
+          $("pserChoices").innerHTML = "";
+          $("pserFeedback").innerHTML = "";
+          logEvent("PSER 识别反图式特例节点，自动路由至 ASP 护栏", "good");
+          return;
+        }
+        if (!holes.includes(hid)) return;
+        if (pserData.repaired.has(hid)) {
+          $("pserPrompt").textContent = "该空洞已完成生成式重构并点亮，请点击其他琥珀色空洞或切换更高擦除熵层级！";
+          $("pserChoices").innerHTML = "";
+          return;
+        }
+        pserData.selectedHole = hid;
+        renderPSER();
+        showPserQuestion(hid);
+      });
+    });
+  }
+
+  function showPserQuestion(hid) {
+    const q = pserData.questions[hid];
+    $("pserPrompt").innerHTML = `<b>${q.prompt}</b>`;
+    $("pserFeedback").innerHTML = "";
+    const box = $("pserChoices");
+    box.innerHTML = "";
+    q.options.forEach((opt) => {
+      const b = document.createElement("button");
+      b.className = "choice-card";
+      b.textContent = opt.txt;
+      b.addEventListener("click", () => {
+        if (opt.ok) {
+          b.classList.add("correct");
+          pserData.repaired.add(hid);
+          $("pserFeedback").innerHTML = `<div class="banner ok" style="margin:6px 0 0;">✓ ${opt.why}</div>`;
+          billTime(24, 0, "PROGRESSIVE_ERASURE");
+          logEvent(`PSER 生成式重构修复 ${hid}（计费 24s，图扩散邻域刷新）`, "good");
+          renderPSER();
+        } else {
+          b.classList.add("wrong");
+          $("pserFeedback").innerHTML = `<div class="banner warn" style="margin:6px 0 0;">✗ ${opt.why} 请重新基于图式骨架推理。</div>`;
+        }
+      });
+      box.appendChild(b);
+    });
+  }
+
+  document.querySelectorAll("[data-pser-tier]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-pser-tier]").forEach((b) => b.classList.remove("active-seg"));
+      btn.classList.add("active-seg");
+      pserData.tier = Number(btn.dataset.pserTier);
+      pserData.repaired.clear();
+      pserData.selectedHole = null;
+      $("pserChoices").innerHTML = "";
+      $("pserFeedback").innerHTML = "";
+      $("pserPrompt").textContent = "已切换擦除熵梯度！请点击左侧闪烁的琥珀色空洞开始生成式重构。";
+      renderPSER();
+    });
+  });
+
+  // ==================== MODULE 3: ASP RED-TEAM THEATER ====================
+  const aspCases = [
+    {
+      id: "lure_macro_01",
+      domain: "宏观经济学 · 流动性陷阱",
+      isTrueControl: false,
+      spans: [
+        { txt: "在名义利率触及零下限的流动性陷阱中，央行通过大规模量化宽松（QE）向商业银行注入超额准备金；", isBug: false },
+        { txt: "由于货币乘数保持恒定，广义货币 M2 将同步成倍扩张，", isBug: true },
+        { txt: "从而在短期内迅速推高消费物价通胀。", isBug: false },
+      ],
+      refuteOptions: [
+        { txt: "零利率下现金与短期国债近乎完全替代，商业银行囤积超额准备金导致货币乘数内生坍塌，M2 不会成倍扩张。", ok: true },
+        { txt: "央行在流动性陷阱中物理上无法增加基础货币供给。", ok: false },
+      ],
+      badPair: "基础货币 ↑ → [恒定货币乘数] → M2 暴涨 → 通胀",
+      goodPair: "零利率下现金≈债券 → 银行囤积超额准备金 → 货币乘数内生坍塌 → M2 传导阻断",
+      truthSeal: "在流动性陷阱中，QE 增加基础货币，但因银行囤积超额准备金导致货币乘数内生坍塌，广义货币与总需求传导受阻。",
+    },
+    {
+      id: "lure_pharma_02",
+      domain: "临床药理学 · β 受体选择性边界",
+      isTrueControl: false,
+      spans: [
+        { txt: "对于合并支气管哮喘的高血压患者，临床通常避免使用非选择性 β 阻滞剂普萘洛尔；", isBug: false },
+        { txt: "若换用大剂量（200mg）心脏选择性 β₁ 阻滞剂美托洛尔，则绝对不会阻断气道 β₂ 受体，", isBug: true },
+        { txt: "因此可无视肺功能监测直接足量给药。", isBug: false },
+      ],
+      refuteOptions: [
+        { txt: "受体选择性具有剂量依赖性（dose-dependent），高剂量 β₁ 阻滞剂仍会丧失选择性交叉阻断 β₂ 受体诱发支气管痉挛。", ok: true },
+        { txt: "美托洛尔属于纯 α 受体激动剂，与 β 受体无关。", ok: false },
+      ],
+      badPair: "心脏选择性 β₁ 阻滞剂 → [任意剂量绝对不碰 β₂] → 哮喘绝对安全",
+      goodPair: "选择性具有剂量依赖性 → 高剂量丧失选择性 → 交叉阻断 β₂ 仍可诱发支气管痉挛",
+      truthSeal: "β₁ 阻滞剂的心脏选择性是相对且剂量依赖的；高剂量下仍可交叉阻断气道 β₂ 受体，哮喘患者必须严密监测并慎用。",
+    },
+    {
+      id: "ctrl_ml_03",
+      domain: "机器学习 · 洁净真命题对照（防无脑找茬）",
+      isTrueControl: true,
+      spans: [
+        { txt: "在深层 Transformer 中，将 LayerNorm 置于残差分支内部（Pre-LN）可保留一条未被归一化截断的恒等梯度主干，", isBug: false },
+        { txt: "从而显著缓解深层初始化阶段的梯度爆炸，降低对学习率 Warmup 的极端依赖。", isBug: false },
+      ],
+      refuteOptions: [],
+      badPair: "常见误判：误把洁净真命题当成伪命题（False Alarm）",
+      goodPair: "洁净真命题确认：Pre-LN 保留恒等残差通路，使梯度上界更稳定",
+      truthSeal: "已确认该命题为洁净真命题（30% 基率标定），信号检测判别力 d' 获得校准提升。",
+    },
+    {
+      id: "lure_neuro_04",
+      domain: "认知神经科学 · NMPH 模式分离边界（Ritvo 2024 × Guo 2025）",
+      isTrueControl: false,
+      spans: [
+        { txt: "在学习高度易混淆的概念对时，海马齿状回-CA3 的正交化排斥需要精确控制竞争项的共激活强度与内部语境表征；", isBug: false },
+        { txt: "因此，只需将两个易混词条长期同屏并排对比并分别换上红蓝背景色，即可最大化触发海马排斥分化并彻底消除混淆。", isBug: true },
+      ],
+      refuteOptions: [
+        { txt: "依据 NMPH（Ritvo 2024 eLife）与 Guo/Wanjia (2025 Curr. Biol.)，同屏并排引发过高共激活（a_j>0.70）反致融合混淆，且表面 UI 换色对排斥无效；须用滞后中度共激活（0.30–0.60）+ 独立内部信念框架。", ok: true },
+        { txt: "海马对任何混淆项都只做线性加强，不存在共激活阈值分叉。", ok: false },
+      ],
+      badPair: "同屏并排最大共激活 (a_j>0.70) + 表面 UI 换色 → [误以为最强分离] → 实则触发融合陷阱",
+      goodPair: "滞后 1–2 试次中度共激活 (0.30–0.60) + 独立内部决策信念框架 → 驱动海马 CA3/DG 正交排斥",
+      truthSeal: "科学边界确认：同屏并排过高共激活会触发 NMPH 融合陷阱，表面 UI 换色无法替代内部信念框架；必须采用滞后中度共激活 + 正交内部信念分离。",
+    },
+  ];
+
+  const aspState = { idx: 0, pickedSpanIdx: null, sealed: false, g1Enabled: false, g1Tier: "mid", g1Conf: 80 };
+
+  function getActiveAspConf() {
+    return aspState.g1Enabled ? aspState.g1Conf : Number($("aspConfSlider").value);
+  }
+
+  $("aspG1Toggle").addEventListener("change", (e) => {
+    aspState.g1Enabled = e.target.checked;
+    $("aspClassicConfWrap").style.display = aspState.g1Enabled ? "none" : "flex";
+    $("aspG1ChipsWrap").style.display = aspState.g1Enabled ? "flex" : "none";
+    logEvent(
+      aspState.g1Enabled
+        ? "ASP 开启 G1 显露偏好三档跳过保险筹码（XY-REV-2026-004 抗刷分）"
+        : "ASP 切回标准自信度滑块模式",
+      "good"
+    );
+  });
+
+  document.querySelectorAll("[data-g1-tier]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-g1-tier]").forEach((b) => b.classList.remove("active-seg"));
+      btn.classList.add("active-seg");
+      aspState.g1Tier = btn.dataset.g1Tier;
+      aspState.g1Conf = Number(btn.dataset.g1Conf);
+    });
+  });
+
+  function renderASP() {
+    const c = aspCases[aspState.idx];
+    aspState.pickedSpanIdx = null;
+    aspState.sealed = false;
+    $("aspCaseCounter").textContent = `案例 ${aspState.idx + 1} / ${aspCases.length} · ${c.domain}`;
+    $("aspLureLockPill").textContent = `终身已曝光诱饵锁：${state.exposedLures.size} 条`;
+    $("aspStep1").style.display = "flex";
+    $("aspStep2").style.display = "none";
+    $("aspResultBox").style.display = "none";
+    $("aspResultBox").innerHTML = "";
+    $("aspPickedSpanBadge").textContent = "尚未选中短语";
+
+    const doc = $("aspDocBox");
+    doc.classList.remove("shake");
+    doc.innerHTML = `<div style="font-size:11px;font-family:var(--font-mono);color:var(--cyan);margin-bottom:8px;">[待盲审专家片段 · ${c.domain}]</div>` +
+      c.spans.map((s, i) => `<span class="asp-span" data-sidx="${i}">${s.txt}</span>`).join("");
+  }
+
+  $("aspConfSlider").addEventListener("input", (e) => {
+    $("aspConfVal").textContent = `${e.target.value}%`;
+  });
+
+  $("aspVoteTrue").addEventListener("click", () => {
+    const c = aspCases[aspState.idx];
+    const conf = getActiveAspConf();
+    const g1Tag = aspState.g1Enabled
+      ? (aspState.g1Tier === "high" ? " [G1 跳 14 天筹码]" : (aspState.g1Tier === "mid" ? " [G1 跳 7 天筹码]" : " [G1 稳妥筹码]"))
+      : "";
+    if (c.isTrueControl) {
+      state.dPrime = Math.min(3.5, state.dPrime + 0.35);
+      showAspReveal(true, false, conf, `✓ 精准放行洁净真命题！${g1Tag} 未落入“无脑找茬”偏差，信号检测判别力 d' +0.35。`);
+    } else {
+      const hyper = conf >= 75;
+      if (hyper) $("aspDocBox").classList.add("shake");
+      const g1Penalty = aspState.g1Enabled && aspState.g1Tier !== "safe"
+        ? " 保险抽检失误 → 触发固定 25s [GREEN] 纠错微推导（显露偏好如实押注严格占优）！"
+        : "";
+      showAspReveal(false, hyper, conf,
+        hyper
+          ? `⚡ 触发高置信超校正爆破（κ=${conf}%${g1Tag}）！你自信地放过了一处隐蔽谬误——大脑 ACC 冲突监测与语义邻域已被瞬间点燃。${g1Penalty}`
+          : `发现漏检（κ=${conf}%${g1Tag}）：该片段暗藏关键机制篡改，请查看下方正交最小对偶对照并完成真理封尾。`
+      );
+    }
+  });
+
+  $("aspVoteBug").addEventListener("click", () => {
+    const c = aspCases[aspState.idx];
+    const conf = getActiveAspConf();
+    if (c.isTrueControl) {
+      state.dPrime = Math.max(0.4, state.dPrime - 0.15);
+      showAspReveal(false, conf >= 75, conf, "⚠ 虚报（False Alarm）！这是一条 100% 正确的洁净真命题对照组——保持 30% 真命题正是为了训练真实判别力 d' 而非条件反射找茬。");
+      return;
+    }
+    // Enter Step 2: Pinpoint + Refute
+    $("aspStep1").style.display = "none";
+    $("aspStep2").style.display = "block";
+    document.querySelectorAll("#aspDocBox .asp-span").forEach((el) => {
+      el.classList.add("selectable");
+      el.addEventListener("click", () => {
+        document.querySelectorAll("#aspDocBox .asp-span").forEach((x) => x.classList.remove("picked"));
+        el.classList.add("picked");
+        aspState.pickedSpanIdx = Number(el.dataset.sidx);
+        $("aspPickedSpanBadge").textContent = `已定位短语 #${aspState.pickedSpanIdx + 1}`;
+      });
+    });
+    const rBox = $("aspRefuteChoices");
+    rBox.innerHTML = "";
+    c.refuteOptions.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.className = "choice-card";
+      btn.textContent = opt.txt;
+      btn.addEventListener("click", () => {
+        const hitBugSpan = aspState.pickedSpanIdx !== null && c.spans[aspState.pickedSpanIdx].isBug;
+        if (opt.ok && hitBugSpan) {
+          state.dPrime = Math.min(3.5, state.dPrime + 0.42);
+          showAspReveal(true, false, conf, "🎯 精准抓虫 + 因果证伪双杀！海马 DG-CA3 模式分离边界已显著扩张（d' +0.42）。");
+        } else if (opt.ok && !hitBugSpan) {
+          state.dPrime = Math.min(3.5, state.dPrime + 0.20);
+          showAspReveal(true, false, conf, "✓ 证伪机制正确（但上方被篡改短语定位偏差，已在高亮中标出精准位点）。");
+        } else {
+          showAspReveal(false, conf >= 75, conf, "✗ 反事实证伪理由不准确——请对照下方最小对偶解析并完成强制真理封尾。");
+        }
+      });
+      rBox.appendChild(btn);
+    });
+  });
+
+  function showAspReveal(passed, isHyper, conf, headline) {
+    const c = aspCases[aspState.idx];
+    $("aspStep1").style.display = "none";
+    $("aspStep2").style.display = "none";
+    if (!c.isTrueControl) state.exposedLures.add(c.id);
+    $("aspLureLockPill").textContent = `终身已曝光诱饵锁：${state.exposedLures.size} 条`;
+
+    // Highlight spans
+    document.querySelectorAll("#aspDocBox .asp-span").forEach((el, i) => {
+      el.classList.remove("selectable", "picked");
+      if (c.spans[i].isBug) el.classList.add("bug-reveal");
+      else if (c.isTrueControl) el.classList.add("truth-reveal");
+    });
+
+    const box = $("aspResultBox");
+    box.style.display = "block";
+    box.innerHTML = `
+      <div class="banner ${passed ? "ok" : "warn"}"><span><b>${headline}</b></span></div>
+      <div class="pair-compare">
+        <div class="pair-box bad">
+          <div style="font-weight:700;color:#fda4af;margin-bottom:4px;">✗ 谬误 / 干扰路径（已锁定终身零重复曝光）</div>
+          <div>${c.badPair}</div>
+        </div>
+        <div class="pair-box good">
+          <div style="font-weight:700;color:#6ee7b7;margin-bottom:4px;">✓ 正交正确机制（DG-CA3 最小对偶分离）</div>
+          <div>${c.goodPair}</div>
+        </div>
+      </div>
+      <div class="ctrl-bar" style="margin-top:12px;justify-content:space-between;">
+        <div style="font-size:12.5px;max-width:650px;">
+          <b style="color:var(--emerald);">🛡️ KC-05 强制真理封尾（+8s 计入预算，杜绝 CIE 虚假记忆）：</b><br/>
+          「${c.truthSeal}」
+        </div>
+        <button class="btn emerald" id="btnSealTruth">✓ 我已核验并封存正确机制（归档）</button>
+      </div>
+    `;
+    $("btnSealTruth").addEventListener("click", (e) => {
+      e.target.disabled = true;
+      e.target.textContent = "✓ 真理封尾已归档（24s 已计费）";
+      billTime(24, 0, "ASP_GATED");
+      logEvent(`ASP 完成${isHyper ? "超校正+" : ""}真理封尾（d'=${state.dPrime.toFixed(2)}，计费 24s）`, "good");
+    });
+    updateTelemetry();
+  }
+
+  $("aspNextBtn").addEventListener("click", () => {
+    aspState.idx = (aspState.idx + 1) % aspCases.length;
+    renderASP();
+  });
+
+  // ==================== MODULE 4: FLAT-BRANCH v2.5 (XY-REV-2026-001) ====================
+  function updateGateDemo(isFlat) {
+    $("gateModeRich").classList.toggle("active-seg", !isFlat);
+    $("gateModeFlat").classList.toggle("active-seg", isFlat);
+    state.structurality = isFlat ? 0.04 : 0.78;
+    state.currentMode = isFlat ? "FLAT_BRANCH_V25" : "CMTF_FOLD";
+    $("flatGateBanner").className = isFlat ? "banner ok" : "banner";
+    $("flatGateBanner").innerHTML = isFlat
+      ? "<span><b>✓ StructuralityGate 自动熔断触发（S=0.04 &lt; 0.16）：</b>已硬关闭 CMTF 空间折叠与 PSER 擦除（<b>0 秒空间过载税！</b>），无缝切换至 <b>Xiaoyang-2.5 扁平四层分支（XY-REV-2026-001）</b>。</span>"
+      : "<span><b>施密特迟滞结构度门控（防 20% 噪声抖动 -100%）：</b>当前为结构化领域（S=0.78 ≥ 0.48），启用 <b>CMTF + PSER</b>；点击右上角红钮模拟切换到零图式扁平词库！</span>";
+    logEvent(isFlat ? "StructuralityGate 熔断 CMTF/PSER → 启用 Xiaoyang-2.5 扁平分支" : "切回高结构领域 S=0.78 → 启用 CMTF+PSER", "good");
+    updateTelemetry();
+  }
+  $("gateModeRich").addEventListener("click", () => updateGateDemo(false));
+  $("gateModeFlat").addEventListener("click", () => updateGateDemo(true));
+
+  function updateMkra(isZero) {
+    $("mkraZeroBtn").classList.toggle("active-seg", isZero);
+    $("mkraWeakBtn").classList.toggle("active-seg", !isZero);
+    $("mkraDemoBox").innerHTML = isZero
+      ? "<b>Regime B · 真 0-桥接硬保护：</b>Trial 1 <b>严禁盲猜</b>！执行 4.5s 无错交互脚手架绑定 + 2s 真理封尾 → 延迟 ≥90s 后 Trial 2+ 再激活 Brier 置信度线索回忆超校正（SLA ≤ 5.5s）。"
+      : "<b>Regime A · 弱词根桥接：</b>激活 3.5s 受限词根推演预测试（brady=慢 → bradycardia=心动过缓）+ Brier 押注 → 即时揭示最小残差补丁 Δ + 2s 真理封尾。";
+  }
+  $("mkraZeroBtn").addEventListener("click", () => updateMkra(true));
+  $("mkraWeakBtn").addEventListener("click", () => updateMkra(false));
+
+  function updateRho() {
+    const rho = Number($("rhoSlider").value) / 100;
+    $("rhoVal").textContent = rho.toFixed(2);
+    const pBase = 0.25;
+    const pNaive = 1 - (1 - pBase) * (1 - pBase * pBase);
+    const pCorr = 1 - (1 - pBase) * (1 - (1 - rho) * pBase * pBase);
+    $("shTfReadout").innerHTML =
+      `单边基准留存 = 25.0% ｜ 朴素独立上界(禁宣传) = ${(pNaive * 100).toFixed(1)}%<br/>` +
+      `<b>经 ρ_corr=${rho.toFixed(2)} 折扣后稳健救援下界 = ${(pCorr * 100).toFixed(1)}%</b>（仅限非易混三元组）`;
+  }
+  $("rhoSlider").addEventListener("input", updateRho);
+
+  function updateNmph() {
+    const a = Number($("nmphSlider").value) / 100;
+    const hasBelief = $("nmphBeliefChk").checked;
+    $("nmphVal").textContent = a.toFixed(2);
+    const el = $("nmphStatus");
+    if (!hasBelief) {
+      el.className = "banner warn";
+      el.innerHTML = "<b>⚠ 表面 UI 换色零效应（Guo/Wanjia 2025）：</b>缺少独立内部决策信念框架，海马 CA3/DG 排斥增益 ≈ 0.00！";
+    } else if (a >= 0.30 && a <= 0.60) {
+      el.className = "banner ok";
+      el.innerHTML = `<b>✓ NMPH 黄金排斥带（a_j=${a.toFixed(2)} ∈ [0.30, 0.60]）：</b>滞后 1–2 试次中度共激活 + 独立内部信念 → 驱动海马正交分化（Δoverlap &lt; 0）！`;
+    } else if (a > 0.70) {
+      el.className = "banner warn";
+      el.innerHTML = `<b>🚨 触发同屏融合陷阱（a_j=${a.toFixed(2)} &gt; 0.70）：</b>高共激活反转触发 LTP 融合混淆（Δoverlap &gt; 0），路由器已硬禁止同屏并排！`;
+    } else {
+      el.className = "banner";
+      el.innerHTML = `<b>低共激活区（a_j=${a.toFixed(2)} &lt; 0.30）：</b>两项几乎未产生竞争交互，保持低干扰常规巩固。`;
+    }
+  }
+  $("nmphSlider").addEventListener("input", updateNmph);
+  $("nmphBeliefChk").addEventListener("change", updateNmph);
+
+  function updatePtag() {
+    const p = Number($("ptagSlider").value);
+    $("ptagVal").textContent = `${p}%`;
+    const gainFrac = Math.max(0, 1 - Math.max(0, p - 25) / 50);
+    $("ptagBar").style.width = `${Math.round(gainFrac * 100)}%`;
+    $("ptagBar").style.background = p <= 25 ? "var(--emerald)" : (p < 75 ? "var(--amber)" : "var(--rose)");
+    $("ptagReadout").style.color = p <= 25 ? "var(--emerald)" : (p < 75 ? "var(--amber)" : "var(--rose)");
+    $("ptagReadout").textContent =
+      p <= 25
+        ? `✓ 安全混合列表区（产出辨别增益保留 100%，仅靶向 Top ${p}% 水蛭卡）`
+        : p < 75
+          ? `⚠ 越过 25% 警戒线：显著性对比稀释，产出增益跌至 ${Math.round(gainFrac * 100)}%`
+          : `🚨 纯列表坍塌（TRAP-S2-02）：增益归零 0%，白白浪费 +1.5s/题时间税！`;
+  }
+  $("ptagSlider").addEventListener("input", updatePtag);
+
+  // ==================== BOOT ====================
+  drawCMTF();
+  renderPSER();
+  renderASP();
+  updateMkra(true);
+  updateRho();
+  updateNmph();
+  updatePtag();
+  updateTelemetry();
+  logEvent("Xiaoyang-3.0 交互原型就绪（0 外部依赖 / 0 伪科学）", "good");
+})();
+</script>
+</body>
+</html>

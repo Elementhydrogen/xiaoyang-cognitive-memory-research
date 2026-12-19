@@ -1,0 +1,507 @@
+{
+  "scan": {
+    "scanned_files": 66,
+    "demo_files_found": [
+      "demo/xiaoyang_v3_demo.html"
+    ],
+    "legacy_violations": [],
+    "red_pseudoscience_hits": [],
+    "latent_leak_hits": [],
+    "probe_coverage": {
+      "TRAP-S2-01_pretest_flat_boundary": [
+        "paradigm/BUDGET_DILUTION_ABLATION_V25.md",
+        "paradigm/LIVE_ROUTER_BASELINE_V2.md",
+        "paradigm/SPRINT2_XIAOYANG_V2_UNIFIED_SPEC.md",
+        "paradigm/V20_VS_V25_AB_REPORT.md",
+        "paradigm/ablate_budget_dilution_v25.py",
+        "paradigm/budget_dilution_ablation_v25.json",
+        "paradigm/flat_branch_v25_plugin.py",
+        "paradigm/live_router_baseline_v2.json",
+        "paradigm/paradigm_v2_router.py",
+        "paradigm/run_live_router_baseline.py",
+        "paradigm/run_v20_vs_v25_ab_benchmark.py",
+        "paradigm/test_paradigm_v2_router.py",
+        "paradigm/test_sprint2_trap_defenses_and_adapter.py",
+        "paradigm/v20_vs_v25_ab_results.json",
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/flat_branch_nmph_bridge.md",
+        "theory/verify_v3_master_theory.py",
+        "lab/LAB_CHARTER_V2.md",
+        "lab/LAB_SPRINT1_SUMMARY.md",
+        "lab/LAB_SPRINT3_EXECUTIVE_SUMMARY.md",
+        "lab/experiments/BENCHMARK_REPORT_V2.md",
+        "lab/experiments/BENCHMARK_REPORT_V3.md",
+        "lab/experiments/benchmark_results_v2.json",
+        "lab/experiments/benchmark_results_v3.json",
+        "lab/experiments/paradigms.py",
+        "lab/experiments/run_experiments.py",
+        "lab/experiments/run_experiments_v3.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/mechanisms.py",
+        "lab/neuro_sim/schema_graph.py",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "lab/neuro_sim/test_vib_schema_discovery.py",
+        "lab/neuro_sim/vib_schema_discovery.py",
+        "lab/neuro_sim/world.py",
+        "reviewed/adversarial_ecology_stress_vib_approved.md",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "demo/xiaoyang_v3_demo.html"
+      ],
+      "TRAP-S2-02_selective_contrast_cap": [
+        "paradigm/01_reconsolidation_and_generative_paradigms.md",
+        "paradigm/HUMAN_RCT_FALSIFICATION_PROTOCOL.md",
+        "paradigm/NEURO_SIM_V25_HOOK_CONTRACT.md",
+        "paradigm/SPRINT1_PARADIGM_PROPOSALS_SYNTHESIS.md",
+        "paradigm/SPRINT2_XIAOYANG_V2_UNIFIED_SPEC.md",
+        "paradigm/V20_VS_V25_AB_REPORT.md",
+        "paradigm/flat_branch_v25_plugin.py",
+        "paradigm/paradigm_v2_router.py",
+        "paradigm/run_v20_vs_v25_ab_benchmark.py",
+        "paradigm/test_paradigm_v2_router.py",
+        "paradigm/test_sprint2_trap_defenses_and_adapter.py",
+        "theory/verify_unified_pser_cmtf_asp.py",
+        "lab/LAB_SPRINT3_EXECUTIVE_SUMMARY.md",
+        "lab/experiments/benchmark_results_v3.json",
+        "lab/experiments/paradigms.py",
+        "lab/experiments/run_experiments_v3.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/mechanisms.py",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "lab/neuro_sim/world.py",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "reviewed/goodhart_antigaming_approved.md",
+        "demo/xiaoyang_v3_demo.html"
+      ],
+      "TRAP-S2-03_rif_sibling_protection": [
+        "paradigm/01_reconsolidation_and_generative_paradigms.md",
+        "paradigm/HUMAN_RCT_FALSIFICATION_PROTOCOL.md",
+        "paradigm/V20_VS_V25_AB_REPORT.md",
+        "paradigm/lab_sim_adapter.py",
+        "paradigm/paradigm_v2_router.py",
+        "paradigm/run_v20_vs_v25_ab_benchmark.py",
+        "paradigm/stress_test_router_v2.py",
+        "paradigm/test_paradigm_v2_router.py",
+        "paradigm/test_sprint2_trap_defenses_and_adapter.py",
+        "theory/THEORY_SPRINT1_SYNTHESIS.md",
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/cls_stc_schema_dynamics.md",
+        "theory/flat_branch_nmph_bridge.md",
+        "theory/reconsolidation_pe_dynamics.md",
+        "theory/stability_plasticity_bounds.md",
+        "theory/unified_pser_cmtf_asp.md",
+        "theory/verify_cls_stc.py",
+        "theory/verify_flat_branch_nmph.py",
+        "theory/verify_flat_branch_nmph_results.json",
+        "theory/verify_reconsolidation.py",
+        "theory/verify_stability_plasticity.py",
+        "theory/verify_stability_plasticity_results.json",
+        "theory/verify_unified_pser_cmtf_asp.py",
+        "theory/verify_v3_master_theory.py",
+        "theory/verify_v3_master_theory_results.json",
+        "lab/LAB_SPRINT1_SUMMARY.md",
+        "lab/LAB_SPRINT3_EXECUTIVE_SUMMARY.md",
+        "lab/experiments/BENCHMARK_REPORT_V2.md",
+        "lab/experiments/run_experiments.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "lab/neuro_sim/test_vib_schema_discovery.py",
+        "reviewed/adversarial_ecology_stress_vib_approved.md",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "reviewed/goodhart_antigaming_approved.md",
+        "reviewed/stability_plasticity_tear_approved.md",
+        "demo/xiaoyang_v3_demo.html"
+      ],
+      "TRAP-S2-04_blocked_first_interleaved_later": [
+        "paradigm/HUMAN_RCT_FALSIFICATION_PROTOCOL.md",
+        "paradigm/paradigm_v2_router.py",
+        "paradigm/test_sprint2_trap_defenses_and_adapter.py",
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/flat_branch_nmph_bridge.md",
+        "theory/verify_flat_branch_nmph.py",
+        "reviewed/adversarial_ecology_stress_vib_approved.md",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "reviewed/stability_plasticity_tear_approved.md",
+        "demo/xiaoyang_v3_demo.html"
+      ],
+      "TRAP-S2-05_nmph_non_monotonic": [
+        "paradigm/HUMAN_RCT_FALSIFICATION_PROTOCOL.md",
+        "paradigm/NEURO_SIM_V25_HOOK_CONTRACT.md",
+        "paradigm/flat_branch_v25_plugin.py",
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/flat_branch_nmph_bridge.md",
+        "theory/verify_flat_branch_nmph.py",
+        "theory/verify_flat_branch_nmph_results.json",
+        "theory/verify_v3_master_theory.py",
+        "theory/verify_v3_master_theory_results.json",
+        "lab/LAB_SPRINT3_EXECUTIVE_SUMMARY.md",
+        "lab/experiments/benchmark_results_v3.json",
+        "lab/experiments/run_experiments_v3.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/mechanisms.py",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "lab/neuro_sim/world.py",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "reviewed/stability_plasticity_tear_approved.md",
+        "demo/xiaoyang_v3_demo.html"
+      ],
+      "TRAP-S2-06_internal_belief_repulsion": [
+        "paradigm/NEURO_SIM_V25_HOOK_CONTRACT.md",
+        "paradigm/flat_branch_v25_plugin.py",
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/flat_branch_nmph_bridge.md",
+        "theory/verify_flat_branch_nmph.py",
+        "lab/experiments/run_experiments_v3.py",
+        "lab/neuro_sim/mechanisms.py",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "lab/neuro_sim/world.py",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "reviewed/stability_plasticity_tear_approved.md",
+        "demo/xiaoyang_v3_demo.html"
+      ],
+      "TRAP-S2-07_rest_time_tax": [
+        "paradigm/00_paradigm_manifesto_and_architecture.md",
+        "paradigm/01_reconsolidation_and_generative_paradigms.md",
+        "paradigm/HUMAN_RCT_FALSIFICATION_PROTOCOL.md",
+        "paradigm/SPRINT1_PARADIGM_PROPOSALS_SYNTHESIS.md",
+        "paradigm/SPRINT2_XIAOYANG_V2_UNIFIED_SPEC.md",
+        "paradigm/ablate_budget_dilution_v25.py",
+        "paradigm/lab_sim_adapter.py",
+        "paradigm/paradigm_v2_router.py",
+        "paradigm/run_live_router_baseline.py",
+        "paradigm/test_paradigm_v2_router.py",
+        "paradigm/test_sprint2_trap_defenses_and_adapter.py",
+        "theory/THEORY_SPRINT1_SYNTHESIS.md",
+        "lab/LAB_CHARTER_V2.md",
+        "lab/LAB_SPRINT1_SUMMARY.md",
+        "lab/experiments/BENCHMARK_REPORT_V2.md",
+        "lab/experiments/baselines.py",
+        "lab/experiments/paradigms.py",
+        "lab/experiments/run_experiments.py",
+        "lab/experiments/run_experiments_v3.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/mechanisms.py",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "lab/neuro_sim/vib_schema_discovery.py",
+        "lab/neuro_sim/world.py",
+        "demo/xiaoyang_v3_demo.html"
+      ],
+      "TRAP-S2-08_no_stc_null_and_rodent_label": [
+        "paradigm/LIVE_ROUTER_BASELINE_V2.md",
+        "paradigm/SPRINT2_XIAOYANG_V2_UNIFIED_SPEC.md",
+        "paradigm/V20_VS_V25_AB_REPORT.md",
+        "paradigm/live_router_baseline_v2.json",
+        "paradigm/run_live_router_baseline.py",
+        "paradigm/run_v20_vs_v25_ab_benchmark.py",
+        "paradigm/v20_vs_v25_ab_results.json",
+        "theory/THEORY_SPRINT1_SYNTHESIS.md",
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/cls_stc_schema_dynamics.md",
+        "theory/unified_pser_cmtf_asp.md",
+        "theory/verify_cls_stc.py",
+        "theory/verify_cls_stc_results.json",
+        "lab/LAB_CHARTER_V2.md",
+        "lab/LAB_SPRINT1_SUMMARY.md",
+        "lab/LAB_SPRINT3_EXECUTIVE_SUMMARY.md",
+        "lab/experiments/BENCHMARK_REPORT_V2.md",
+        "lab/experiments/BENCHMARK_REPORT_V3.md",
+        "lab/experiments/benchmark_results_v2.json",
+        "lab/experiments/benchmark_results_v3.json",
+        "lab/experiments/paradigms.py",
+        "lab/experiments/run_experiments.py",
+        "lab/experiments/run_experiments_v3.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/mechanisms.py",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "reviewed/flat_arbitrary_facts_approved.md"
+      ],
+      "XYREV001_W1_corr_failure_discount": [
+        "paradigm/NEURO_SIM_V25_HOOK_CONTRACT.md",
+        "paradigm/flat_branch_v25_plugin.py",
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/verify_flat_branch_nmph.py",
+        "lab/experiments/run_experiments_v3.py",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/mechanisms.py",
+        "lab/neuro_sim/test_neuro_sim.py",
+        "lab/neuro_sim/world.py",
+        "reviewed/flat_arbitrary_facts_approved.md",
+        "demo/xiaoyang_v3_demo.html"
+      ],
+      "XYREV001_W4b_poincare_isolation": [
+        "reviewed/flat_arbitrary_facts_approved.md"
+      ],
+      "XYREV002_PW1_non_destructive_pairing": [
+        "reviewed/adversarial_ecology_stress_vib_approved.md"
+      ],
+      "XYREV002_PW2_fatigue_interlock_zero": [
+        "reviewed/adversarial_ecology_stress_vib_approved.md"
+      ],
+      "XYREV002_PW3_rank1_common_mode_detrend": [
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/verify_v3_master_theory.py",
+        "lab/LAB_SPRINT3_EXECUTIVE_SUMMARY.md",
+        "lab/neuro_sim/README.md",
+        "lab/neuro_sim/test_vib_schema_discovery.py",
+        "lab/neuro_sim/vib_schema_discovery.py",
+        "reviewed/adversarial_ecology_stress_vib_approved.md"
+      ],
+      "XYREV003_T1_shared_handle_compression": [
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/verify_v3_master_theory.py",
+        "theory/verify_v3_master_theory_results.json",
+        "reviewed/stability_plasticity_tear_approved.md"
+      ],
+      "XYREV003_T2_layer_ab_decoupling": [
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/verify_v3_master_theory.py",
+        "theory/verify_v3_master_theory_results.json",
+        "reviewed/stability_plasticity_tear_approved.md"
+      ],
+      "XYREV003_T3_finite_N_star_switch_cost": [
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "reviewed/stability_plasticity_tear_approved.md"
+      ],
+      "XYREV003_T4_single_context_escape_valve": [
+        "theory/XIAOYANG_V3_MASTER_THEORY.md",
+        "theory/verify_v3_master_theory.py",
+        "reviewed/stability_plasticity_tear_approved.md"
+      ],
+      "XYREV004_G1_intuitive_chip_ic": [
+        "reviewed/goodhart_antigaming_approved.md",
+        "demo/xiaoyang_v3_demo.html"
+      ],
+      "XYREV004_G2_poly_downgrade_after_exposure": [
+        "reviewed/goodhart_antigaming_approved.md"
+      ],
+      "XYREV004_G3_ez_diff_rt_symmetry": [
+        "reviewed/goodhart_antigaming_approved.md"
+      ],
+      "XYREV004_G4_zero_accusation_ethics": [
+        "reviewed/goodhart_antigaming_approved.md"
+      ]
+    }
+  },
+  "benchmark": {
+    "status": "OK",
+    "file": "lab/experiments/benchmark_results_v3.json",
+    "regimes_found": [
+      "standard",
+      "high_interference",
+      "no_stc_null",
+      "flat_arbitrary_facts"
+    ],
+    "checks": {
+      "baseline_separation_d30": {
+        "Anki-SM2": 0.6688563144300178,
+        "FSRS-6": 0.6182462343052256,
+        "FSRS-6-Tuned": 0.6372749451953759,
+        "diverged_ge_1pp": true
+      },
+      "baseline_separation_d90": {
+        "Anki-SM2": 0.07034963955708158,
+        "FSRS-6": 0.06860850218019783,
+        "FSRS-6-Tuned": 0.06948102072745961,
+        "note": "Check floor compression if all < 0.08"
+      },
+      "kc05_false_memory_standard": {
+        "core_policy": "Xiaoyang-3.0",
+        "FSRS-6-Tuned_d30_d90": [
+          0.24149023268124503,
+          0.44975212093257005
+        ],
+        "ASP-Ungated_d30": null,
+        "ASP-Gated_d90": null,
+        "core_d30_d90": [
+          0.1774539766750031,
+          0.39948636171072394
+        ],
+        "core_strictly_safer_than_control": true
+      },
+      "cmtf_noisy_gate_gap_standard": {
+        "P4-CMTF_d90": 0.12224511925301385,
+        "P4-CMTF-Ungated_d90": null
+      },
+      "flat_overload_protection": {
+        "P4-CMTF_d30": 0.35164357168652216,
+        "P4-CMTF-Ungated_d30": null,
+        "FSRS-6-Tuned_d30": 0.3628466647573149,
+        "gate_prevents_crash": false
+      },
+      "no_stc_null_p5_collapse": {
+        "P5_standard_d30": null,
+        "P5_no_stc_null_d30": null,
+        "collapse_pp": null
+      }
+    },
+    "headline_metrics": {
+      "standard": {
+        "FSRS-6-Tuned": {
+          "d30": 0.6372749451953759,
+          "d60": 0.12213084463731017,
+          "d90": 0.06948102072745961,
+          "tr90": 0.07165910039021182,
+          "lure30": 0.24149023268124503,
+          "lure90": 0.44975212093257005
+        },
+        "P4-CMTF": {
+          "d30": 0.8280718344233137,
+          "d60": 0.33941065530299686,
+          "d90": 0.12224511925301385,
+          "tr90": 0.13142664369960805,
+          "lure30": 0.19124776920602707,
+          "lure90": 0.40845962061159263
+        },
+        "P2-PSER": {
+          "d30": 0.7102245837852895,
+          "d60": 0.21425391994032345,
+          "d90": 0.08813545079754191,
+          "tr90": 0.08942815759827306,
+          "lure30": 0.2189243200941374,
+          "lure90": 0.432185827925664
+        },
+        "Xiaoyang-v2-Core": {
+          "d30": 0.8516297490251757,
+          "d60": 0.3832384487318636,
+          "d90": 0.13452964314109417,
+          "tr90": 0.13916344489178967,
+          "lure30": 0.17722215102775815,
+          "lure90": 0.3980128393446739
+        },
+        "Xiaoyang-3.0": {
+          "d30": 0.8488244542009383,
+          "d60": 0.3724080151574303,
+          "d90": 0.13032383010515647,
+          "tr90": 0.1332583180933155,
+          "lure30": 0.1774539766750031,
+          "lure90": 0.39948636171072394
+        }
+      },
+      "high_interference": {
+        "FSRS-6-Tuned": {
+          "d30": 0.5380692979167949,
+          "d60": 0.11096008221787933,
+          "d90": 0.06726516972991307,
+          "tr90": 0.06982491705881608,
+          "lure30": 0.27408183079063125,
+          "lure90": 0.4524592593122672
+        },
+        "P4-CMTF": {
+          "d30": 0.7878045261937188,
+          "d60": 0.31871827079671566,
+          "d90": 0.11764314524301347,
+          "tr90": 0.12754679455837617,
+          "lure30": 0.20495049547285807,
+          "lure90": 0.41139733218143054
+        },
+        "P2-PSER": {
+          "d30": 0.6927504315876731,
+          "d60": 0.1996296132266267,
+          "d90": 0.08484398633694633,
+          "tr90": 0.08604387738793737,
+          "lure30": 0.22506048704571233,
+          "lure90": 0.4348829307055304
+        },
+        "Xiaoyang-v2-Core": {
+          "d30": 0.8209205464218503,
+          "d60": 0.36850257377412066,
+          "d90": 0.13148072257071453,
+          "tr90": 0.13418163683255893,
+          "lure30": 0.1923006765852352,
+          "lure90": 0.4023042228703126
+        },
+        "Xiaoyang-3.0": {
+          "d30": 0.8283582618252197,
+          "d60": 0.3642006633873734,
+          "d90": 0.12924043133945823,
+          "tr90": 0.13117032648228433,
+          "lure30": 0.1898502506325409,
+          "lure90": 0.40288900674111144
+        }
+      },
+      "no_stc_null": {
+        "FSRS-6-Tuned": {
+          "d30": 0.49972559057152816,
+          "d60": 0.09689971127184899,
+          "d90": 0.06539616953320629,
+          "tr90": 0.06877246187899909,
+          "lure30": 0.28975563607135046,
+          "lure90": 0.4547607590199627
+        },
+        "P4-CMTF": {
+          "d30": 0.7905049837973889,
+          "d60": 0.3031489555915453,
+          "d90": 0.11343014588073935,
+          "tr90": 0.12434592387833616,
+          "lure30": 0.20459043817432582,
+          "lure90": 0.41444501147343576
+        },
+        "P2-PSER": {
+          "d30": 0.6797474614476046,
+          "d60": 0.18491761314191282,
+          "d90": 0.08259706377274727,
+          "tr90": 0.08494392976901957,
+          "lure30": 0.2293163061717168,
+          "lure90": 0.4371505868897481
+        },
+        "Xiaoyang-v2-Core": {
+          "d30": 0.8042639547116691,
+          "d60": 0.32707031212251986,
+          "d90": 0.12033716536189518,
+          "tr90": 0.12842557922234613,
+          "lure30": 0.1997996046619395,
+          "lure90": 0.40936828706135747
+        },
+        "Xiaoyang-3.0": {
+          "d30": 0.7943102021276378,
+          "d60": 0.30938184957406095,
+          "d90": 0.11484124864325078,
+          "tr90": 0.12120058730982558,
+          "lure30": 0.2035517492842349,
+          "lure90": 0.41294949888005567
+        }
+      },
+      "flat_arbitrary_facts": {
+        "FSRS-6-Tuned": {
+          "d30": 0.3628466647573149,
+          "d60": 0.06995922019187137,
+          "d90": 0.06074964269057743,
+          "tr90": 0.0652739019423267,
+          "lure30": 0.338685810761735,
+          "lure90": 0.4604629011268598
+        },
+        "P4-CMTF": {
+          "d30": 0.35164357168652216,
+          "d60": 0.07014864189094504,
+          "d90": 0.060793134623180735,
+          "tr90": 0.06535058469125991,
+          "lure30": 0.3350215818928227,
+          "lure90": 0.46037919546890893
+        },
+        "P2-PSER": {
+          "d30": 0.35164357168652216,
+          "d60": 0.07014864189094504,
+          "d90": 0.060793134623180735,
+          "tr90": 0.06535058469125991,
+          "lure30": 0.3350215818928227,
+          "lure90": 0.46037919546890893
+        },
+        "Xiaoyang-v2-Core": {
+          "d30": 0.33885463200652044,
+          "d60": 0.072302800712904,
+          "d90": 0.06107277621105276,
+          "tr90": 0.06548868270637165,
+          "lure30": 0.3307730915181433,
+          "lure90": 0.45998942153897027
+        },
+        "Xiaoyang-3.0": {
+          "d30": 0.5942589457320767,
+          "d60": 0.22259573446731787,
+          "d90": 0.1359086431337898,
+          "tr90": 0.06576149175860982,
+          "lure30": 0.27828451884766364,
+          "lure90": 0.44553263446724317
+        }
+      }
+    }
+  }
+}
