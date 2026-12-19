@@ -442,7 +442,8 @@ def main() -> None:
     print("ALL STABILITY-PLASTICITY PARETO ASSERTIONS PASSED SUCCESSFULLY.")
     print("=" * 78)
 
-    out_path = "/home/cyrus/.gemini/antigravity/brain/a62e0c9d-3bcc-4d93-a597-9c19f611d331/scratch/xiaoyang_institute/theory/verify_stability_plasticity_results.json"
+    import os
+    out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "theory__verify_stability_plasticity_results.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"analytical_pareto": ana, "associative_matrix_sim": mat}, f, indent=2)
 

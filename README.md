@@ -19,13 +19,13 @@
 
 ---
 
-## 一键复现指南（零第三方依赖，仅需 Python 3.10+）
+## 一键复现指南（需要 Python 3.10+，`numpy` / `scipy` 用于高维耦合验算）
 
 ```bash
-# 快速模式（约 5–10 秒）：运行全部仿真器单元测试（18/18 + 4/4 VIB）及全部 10 个理论/跨学科探索数值验证脚本
+# 快速模式（约 35–45 秒）：运行仿真器单元测试（18/18 + 4/4 VIB）、8 套理论验算（含 d=768 耦合与扁平域敏感性）、5 套鬼脑自证与 365 天前瞻仿真
 bash reproduce_all.sh --fast
 
-# 完整模式（约 2 分钟）：额外重跑 M=15 随机种子 × 4 环境 × 180 题的 Sprint-3 终极对比实验
+# 完整模式（约 2–3 分钟）：额外重跑 M=15 随机种子 × 4 环境 × 180 题的 Sprint-3 终极对比实验
 bash reproduce_all.sh --full
 ```
 
@@ -33,6 +33,6 @@ bash reproduce_all.sh --full
 
 ## 已知局限与未测试范围（诚实边界声明）
 
-1. **纯仿真验证边界**：本工程包中全部定量对比结果均来自合成认知动力学仿真（`NeuroCognitiveWorld`）与一阶解析边界脚本，**不等同于真实人类随机对照试验（RCT）的临床效应量**。
-2. **尚未接入外部真实人类数据集**：尚未在 `open-spaced-repetition / SRS-benchmark` 或 `anki-revlogs-10k` 等真实人类复习日志上完成离线 Log Loss / RMSE / AUC 评测。
-3. **待修复已知缺陷与未审前瞻模块**：`Xiaoyang-3.0` 在结构域因误限 `active_deck_cap=135` 导致 D90 较 `v2-Core` 低 `0.2–0.5pp`；`demo/xiaoyang_v3_demo.html` 尚未接入后端调度器；论文（五）中的 `C1–C4` 前瞻路线尚处于 `[PRE-REVIEW]` 阶段，未纳入 M=15 正式基准评测。
+1. **纯仿真验证边界**：本工程包中全部定量对比结果均来自合成认知动力学仿真（`NeuroCognitiveWorld` 与 365 天前瞻仿真）及一阶解析边界脚本，**不等同于真实人类随机对照试验（RCT）的临床效应量**。
+2. **外部真实人类数据集评测结果（Duolingo HLR, 150k 行, 因果 80/20 切分）**：`data/lab__experiments__real_data_benchmark.json` 已落盘（`temporal_leakage_violations=0`）。`Xiaoyang-Observable` 在 `LogLoss`（`0.356123` vs `0.395067`）与 `AUC`（`0.556246` vs `0.551574`）上优于 `FSRS-6-Fitted`，在 `RMSE(bins)` / `ECE` / `Brier` / `MAE` 上落后于 `FSRS-6-Fitted`。被动日志不含交互干预，完整交互增益仍需受控人体 RCT 验证。
+3. **Sprint-4 已修复缺陷与量化边界**：`active_deck_cap=135` 域名隔离已修复（`data/lab__experiments__benchmark_results_v3_fixed.json`）；高维 `d=768` Layer-B 零先知子空间恢复在 MNAR `obs_frac <= 10%` 时崩塌（`Grassmann = 0.0704 / 0.2847`），需 `obs_frac >= 20%` 方可恢复（`0.8126`）；扁平域 2-单纯形在 120 点敏感性网格中仅 76 点（`63.33%`）优于 `FSRS-6-Tuned`；`demo/xiaoyang_v3_demo.html` 尚未接入后端调度器。

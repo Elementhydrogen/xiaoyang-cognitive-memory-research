@@ -10,17 +10,19 @@ echo "[1/4] 运行非循环神经认知仿真器单元测试 (neuro_sim)..."
 PYTHONPATH="$ROOT/code" python3 "$ROOT/code/neuro_sim/test_neuro_sim.py"
 PYTHONPATH="$ROOT/code" python3 "$ROOT/code/neuro_sim/test_vib_schema_discovery.py"
 
-echo "[2/4] 运行神经认知动力学理论组 6 套独立数值验算..."
-for f in verify_cls_stc.py verify_reconsolidation.py verify_unified_pser_cmtf_asp.py verify_stability_plasticity.py verify_flat_branch_nmph.py verify_v3_master_theory.py; do
+echo "[2/4] 运行神经认知动力学理论组 8 套独立数值验算..."
+for f in verify_cls_stc.py verify_reconsolidation.py verify_unified_pser_cmtf_asp.py verify_stability_plasticity.py verify_flat_branch_nmph.py verify_v3_master_theory.py verify_flat_facts_sensitivity.py verify_highdim_coupled_v4.py; do
   echo "  -> $f"
   (cd "$ROOT/code/theory" && python3 "$f" > /dev/null)
 done
 
-echo "[3/4] 运行鬼脑创新局 4 套独立数值自证脚本..."
+echo "[3/4] 运行鬼脑创新局 5 套独立数值自证脚本及 365 天前瞻仿真..."
 for f in verify_flat_facts_wild.py verify_stability_plasticity_wild.py verify_ecology_stress_vib_wild.py verify_goodhart_antigaming_wild.py verify_coadaptive_multimodal_wild.py; do
   echo "  -> $f"
   (cd "$ROOT/code/wild_brain" && python3 "$f" > /dev/null)
 done
+echo "  -> run_frontier_c1_c4_365d.py"
+PYTHONPATH="$ROOT/code" python3 "$ROOT/code/experiments/run_frontier_c1_c4_365d.py" > /dev/null
 
 if [[ "$MODE" == "--full" ]]; then
   echo "[4/4] 完整模式：重跑 M=15 四环境 Sprint-3 终极对比实验 (~120s)..."

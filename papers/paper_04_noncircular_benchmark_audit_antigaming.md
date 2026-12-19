@@ -80,6 +80,28 @@
 4. **`P-W3` VIB 图式涌现的单用户冷启动失效与计算门槛**：`P-W3` 依赖 $S_{	ext{co}} \ge 30$ 的成对共观测及 $N \ge 100$ 的跨用户池化才能稳定执行 Rank-1 剥离与 MP 门限提取；对于新上线且缺乏群体对齐词库的个人独立词卡（单用户 $S < 30$），`P-W3` 会自动降级输出零图谱（无法提供冷启动助力）。
 5. **自动化红队脚本 `audit_runner_s3.py` 的局部语义盲区**：该脚本主要基于关键字、导入路径和统计阈值进行静态/JSON 核查，无法自动证明新代码内部逻辑是否存在隐蔽的物理参数过拟合；此外，在 `v3` JSON 精简移除已淘汰旧基线后，部分历史对照检测位返回 `null`（需回溯 `v2` 报告查证）。
 
+## 5.6 Sprint-4 红队审计汇总（Sprint-4 Audit Summary）
+
+本轮 Sprint-4 审计围绕理论高维耦合、扁平域敏感性、365 天前瞻仿真与真实数据基准展开核查：
+
+1. **高维耦合四层与 MNAR 稀疏边界审计（`data/theory__highdim_coupled_v4_results.json`）**：`verify_highdim_coupled_v4.py` 在 `d=768, N=1200` 上全断言通过（`ALL_PASS`, `30.749 s`）。红队确认 Layer-B 零先知签名隔离有效，并记录关键边界条件：**`obs_frac <= 0.10` 时节点空间 Grassmann 重叠崩塌（`0.05 -> 0.0704`, `0.10 -> 0.2847`），`obs_frac >= 0.20` 才跨过恢复阈值（`0.20 -> 0.8126`, RIF 降幅 `93.60%`）**。
+2. **扁平域 2-单纯形敏感性审计（`data/theory__flat_facts_sensitivity.json`）**：`verify_flat_facts_sensitivity.py`（`ALL_PASS`, `0.046 s`）在 120 个 $(\rho_{\text{corr}}, \eta_{\text{syn}}, \text{skip\_rate})$ 网格点上测得 **76/120（`63.33%`）** 优于 `FSRS-6-Tuned`、44/120 落后；在 `skip_rate = 0.0` 下，盈亏平衡协同效率随相关失效 $\rho_{\text{corr}}$ 从 `0.0` 升至 `0.8` 单调上移（$\eta_{\text{syn}}^*: 0.2196 \to 0.3768$），证实低协同场景下单纯形并非无条件占优。
+3. **365 天前瞻 `C1–C4` 仿真审计（`data/lab__experiments__frontier_365d_results.json`）**：`M=15` 种子 × 365 天 × 300 题（合成仿真边界，非人体 RCT）。常规用户下 `xiaoyang_c1_c4` D365 无辅助回忆 `0.7908` vs `fsrs6` `0.7718`（`+1.91 pp`, `p=2.047e-22`）及 `standard_ai_tutor` `0.7630`（`+2.78 pp`, `p=9.986e-62`），节省学时 `63.78% / 58.24%`；对抗懒惰用户下分别领先 `+4.12 pp` 与 `+12.71 pp`。`vark_null_control` 差值 `0.0 pp`（`p=1.0`，`PASS_ZERO_VARK_RELIANCE`）。红队消融同时暴露真实边界：`c2` 中理想 `0.0` 畸变是硬编码产物，真实 LLM 近似畸变为 **`0.038`**；`c3` 在 40% 非 IID 偏移下 F1 降至 **`0.6875`**（假阳性率仍为 `0.0`）。
+4. **实验组产物审计（`lead-lab`，已全部落盘）**：
+   - **Sprint-3 D90 回归修复（`data/lab__experiments__benchmark_results_v3_fixed.json`, `M=15`, `134.0 s`）**：将 `active_deck_cap=135` 严格隔离至扁平域后，结构域回归基本消除：`standard` `v3-v2 = -0.056 pp (p=0.2500)`（原 `-0.421 pp`）、`high_interference` `-0.023 pp (p=0.5000)`（原 `-0.224 pp`）、`no_stc_null` `-0.031 pp (p=0.5000)`（原 `-0.550 pp`）；`flat_arbitrary_facts` D90 保持 **`+7.212 pp (p=0.0001)`**（`13.32%` vs `v2-Core 6.11%`, `FSRS-6-Tuned 6.07%`）。
+   - **外部真实人类公开数据评测（`data/lab__experiments__real_data_benchmark.json`, `Duolingo HLR`, `150k` 行, `2,797` 用户, 严格因果 80/20 切分, `temporal_leakage_violations=0`, `137.32 s`）**：
+
+| 模型 | LogLoss ↓ | RMSE(bins) ↓ | ECE ↓ | AUC ↑ | Brier ↓ | MAE(p_recall) ↓ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `SM-2` | `0.753856` | `0.196595` | `0.123378` | `0.550061` | `0.121015` | `0.158535` |
+| `HLR` | `0.603969` | `0.117374` | `0.089393` | `0.550809` | `0.097156` | **`0.136810`** |
+| `FSRS-6-Default` | `0.539073` | `0.107650` | `0.088042` | `0.549907` | `0.092350` | `0.144725` |
+| `FSRS-6-Fitted` | `0.395067` | **`0.093096`** | **`0.082262`** | `0.551574` | **`0.089060`** | `0.159348` |
+| `Xiaoyang-Observable` | **`0.356123`** | `0.105736` | `0.088750` | **`0.556246`** | `0.091484` | `0.183999` |
+
+   - **诚实差距声明**：`Xiaoyang-Observable` 优于 `FSRS-6-Fitted` 的指标为 `LogLoss` (`-0.038944`) 与 `AUC` (`+0.004672`)，落后指标为 `RMSE(bins)` (`+0.012640`)、`ECE` (`+0.006488`)、`Brier` (`+0.002424`)、`MAE` (`+0.024651`)。被动 Duolingo 日志不含 PSER/CMTF/ASP 交互干预，交互增益仍需受控人体 RCT 验证。
+5. **MNAR 子空间恢复提案审批（`code/theory/wild_mnar_subspace_proposal.md`）**：内容审批总署已签发 **`[APPROVED]`**（附 Sprint-5 收敛步长与裁剪/消融两项条件 C1/C2）。
+
 ---
 
 # 完整技术正文与数学附录（Full Technical Specifications & Proofs）

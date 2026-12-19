@@ -807,7 +807,8 @@ def main() -> None:
     print("=" * 78)
 
     # Save JSON summary for reproducibility
-    summary_path = "/home/cyrus/.gemini/antigravity/brain/a62e0c9d-3bcc-4d93-a597-9c19f611d331/scratch/xiaoyang_institute/theory/verify_cls_stc_results.json"
+    import os
+    summary_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "theory__verify_cls_stc_results.json")
     out = {
         "experiment_a_rodent_upper_bound": {k: v for k, v in exp_a.items() if k != "in_window_deltas"},
         "experiment_a_human_conservative_bound": {k: v for k, v in exp_a_human.items() if k != "in_window_deltas"},
