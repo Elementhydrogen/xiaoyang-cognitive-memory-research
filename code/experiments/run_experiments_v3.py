@@ -35,6 +35,7 @@ Outputs:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -253,21 +254,20 @@ class Xiaoyang30Policy(_BaseV3Mixin):
                 return peers[0]
         return None
 
+    def _build_initial_queue(self) -> list[int]:
+        return self._build_schema_ordered_queue()
+
     def _select_structured_action(self, t_days: float, remaining_sec: float) -> PolicyActionV3 | None:
-        intro_count = self._introduced_count()
-        # Active-Deck Cap wave pacing: keep introducing up to active_deck_cap rapidly,
-        # then only open new unseen items once current due backlog is under control or
-        # after Day 10 so no item is permanently starved.
-        allow_new = bool(self.unseen_queue) and self.new_today < self.new_per_day and (
-            intro_count < self.active_deck_cap or self.current_day >= 10
-        )
-        if allow_new:
+        # Domain isolation: active_deck_cap wave pacing is NOT applied in high-schema
+        # structured domains (standard, high_interference, no_stc_null). Match
+        # Xiaoyang-v2-Core schema-cluster seeding and unrestricted introduction.
+        if self.unseen_queue and self.new_today < self.new_per_day:
             due_urgent = [
                 iid
                 for iid, st in self.states.items()
                 if st.introduced and st.due_day <= t_days and st.reviewed_today == 0
             ]
-            if not due_urgent or self.new_today < 12:
+            if not due_urgent or self.new_today < 14:
                 return PolicyActionV3(item_id=self.unseen_queue[0], mode=InteractionMode.FLASHCARD)
 
         # Due items first, then proactive Day-90 horizon consolidation
@@ -279,7 +279,7 @@ class Xiaoyang30Policy(_BaseV3Mixin):
         if due:
             due.sort(key=lambda i: (self._horizon_r_hat(i), self._r_hat(i, t_days)))
             iid = due[0]
-        elif self.unseen_queue and self.current_day >= 10:
+        elif self.unseen_queue:
             return PolicyActionV3(item_id=self.unseen_queue[0], mode=InteractionMode.FLASHCARD)
         else:
             pool = [iid for iid, st in self.states.items() if st.introduced and st.reviewed_today == 0]
@@ -356,9 +356,17 @@ class Xiaoyang30Policy(_BaseV3Mixin):
         return PolicyActionV3(item_id=iid, mode=InteractionMode.FLASHCARD)
 
     def _select_flat_action(self, t_days: float, remaining_sec: float) -> PolicyActionV3 | None:
-        """Flat-Branch (XY-REV-2026-001): zero CMTF spatial overload, W1+W3+W4a+K=6 rest."""
+        """Flat-Branch (XY-REV-2026-001): zero CMTF spatial overload, W1+W3+W4a+K=6 rest.
+
+        Active-Deck Cap wave pacing (active_deck_cap=135) is isolated to flat/low-schema
+        domains (when graph_is_structured is False / CMTF gate closed).
+        """
+        intro_count = self._introduced_count()
+        allow_new = bool(self.unseen_queue) and self.new_today < self.new_per_day and (
+            intro_count < self.active_deck_cap or self.current_day >= 10
+        )
         # 1. Seed items in structured triads / blocks with errorless FLASHCARD first (TRAP-S2-01)
-        if self.unseen_queue and self.new_today < self.new_per_day:
+        if allow_new:
             due_urgent = [
                 iid
                 for iid, st in self.states.items()
@@ -382,7 +390,7 @@ class Xiaoyang30Policy(_BaseV3Mixin):
         if due:
             due.sort(key=lambda i: (self._horizon_r_hat(i), self._r_hat(i, t_days)))
             iid = due[0]
-        elif self.unseen_queue:
+        elif self.unseen_queue and self.current_day >= 10:
             iid = self.unseen_queue[0]
             sel_prod = self._should_selective_produce(remaining_sec)
             return PolicyActionV3(
@@ -896,6 +904,21 @@ def _build_report_v3(results: dict[str, Any]) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Sprint-3 Iso-Time-Budget 4-Regime Benchmark Runner")
+    parser.add_argument(
+        "--output-json",
+        type=str,
+        default=str(_THIS_DIR / "benchmark_results_v3.json"),
+        help="Path to write full benchmark results JSON.",
+    )
+    parser.add_argument(
+        "--report-path",
+        type=str,
+        default=str(_THIS_DIR / "BENCHMARK_REPORT_V3.md"),
+        help="Path to write markdown benchmark report.",
+    )
+    args = parser.parse_args()
+
     t0 = time.time()
     seeds = list(range(101, 116))  # M = 15
     regimes = ["standard", "high_interference", "no_stc_null", "flat_arbitrary_facts"]
@@ -951,8 +974,10 @@ def main() -> None:
             }
 
     results["runtime_sec"] = round(time.time() - t0, 2)
-    json_path = _THIS_DIR / "benchmark_results_v3.json"
-    report_path = _THIS_DIR / "BENCHMARK_REPORT_V3.md"
+    json_path = Path(args.output_json)
+    report_path = Path(args.report_path)
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
     with json_path.open("w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
     with report_path.open("w", encoding="utf-8") as f:

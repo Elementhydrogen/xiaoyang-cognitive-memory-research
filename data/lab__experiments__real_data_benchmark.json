@@ -1,0 +1,151 @@
+{
+  "dataset": {
+    "name": "Duolingo Half-Life Regression (Settles & Meeder, ACL 2016)",
+    "doi": "10.7910/DVN/N8XJME",
+    "file_id": 3091087,
+    "filename": "settles.acl16.learning_traces.13m.csv.gz",
+    "download_meta": {
+      "source_url": "https://dataverse.harvard.edu/api/access/datafile/3091087",
+      "cache_path": "/tmp/duolingo_hlr_150k.csv",
+      "reused_cache": false,
+      "rows_loaded": 150000,
+      "download_sec": 76.97
+    },
+    "split_protocol": "strictly causal chronological 80/20 per user (zero future leakage)",
+    "split_stats": {
+      "raw_rows_read": 150000,
+      "total_users_raw": 3933,
+      "min_user_rows": 10,
+      "kept_users": 2797,
+      "total_events_kept": 144099,
+      "train_events": 114201,
+      "test_events": 29898,
+      "train_trials": 193518,
+      "test_trials": 52327,
+      "test_pos_rate": 0.911709060332142,
+      "mean_dt_days_test": 6.007796354441521,
+      "median_dt_days_test": 0.023003472222222224,
+      "temporal_leakage_violations": 0
+    }
+  },
+  "models": {
+    "SM-2": {
+      "metrics_test": {
+        "logloss": 0.753856,
+        "rmse_bins": 0.196595,
+        "ece": 0.123378,
+        "auc": 0.550061,
+        "brier": 0.121015,
+        "mae_p_recall": 0.158535
+      },
+      "fitted_on_train": false,
+      "params": {
+        "note": "Classic SM-2 interval tracker mapped via S_half = interval / log2(1/0.9)"
+      }
+    },
+    "HLR": {
+      "metrics_test": {
+        "logloss": 0.603969,
+        "rmse_bins": 0.117374,
+        "ece": 0.089393,
+        "auc": 0.550809,
+        "brier": 0.097156,
+        "mae_p_recall": 0.13681
+      },
+      "fitted_on_train": true,
+      "params": {
+        "bias": 6.17396,
+        "w_sqrt_right": -0.10953,
+        "w_sqrt_wrong": 0.1621,
+        "w_log1p_seen": -0.25219
+      }
+    },
+    "FSRS-6-Default": {
+      "metrics_test": {
+        "logloss": 0.539073,
+        "rmse_bins": 0.10765,
+        "ece": 0.088042,
+        "auc": 0.549907,
+        "brier": 0.09235,
+        "mae_p_recall": 0.144725
+      },
+      "fitted_on_train": false,
+      "params": {
+        "weights": "FSRS6_DEFAULT_WEIGHTS (21 params, published)"
+      }
+    },
+    "FSRS-6-Fitted": {
+      "metrics_test": {
+        "logloss": 0.395067,
+        "rmse_bins": 0.093096,
+        "ece": 0.082262,
+        "auc": 0.551574,
+        "brier": 0.08906,
+        "mae_p_recall": 0.159348
+      },
+      "fitted_on_train": true,
+      "params": {
+        "init_s_scale": 0.13534,
+        "growth_scale": 0.13534,
+        "fail_scale": 0.13534,
+        "decay_w20": 0.05,
+        "d_bias": 3.0
+      }
+    },
+    "Xiaoyang-Observable": {
+      "metrics_test": {
+        "logloss": 0.356123,
+        "rmse_bins": 0.105736,
+        "ece": 0.08875,
+        "auc": 0.556246,
+        "brier": 0.091484,
+        "mae_p_recall": 0.183999
+      },
+      "fitted_on_train": true,
+      "params": {
+        "log_s0": -0.84516,
+        "w_right": -0.8217,
+        "w_wrong": -1.0,
+        "w_slow_gain": -1.0,
+        "w_interf": 0.15527,
+        "w_same_pos": 0.38967,
+        "w_decay": 0.05
+      }
+    }
+  },
+  "comparison": {
+    "xiaoyang_obs_minus_fsrs6_fitted": {
+      "logloss": -0.038944,
+      "rmse_bins": 0.01264,
+      "ece": 0.006488,
+      "auc": 0.004672,
+      "brier": 0.002424,
+      "mae_p_recall": 0.024651
+    },
+    "xiaoyang_obs_minus_fsrs6_default": {
+      "logloss": -0.18295,
+      "rmse_bins": -0.001914,
+      "ece": 0.000708,
+      "auc": 0.006339,
+      "brier": -0.000866,
+      "mae_p_recall": 0.039274
+    },
+    "xiaoyang_obs_minus_hlr": {
+      "logloss": -0.247846,
+      "rmse_bins": -0.011638,
+      "ece": -0.000643,
+      "auc": 0.005437,
+      "brier": -0.005672,
+      "mae_p_recall": 0.047189
+    },
+    "winner_by_metric": {
+      "logloss_lower_better": "Xiaoyang-Observable",
+      "rmse_bins_lower_better": "FSRS-6-Fitted",
+      "ece_lower_better": "FSRS-6-Fitted",
+      "auc_higher_better": "Xiaoyang-Observable",
+      "mae_p_recall_lower_better": "HLR"
+    },
+    "scientific_honesty_note": "Passive Duolingo flashcard logs lack all interactive Xiaoyang-3.0 mechanisms (PSER progressive erasure, CMTF cognitive-map folding, ASP maturity-gated adversarial perturbation, billed waking rest, W1 SH_TF_SIMPLEX triads, and W3 PT_SGMR_NMPH contrast separation). This benchmark therefore tests ONLY whether the passive observable-trace predictive core (dual-timescale stability + spacing-effort + 24h interference proxy) predicts human forgetting better than SM-2, HLR, and FSRS-6 on a strictly causal 80/20 temporal split. Interactive intervention gains remain simulation-only hypotheses requiring controlled human RCTs."
+  },
+  "runtime_sec": 137.32
+}
