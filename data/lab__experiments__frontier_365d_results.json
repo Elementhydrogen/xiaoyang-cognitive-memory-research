@@ -1,12 +1,13 @@
 {
   "meta": {
-    "experiment": "frontier_c1_c4_365d_m15_audit",
+    "experiment": "frontier_c1_c4_365d_m15_audit_s5",
     "m_seeds": 15,
     "horizon_days": 365,
     "n_items": 300,
     "n_derivable": 210,
     "n_exceptions": 90,
     "vacation_gap_days": "180-193",
+    "sprint5_fixes": "C3 MP/BBP spectral-EM + BH-FDR (delta_m=0.35, q=0.01); C2 bidirectional entailment gate + redundancy stripping + abstention fallback",
     "disclaimer": "Synthetic longitudinal simulation bounds only; NOT empirical human RCT effect sizes."
   },
   "normal_users": {
@@ -235,6 +236,167 @@
       "imperfect_5pct_fp_no_audit_excep_r365": 0.8162,
       "imperfect_5pct_fp_with_spotcheck_excep_r365": 0.8156,
       "spot_catches_mean": 0.13
+    },
+    "sprint5_c2_c3_fixes": {
+      "c3_spectral_em_bh": {
+        "delta_m_margin": 0.35,
+        "bh_fdr_q": 0.01,
+        "m_seeds": 15,
+        "iid_0pct": {
+          "baseline_tau032_f1_mean": 1.0,
+          "baseline_tau032_fpr_mean": 0.0,
+          "spectral_em_bh_f1_mean": 1.0,
+          "spectral_em_bh_f1_std": 0.0,
+          "spectral_em_bh_fpr_mean": 0.0,
+          "drift_trigger_rate": 0.0,
+          "lam1_over_lamplus_mean": 1.1609,
+          "lam1_over_lamplus_max": 1.2658
+        },
+        "shift_20pct": {
+          "baseline_tau032_f1_mean": 0.9771,
+          "baseline_tau032_fpr_mean": 0.0,
+          "spectral_em_bh_f1_mean": 1.0,
+          "spectral_em_bh_f1_std": 0.0,
+          "spectral_em_bh_fpr_mean": 0.0,
+          "drift_trigger_rate": 1.0,
+          "lam1_over_lamplus_mean": 3.7917,
+          "lam1_over_lamplus_max": 4.078,
+          "warm_minority_s15_f1_mean": 0.8083,
+          "warm_minority_s15_f1_std": 0.06,
+          "warm_minority_s15_fpr_mean": 0.0
+        },
+        "shift_40pct": {
+          "baseline_tau032_f1_mean": 0.6633,
+          "baseline_tau032_fpr_mean": 0.0003,
+          "spectral_em_bh_f1_mean": 1.0,
+          "spectral_em_bh_f1_std": 0.0,
+          "spectral_em_bh_fpr_mean": 0.0,
+          "drift_trigger_rate": 1.0,
+          "lam1_over_lamplus_mean": 5.4372,
+          "lam1_over_lamplus_max": 5.9664,
+          "warm_minority_s15_f1_mean": 0.9903,
+          "warm_minority_s15_f1_std": 0.0091,
+          "warm_minority_s15_fpr_mean": 0.0
+        },
+        "shift_48pct": {
+          "baseline_tau032_f1_mean": 0.6132,
+          "baseline_tau032_fpr_mean": 0.0014,
+          "spectral_em_bh_f1_mean": 0.9976,
+          "spectral_em_bh_f1_std": 0.0038,
+          "spectral_em_bh_fpr_mean": 0.0,
+          "drift_trigger_rate": 1.0,
+          "lam1_over_lamplus_mean": 5.5178,
+          "lam1_over_lamplus_max": 6.1487,
+          "warm_minority_s15_f1_mean": 0.9972,
+          "warm_minority_s15_f1_std": 0.0045,
+          "warm_minority_s15_fpr_mean": 0.0
+        },
+        "flat_null_control": {
+          "baseline_tau032_f1_mean": 0.0,
+          "baseline_tau032_fpr_mean": 0.0,
+          "spectral_em_bh_f1_mean": 0.0,
+          "spectral_em_bh_f1_std": 0.0,
+          "spectral_em_bh_fpr_mean": 0.0,
+          "drift_trigger_rate": 0.0,
+          "lam1_over_lamplus_mean": 0.9812,
+          "lam1_over_lamplus_max": 1.04
+        }
+      },
+      "c2_bidirectional_gate_rd": {
+        "n_items_per_setting": 10000,
+        "operating_params": {
+          "p_hal_base": 0.15,
+          "hal_sev": 0.04,
+          "p_omit": 0.03,
+          "omit_sev": 0.025,
+          "r_min_bits": 0.08,
+          "sigma_mi_bits": 0.08,
+          "rho_retry": 0.25,
+          "fpr_v": 0.1
+        },
+        "tpr_sweep_kmax3": {
+          "tpr_85": {
+            "mean_distortion": 0.0187,
+            "raw_baseline_distortion": 0.0388,
+            "distortion_reduction_pct": 51.92,
+            "escaped_hal_overall_pct": 3.38,
+            "escaped_hal_conditional_pct": 3.59,
+            "escaped_omit_overall_pct": 0.73,
+            "abstention_rate_pct": 5.85,
+            "mean_calls_per_item": 1.492
+          },
+          "tpr_90": {
+            "mean_distortion": 0.0185,
+            "raw_baseline_distortion": 0.0385,
+            "distortion_reduction_pct": 52.02,
+            "escaped_hal_overall_pct": 2.15,
+            "escaped_hal_conditional_pct": 2.301,
+            "escaped_omit_overall_pct": 0.37,
+            "abstention_rate_pct": 6.55,
+            "mean_calls_per_item": 1.52
+          },
+          "tpr_95": {
+            "mean_distortion": 0.0187,
+            "raw_baseline_distortion": 0.0384,
+            "distortion_reduction_pct": 51.34,
+            "escaped_hal_overall_pct": 1.06,
+            "escaped_hal_conditional_pct": 1.143,
+            "escaped_omit_overall_pct": 0.14,
+            "abstention_rate_pct": 7.3,
+            "mean_calls_per_item": 1.529
+          },
+          "tpr_96": {
+            "mean_distortion": 0.0181,
+            "raw_baseline_distortion": 0.0385,
+            "distortion_reduction_pct": 53.13,
+            "escaped_hal_overall_pct": 0.93,
+            "escaped_hal_conditional_pct": 1.004,
+            "escaped_omit_overall_pct": 0.17,
+            "abstention_rate_pct": 7.35,
+            "mean_calls_per_item": 1.544
+          },
+          "tpr_97": {
+            "mean_distortion": 0.0182,
+            "raw_baseline_distortion": 0.0387,
+            "distortion_reduction_pct": 52.92,
+            "escaped_hal_overall_pct": 0.73,
+            "escaped_hal_conditional_pct": 0.788,
+            "escaped_omit_overall_pct": 0.14,
+            "abstention_rate_pct": 7.38,
+            "mean_calls_per_item": 1.545
+          }
+        },
+        "tpr_96_kmax4": {
+          "mean_distortion": 0.0159,
+          "raw_baseline_distortion": 0.0386,
+          "distortion_reduction_pct": 58.69,
+          "escaped_hal_overall_pct": 1.08,
+          "escaped_hal_conditional_pct": 1.118,
+          "escaped_omit_overall_pct": 0.17,
+          "abstention_rate_pct": 3.43,
+          "mean_calls_per_item": 1.608
+        },
+        "broken_verifier_negative_control": {
+          "mean_distortion": 0.0386,
+          "raw_baseline_distortion": 0.0386,
+          "distortion_reduction_pct": 0.05,
+          "escaped_hal_overall_pct": 15.04,
+          "escaped_hal_conditional_pct": 15.04,
+          "escaped_omit_overall_pct": 0.0,
+          "abstention_rate_pct": 0.0,
+          "mean_calls_per_item": 1.0
+        },
+        "high_entropy_stress_u25_45": {
+          "mean_distortion": 0.0427,
+          "raw_baseline_distortion": 0.0481,
+          "distortion_reduction_pct": 11.3,
+          "escaped_hal_overall_pct": 0.74,
+          "escaped_hal_conditional_pct": 0.796,
+          "escaped_omit_overall_pct": 0.16,
+          "abstention_rate_pct": 7.09,
+          "mean_calls_per_item": 1.533
+        }
+      }
     }
   }
 }

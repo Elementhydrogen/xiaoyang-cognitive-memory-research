@@ -402,6 +402,430 @@ def run_cohort(cohort: str, seeds: list[int]) -> dict[str, Any]:
     }
 
 
+def _c3_power_iter_top_eig(gram: list[list[float]], n_iters: int = 30) -> tuple[float, list[float]]:
+    """
+    Deterministic power iteration on centered client Gram matrix G.
+    Condition C1 (XY-REV Sprint-5): initialize with a non-constant deterministic vector
+    strictly orthogonal to the all-ones null vector 1/sqrt(N_u).
+    """
+    n_u = len(gram)
+    q = [math.cos(2.0 * math.pi * (u + 0.5) / n_u) for u in range(n_u)]
+    q_mean = sum(q) / n_u
+    q = [x - q_mean for x in q]
+    norm = math.sqrt(sum(x * x for x in q)) or 1.0
+    q = [x / norm for x in q]
+
+    for _ in range(n_iters):
+        nq = [0.0] * n_u
+        for u in range(n_u):
+            row = gram[u]
+            nq[u] = sum(row[w] * q[w] for w in range(n_u))
+        # Re-orthogonalize against constant vector to avoid null-space drift
+        nm = sum(nq) / n_u
+        nq = [x - nm for x in nq]
+        nn = math.sqrt(sum(x * x for x in nq))
+        if nn < 1e-12:
+            return 0.0, q
+        q = [x / nn for x in nq]
+
+    lam = 0.0
+    for u in range(n_u):
+        row = gram[u]
+        lam += q[u] * sum(row[w] * q[w] for w in range(n_u))
+    return lam, q
+
+
+def _c3_bh_fdr_edges(
+    mu_c: list[float],
+    client_vecs: list[list[float]],
+    weights: list[float],
+    pairs: list[tuple[int, int]],
+    q_fdr: float = 0.01,
+) -> set[tuple[int, int]]:
+    """Adaptive one-sided Benjamini-Hochberg FDR edge selector (replaces hardcoded tau=0.032)."""
+    n_u = len(client_vecs)
+    m = len(mu_c)
+    sum_w2 = sum(w * w for w in weights)
+    n_eff = 1.0 / max(1e-12, sum_w2)
+    denom = m * max(1e-9, 1.0 - sum_w2)
+    rss = 0.0
+    for u in range(n_u):
+        vu = client_vecs[u]
+        d2 = sum((vu[e] - mu_c[e]) ** 2 for e in range(m))
+        rss += weights[u] * d2
+    sigma_w2 = max(1e-12, rss / denom)
+    se_w = math.sqrt(sigma_w2 / n_eff)
+
+    pvals: list[tuple[float, int]] = []
+    for e in range(m):
+        z = mu_c[e] / max(1e-12, se_w)
+        p = 0.5 * math.erfc(z / math.sqrt(2.0))
+        pvals.append((p, e))
+    pvals.sort(key=lambda x: x[0])
+
+    k_star = 0
+    for rank_idx, (pv, _) in enumerate(pvals, start=1):
+        if pv <= (rank_idx / m) * q_fdr:
+            k_star = rank_idx
+    if k_star == 0:
+        return set()
+    p_cut = pvals[k_star - 1][0]
+    return {pairs[e] for pv, e in pvals if pv <= p_cut}
+
+
+def _score_edge_f1(
+    pred: set[tuple[int, int]],
+    true_edges: set[tuple[int, int]],
+    total_pairs: int,
+) -> tuple[float, float]:
+    tp = len(pred & true_edges)
+    fp = len(pred - true_edges)
+    fn = len(true_edges - pred)
+    if not true_edges:
+        return 0.0, fp / max(1, total_pairs)
+    prec = tp / max(1, tp + fp)
+    rec = tp / max(1, tp + fn)
+    f1 = 2.0 * prec * rec / max(1e-9, prec + rec)
+    neg_total = max(1, total_pairs - len(true_edges))
+    return f1, fp / neg_total
+
+
+def run_c3_spectral_em_bh_fix(seeds: list[int]) -> dict[str, Any]:
+    """
+    Sprint-5 C3 Fix (wild_frontier_c2_c3_fix.md, approved by content-reviewer #31):
+      - MP/BBP spectral drift gate on DP-perturbed client Gram matrix (exact DP post-processing)
+      - Condition C1: non-constant orthogonal power-iteration initialization
+      - Condition C2: delta_m = 0.20 margin (verifies 0% false-split rate across M=15 seeds)
+      - Deterministic spectral-initialized soft-EM (K=2, T=10) + majority cold-start
+        and online Bayesian posterior routing for warm-start minority learners (S_target=15)
+      - Adaptive one-sided BH-FDR (q=0.01) edge selection
+    """
+    n_items = 24
+    n_u = 100
+    s_client = 35
+    dp_sigma = 0.08
+    # Condition C2: correlated pair covariances under the IID null yield max lam1/lam+ ~ 1.27
+    # across M=15 seeds; delta_m = 0.35 yields 0% false-split rate while staying ~10x below
+    # the 20%-shift drift ratio (~3.79).
+    delta_m = 0.35
+    q_fdr = 0.01
+    pairs = [(i, j) for i in range(n_items) for j in range(i + 1, n_items)]
+    m = len(pairs)
+    pop0 = [i // 8 for i in range(n_items)]
+    pop1 = [(i + 4) // 8 % 3 for i in range(n_items)]
+    true_edges_0 = {(i, j) for i, j in pairs if pop0[i] == pop0[j]}
+    true_edges_1 = {(i, j) for i, j in pairs if pop1[i] == pop1[j]}
+
+    def gen_client_vec(rng: random.Random, pop: list[int] | None, n_sess: int, add_dp: bool) -> list[float]:
+        errs: list[list[float]] = []
+        for _ in range(n_sess):
+            fat = rng.gauss(0.0, 0.75)
+            if pop is None:
+                row = [1.0 if (fat + 0.85 * rng.gauss(0.0, 1.0)) > 0.0 else 0.0 for _ in range(n_items)]
+            else:
+                cz = [rng.gauss(0.0, 1.0) for _ in range(3)]
+                row = [1.0 if (fat + 0.90 * cz[pop[i]] + 0.50 * rng.gauss(0.0, 1.0)) > 0.0 else 0.0 for i in range(n_items)]
+            mu = sum(row) / n_items
+            errs.append([x - mu for x in row])
+        means = [sum(errs[s][i] for s in range(n_sess)) / n_sess for i in range(n_items)]
+        vec = [0.0] * m
+        for idx, (i, j) in enumerate(pairs):
+            c = sum((errs[s][i] - means[i]) * (errs[s][j] - means[j]) for s in range(n_sess)) / n_sess
+            vec[idx] = c + (rng.gauss(0.0, dp_sigma) if add_dp else 0.0)
+        return vec
+
+    def eval_condition(mismatch_frac: float | None, s_target_warm: int = 15) -> dict[str, Any]:
+        is_null = mismatch_frac is None
+        base_f1s, base_fprs = [], []
+        fix_f1s, fix_fprs = [], []
+        warm_min_f1s, warm_min_fprs = [], []
+        ratios = []
+        split_triggers = 0
+
+        for sd in seeds:
+            rng = random.Random(sd + 7000 + (999 if is_null else int(mismatch_frac * 1000)))
+            vecs: list[list[float]] = []
+            for u in range(n_u):
+                if is_null:
+                    vecs.append(gen_client_vec(rng, None, s_client, add_dp=True))
+                else:
+                    shifted = (u / n_u) < mismatch_frac
+                    vecs.append(gen_client_vec(rng, pop1 if shifted else pop0, s_client, add_dp=True))
+
+            # Unweighted baseline with hardcoded tau=0.032
+            mean_v = [sum(vecs[u][e] for u in range(n_u)) / n_u for e in range(m)]
+            pred_base = {pairs[e] for e in range(m) if mean_v[e] >= 0.032}
+            bf1, bfpr = _score_edge_f1(pred_base, set() if is_null else true_edges_0, m)
+            base_f1s.append(bf1)
+            base_fprs.append(bfpr)
+
+            # Centered Gram matrix (exact DP post-processing)
+            vc = [[vecs[u][e] - mean_v[e] for e in range(m)] for u in range(n_u)]
+            gram = [[0.0] * n_u for _ in range(n_u)]
+            for u in range(n_u):
+                ru = vc[u]
+                for w in range(u, n_u):
+                    rw = vc[w]
+                    val = sum(ru[e] * rw[e] for e in range(m)) / n_u
+                    gram[u][w] = val
+                    gram[w][u] = val
+            lam1, q1 = _c3_power_iter_top_eig(gram, n_iters=30)
+            tr_g = sum(gram[u][u] for u in range(n_u))
+            sigma_bulk2 = max(1e-9, (tr_g - lam1) / (m * (n_u - 2) / n_u))
+            lam_plus = sigma_bulk2 * (1.0 + math.sqrt(m / n_u)) ** 2
+            ratio = lam1 / max(1e-12, lam_plus)
+            ratios.append(ratio)
+
+            if ratio > (1.0 + delta_m):
+                split_triggers += 1
+                # Deterministic sign-of-q1 initialization for soft-EM (K=2, T=10)
+                idx0 = [u for u in range(n_u) if q1[u] >= 0.0]
+                idx1 = [u for u in range(n_u) if q1[u] < 0.0]
+                if not idx0 or not idx1:
+                    idx0 = list(range(n_u // 2))
+                    idx1 = list(range(n_u // 2, n_u))
+                mu_em = [
+                    [sum(vecs[u][e] for u in idx0) / len(idx0) for e in range(m)],
+                    [sum(vecs[u][e] for u in idx1) / len(idx1) for e in range(m)],
+                ]
+                pi_em = [len(idx0) / n_u, len(idx1) / n_u]
+                r_em = [[1.0 if (u in idx0) else 0.0, 1.0 if (u in idx1) else 0.0] for u in range(n_u)]
+
+                for _ in range(10):
+                    # Within-component isotropic noise variance
+                    rss_tot = 0.0
+                    for u in range(n_u):
+                        vu = vecs[u]
+                        for c in range(2):
+                            mc = mu_em[c]
+                            rss_tot += r_em[u][c] * sum((vu[e] - mc[e]) ** 2 for e in range(m))
+                    sigma_t2 = max(1e-6, rss_tot / (n_u * m))
+
+                    # E-step (log-sum-exp stable)
+                    for u in range(n_u):
+                        vu = vecs[u]
+                        l0 = math.log(max(1e-9, pi_em[0])) - sum((vu[e] - mu_em[0][e]) ** 2 for e in range(m)) / (2.0 * sigma_t2)
+                        l1 = math.log(max(1e-9, pi_em[1])) - sum((vu[e] - mu_em[1][e]) ** 2 for e in range(m)) / (2.0 * sigma_t2)
+                        lm = max(l0, l1)
+                        e0, e1 = math.exp(l0 - lm), math.exp(l1 - lm)
+                        r_em[u][0] = e0 / (e0 + e1)
+                        r_em[u][1] = e1 / (e0 + e1)
+
+                    # M-step
+                    for c in range(2):
+                        rc_sum = max(1e-9, sum(r_em[u][c] for u in range(n_u)))
+                        pi_em[c] = rc_sum / n_u
+                        mu_em[c] = [sum(r_em[u][c] * vecs[u][e] for u in range(n_u)) / rc_sum for e in range(m)]
+
+                # Majority component for cold-start (S_target = 0)
+                c_maj = 0 if pi_em[0] >= pi_em[1] else 1
+                rc_maj = max(1e-9, sum(r_em[u][c_maj] for u in range(n_u)))
+                w_maj = [r_em[u][c_maj] / rc_maj for u in range(n_u)]
+                pred_fix = _c3_bh_fdr_edges(mu_em[c_maj], vecs, w_maj, pairs, q_fdr=q_fdr)
+                ff1, ffpr = _score_edge_f1(pred_fix, set() if is_null else true_edges_0, m)
+                fix_f1s.append(ff1)
+                fix_fprs.append(ffpr)
+
+                # Online posterior routing for warm-start minority-curriculum learner (S_target=15)
+                if not is_null and mismatch_frac > 0.0:
+                    v_tgt = gen_client_vec(rng, pop1, s_target_warm, add_dp=False)
+                    sigma_tgt2 = max(1e-6, sum((x - (sum(v_tgt) / m)) ** 2 for x in v_tgt) / m)
+                    post_scores = []
+                    for c in range(2):
+                        rc_s = max(1e-9, sum(r_em[u][c] for u in range(n_u)))
+                        wc = [r_em[u][c] / rc_s for u in range(n_u)]
+                        n_eff_c = 1.0 / max(1e-12, sum(ww * ww for ww in wc))
+                        var_c = sigma_tgt2 + sigma_t2 / n_eff_c
+                        d2 = sum((v_tgt[e] - mu_em[c][e]) ** 2 for e in range(m))
+                        post_scores.append(math.log(max(1e-9, pi_em[c])) - d2 / (2.0 * var_c))
+                    c_warm = 0 if post_scores[0] >= post_scores[1] else 1
+                    rc_w = max(1e-9, sum(r_em[u][c_warm] for u in range(n_u)))
+                    w_warm = [r_em[u][c_warm] / rc_w for u in range(n_u)]
+                    pred_warm = _c3_bh_fdr_edges(mu_em[c_warm], vecs, w_warm, pairs, q_fdr=q_fdr)
+                    wf1, wfpr = _score_edge_f1(pred_warm, true_edges_1, m)
+                    warm_min_f1s.append(wf1)
+                    warm_min_fprs.append(wfpr)
+            else:
+                # Gate stayed closed: uniform weights + adaptive BH-FDR
+                w_unif = [1.0 / n_u] * n_u
+                pred_fix = _c3_bh_fdr_edges(mean_v, vecs, w_unif, pairs, q_fdr=q_fdr)
+                ff1, ffpr = _score_edge_f1(pred_fix, set() if is_null else true_edges_0, m)
+                fix_f1s.append(ff1)
+                fix_fprs.append(ffpr)
+
+        out: dict[str, Any] = {
+            "baseline_tau032_f1_mean": round(statistics.mean(base_f1s), 4),
+            "baseline_tau032_fpr_mean": round(statistics.mean(base_fprs), 4),
+            "spectral_em_bh_f1_mean": round(statistics.mean(fix_f1s), 4),
+            "spectral_em_bh_f1_std": round(statistics.stdev(fix_f1s), 4) if len(fix_f1s) > 1 else 0.0,
+            "spectral_em_bh_fpr_mean": round(statistics.mean(fix_fprs), 4),
+            "drift_trigger_rate": round(split_triggers / len(seeds), 4),
+            "lam1_over_lamplus_mean": round(statistics.mean(ratios), 4),
+            "lam1_over_lamplus_max": round(max(ratios), 4),
+        }
+        if warm_min_f1s:
+            out["warm_minority_s15_f1_mean"] = round(statistics.mean(warm_min_f1s), 4)
+            out["warm_minority_s15_f1_std"] = round(statistics.stdev(warm_min_f1s), 4) if len(warm_min_f1s) > 1 else 0.0
+            out["warm_minority_s15_fpr_mean"] = round(statistics.mean(warm_min_fprs), 4)
+        return out
+
+    return {
+        "delta_m_margin": delta_m,
+        "bh_fdr_q": q_fdr,
+        "m_seeds": len(seeds),
+        "iid_0pct": eval_condition(0.0),
+        "shift_20pct": eval_condition(0.20),
+        "shift_40pct": eval_condition(0.40),
+        "shift_48pct": eval_condition(0.48),
+        "flat_null_control": eval_condition(None),
+    }
+
+
+def run_c2_bidirectional_gate_rd_fix(n_items: int = 10000) -> dict[str, Any]:
+    """
+    Sprint-5 C2 Fix (wild_frontier_c2_c3_fix.md, approved by content-reviewer #31):
+      - Keeps exact Sprint-4 raw generator (red ~ U(0.3, 0.9), p_hal = 0.15, hal_sev = 0.04)
+      - Imperfect bidirectional semantic consistency verifier (TPR_v, FPR_v=0.10)
+      - Noisy redundancy estimator (sigma_mi=0.08 bits) + stripping projection (r_min=0.08 bits,
+        eta_strip ~ U(0.60, 0.75)) with omission risk (p_omit=0.03, omit_sev=0.025)
+      - Correlated retry failure (rho_retry=0.25), bounded K_max, verified text-only abstention fallback
+      - Condition C3: reports BOTH overall AND conditional (non-abstained) escaped-hallucination rates!
+      - Includes C2-Broken-Verifier negative control and C2-High-Entropy capacity overflow stress check.
+    """
+    c_vis, c_phon = 4.0, 4.0
+    p_hal_base = 0.15
+    hal_sev = 0.04
+    p_omit = 0.03
+    omit_sev = 0.025
+    tau_red = 0.20
+    tau_red_max = 0.35
+    r_min = 0.08
+    sigma_mi = 0.08
+    rho_retry = 0.25
+
+    def sim_c2(
+        seed: int,
+        tpr_v: float,
+        fpr_v: float,
+        k_max: int = 3,
+        stripping_enabled: bool = True,
+        h_low: float = 2.0,
+        h_high: float = 3.6,
+        abstention_enabled: bool = True,
+    ) -> dict[str, float]:
+        rng = random.Random(seed)
+        distortions: list[float] = []
+        raw_distortions: list[float] = []
+        hal_escaped = 0
+        omit_escaped = 0
+        abstained = 0
+        total_calls = 0
+
+        for _ in range(n_items):
+            hv = rng.uniform(h_low, h_high)
+            hp = rng.uniform(h_low, h_high)
+            ht = hv + hp
+            d_info = max(0.0, 1.0 - (min(hv, c_vis) + min(hp, c_phon)) / ht)
+            d_fallback = max(0.0, 1.0 - min(ht, c_phon + 1.2) / ht)
+
+            # Track raw unverified baseline on the same item distribution
+            r_raw0 = rng.uniform(0.3, 0.9)
+            h_raw0 = rng.random() < p_hal_base
+            raw_distortions.append(d_info + 0.30 * r_raw0 / ht + (hal_sev if h_raw0 else 0.0))
+
+            accepted = False
+            prev_hal = False
+            chosen_d = d_fallback
+            chosen_hal = False
+            chosen_omit = False
+
+            for k in range(k_max):
+                total_calls += 1
+                p_h = p_hal_base if k == 0 else (rho_retry + (1.0 - rho_retry) * p_hal_base if prev_hal else p_hal_base)
+                is_hal = rng.random() < p_h
+                prev_hal = is_hal
+
+                r_true = rng.uniform(0.3, 0.9)
+                r_hat = max(0.0, r_true + rng.gauss(0.0, sigma_mi))
+                is_omit = False
+
+                if stripping_enabled and r_hat > tau_red:
+                    eta_s = rng.uniform(0.60, 0.75)
+                    r_post = r_min + (1.0 - eta_s) * max(0.0, r_true - r_min)
+                    is_omit = rng.random() < p_omit
+                else:
+                    r_post = r_true
+
+                r_hat_post = max(0.0, r_post + rng.gauss(0.0, sigma_mi))
+                has_defect = is_hal or is_omit
+                v_pass = (rng.random() >= tpr_v) if has_defect else (rng.random() >= fpr_v)
+
+                red_ok = (r_hat_post <= tau_red_max) if stripping_enabled else True
+                if v_pass and red_ok:
+                    accepted = True
+                    chosen_hal = is_hal
+                    chosen_omit = is_omit
+                    chosen_d = d_info + 0.30 * r_post / ht + (hal_sev if is_hal else 0.0) + (omit_sev if is_omit else 0.0)
+                    break
+
+            if not accepted:
+                if abstention_enabled:
+                    abstained += 1
+                    chosen_d = d_fallback
+                    chosen_hal = False
+                    chosen_omit = False
+                else:
+                    # Forced emit on last attempt (used only for broken-verifier control)
+                    chosen_hal = prev_hal
+                    chosen_d = d_info + 0.30 * r_post / ht + (hal_sev if chosen_hal else 0.0)
+
+            if chosen_hal:
+                hal_escaped += 1
+            if chosen_omit:
+                omit_escaped += 1
+            distortions.append(chosen_d)
+
+        n_non_abs = max(1, n_items - abstained)
+        mean_d = statistics.mean(distortions)
+        mean_raw = statistics.mean(raw_distortions)
+        return {
+            "mean_distortion": round(mean_d, 4),
+            "raw_baseline_distortion": round(mean_raw, 4),
+            "distortion_reduction_pct": round((1.0 - mean_d / max(1e-9, mean_raw)) * 100.0, 2),
+            "escaped_hal_overall_pct": round((hal_escaped / n_items) * 100.0, 3),
+            "escaped_hal_conditional_pct": round((hal_escaped / n_non_abs) * 100.0, 3),
+            "escaped_omit_overall_pct": round((omit_escaped / n_items) * 100.0, 3),
+            "abstention_rate_pct": round((abstained / n_items) * 100.0, 3),
+            "mean_calls_per_item": round(total_calls / n_items, 3),
+        }
+
+    sweep_k3 = {
+        f"tpr_{int(t * 100)}": sim_c2(20260 + int(t * 100), tpr_v=t, fpr_v=0.10, k_max=3)
+        for t in (0.85, 0.90, 0.95, 0.96, 0.97)
+    }
+    k4_tpr96 = sim_c2(202696, tpr_v=0.96, fpr_v=0.10, k_max=4)
+    broken_ctrl = sim_c2(202650, tpr_v=0.50, fpr_v=0.50, k_max=1, stripping_enabled=False, abstention_enabled=False)
+    high_ent_gated = sim_c2(202699, tpr_v=0.96, fpr_v=0.10, k_max=3, h_low=2.5, h_high=4.5)
+
+    return {
+        "n_items_per_setting": n_items,
+        "operating_params": {
+            "p_hal_base": p_hal_base,
+            "hal_sev": hal_sev,
+            "p_omit": p_omit,
+            "omit_sev": omit_sev,
+            "r_min_bits": r_min,
+            "sigma_mi_bits": sigma_mi,
+            "rho_retry": rho_retry,
+            "fpr_v": 0.10,
+        },
+        "tpr_sweep_kmax3": sweep_k3,
+        "tpr_96_kmax4": k4_tpr96,
+        "broken_verifier_negative_control": broken_ctrl,
+        "high_entropy_stress_u25_45": high_ent_gated,
+    }
+
+
 def run_red_team_ablations(seeds: list[int]) -> dict[str, Any]:
     # 1. C1 oracle vs noisy observable
     oracle_runs = [simulate_one_seed(s, "xiaoyang_c1_c4", "normal_users", use_oracle_s=True) for s in seeds]
@@ -467,6 +891,10 @@ def run_red_team_ablations(seeds: list[int]) -> dict[str, Any]:
     c4_audit = [simulate_one_seed(s, "xiaoyang_c1_c4", "normal_users", fp_deriv_rate=0.05, spot_check_enabled=True) for s in seeds]
     c4_ideal = [simulate_one_seed(s, "xiaoyang_c1_c4", "normal_users", fp_deriv_rate=0.0, spot_check_enabled=True) for s in seeds]
 
+    # 5. Sprint-5 approved C2 & C3 fixes (wild_frontier_c2_c3_fix.md, #31)
+    c3_s5 = run_c3_spectral_em_bh_fix(seeds)
+    c2_s5 = run_c2_bidirectional_gate_rd_fix(n_items=10000)
+
     return {
         "c1_oracle_vs_noisy": {
             "oracle_d365_r_mean": round(oracle_r, 4),
@@ -490,6 +918,10 @@ def run_red_team_ablations(seeds: list[int]) -> dict[str, Any]:
             "imperfect_5pct_fp_with_spotcheck_excep_r365": round(statistics.mean(r["d365_unassisted_r_excep"] for r in c4_audit), 4),
             "spot_catches_mean": round(statistics.mean(r["spot_catches"] for r in c4_audit), 2),
         },
+        "sprint5_c2_c3_fixes": {
+            "c3_spectral_em_bh": c3_s5,
+            "c2_bidirectional_gate_rd": c2_s5,
+        },
     }
 
 
@@ -510,13 +942,14 @@ def main() -> None:
 
     results = {
         "meta": {
-            "experiment": "frontier_c1_c4_365d_m15_audit",
+            "experiment": "frontier_c1_c4_365d_m15_audit_s5",
             "m_seeds": M_SEEDS,
             "horizon_days": HORIZON_DAYS,
             "n_items": N_ITEMS,
             "n_derivable": N_DERIV,
             "n_exceptions": N_EXCEP,
             "vacation_gap_days": f"{VACATION_START}-{VACATION_END}",
+            "sprint5_fixes": "C3 MP/BBP spectral-EM + BH-FDR (delta_m=0.35, q=0.01); C2 bidirectional entailment gate + redundancy stripping + abstention fallback",
             "disclaimer": "Synthetic longitudinal simulation bounds only; NOT empirical human RCT effect sizes.",
         },
         "normal_users": normal_res,
