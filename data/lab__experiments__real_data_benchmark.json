@@ -6,37 +6,40 @@
     "filename": "settles.acl16.learning_traces.13m.csv.gz",
     "download_meta": {
       "source_url": "https://dataverse.harvard.edu/api/access/datafile/3091087",
-      "cache_path": "/tmp/duolingo_hlr_150k.csv",
+      "cache_path": "/tmp/duolingo_hlr_400k.csv",
       "reused_cache": false,
-      "rows_loaded": 150000,
-      "download_sec": 76.97
+      "rows_loaded": 400000,
+      "download_sec": 11.78
     },
-    "split_protocol": "strictly causal chronological 80/20 per user (zero future leakage)",
+    "split_protocol": "strictly causal chronological 80/20 per user (zero future leakage); nested 80/20 inside TRAIN for Platt calibration (TRAIN_CORE -> TRAIN_CAL -> TEST)",
     "split_stats": {
-      "raw_rows_read": 150000,
-      "total_users_raw": 3933,
+      "raw_rows_read": 400000,
+      "total_users_raw": 9232,
       "min_user_rows": 10,
-      "kept_users": 2797,
-      "total_events_kept": 144099,
-      "train_events": 114201,
-      "test_events": 29898,
-      "train_trials": 193518,
-      "test_trials": 52327,
-      "test_pos_rate": 0.911709060332142,
-      "mean_dt_days_test": 6.007796354441521,
-      "median_dt_days_test": 0.023003472222222224,
+      "kept_users": 6643,
+      "total_events_kept": 386731,
+      "train_events": 306780,
+      "train_core_events": 242575,
+      "train_cal_events": 64205,
+      "test_events": 79951,
+      "train_trials": 529805,
+      "test_trials": 142199,
+      "train_pos_rate": 0.901379,
+      "test_pos_rate": 0.906469,
+      "mean_dt_days_test": 5.585359,
+      "median_dt_days_test": 0.021991,
       "temporal_leakage_violations": 0
     }
   },
   "models": {
     "SM-2": {
       "metrics_test": {
-        "logloss": 0.753856,
-        "rmse_bins": 0.196595,
-        "ece": 0.123378,
-        "auc": 0.550061,
-        "brier": 0.121015,
-        "mae_p_recall": 0.158535
+        "logloss": 0.797305,
+        "rmse_bins": 0.194875,
+        "ece": 0.127238,
+        "auc": 0.544222,
+        "brier": 0.125125,
+        "mae_p_recall": 0.159216
       },
       "fitted_on_train": false,
       "params": {
@@ -45,29 +48,29 @@
     },
     "HLR": {
       "metrics_test": {
-        "logloss": 0.603969,
-        "rmse_bins": 0.117374,
-        "ece": 0.089393,
-        "auc": 0.550809,
-        "brier": 0.097156,
-        "mae_p_recall": 0.13681
+        "logloss": 0.641042,
+        "rmse_bins": 0.122139,
+        "ece": 0.095741,
+        "auc": 0.545253,
+        "brier": 0.102713,
+        "mae_p_recall": 0.139466
       },
       "fitted_on_train": true,
       "params": {
-        "bias": 6.17396,
-        "w_sqrt_right": -0.10953,
-        "w_sqrt_wrong": 0.1621,
-        "w_log1p_seen": -0.25219
+        "bias": 5.99104,
+        "w_sqrt_right": -0.0731,
+        "w_sqrt_wrong": -0.18999,
+        "w_log1p_seen": -0.11381
       }
     },
     "FSRS-6-Default": {
       "metrics_test": {
-        "logloss": 0.539073,
-        "rmse_bins": 0.10765,
-        "ece": 0.088042,
-        "auc": 0.549907,
-        "brier": 0.09235,
-        "mae_p_recall": 0.144725
+        "logloss": 0.570457,
+        "rmse_bins": 0.109112,
+        "ece": 0.091985,
+        "auc": 0.54672,
+        "brier": 0.096912,
+        "mae_p_recall": 0.14564
       },
       "fitted_on_train": false,
       "params": {
@@ -76,12 +79,119 @@
     },
     "FSRS-6-Fitted": {
       "metrics_test": {
-        "logloss": 0.395067,
-        "rmse_bins": 0.093096,
-        "ece": 0.082262,
-        "auc": 0.551574,
-        "brier": 0.08906,
-        "mae_p_recall": 0.159348
+        "logloss": 0.413185,
+        "rmse_bins": 0.092939,
+        "ece": 0.082669,
+        "auc": 0.547241,
+        "brier": 0.093308,
+        "mae_p_recall": 0.159919,
+        "quantile_bins_15": [
+          {
+            "bin": 0,
+            "trials": 9477,
+            "mean_pred": 0.69793,
+            "mean_obs": 0.88921,
+            "gap": -0.19127
+          },
+          {
+            "bin": 1,
+            "trials": 9480,
+            "mean_pred": 0.75005,
+            "mean_obs": 0.89399,
+            "gap": -0.14393
+          },
+          {
+            "bin": 2,
+            "trials": 9482,
+            "mean_pred": 0.77919,
+            "mean_obs": 0.90361,
+            "gap": -0.12441
+          },
+          {
+            "bin": 3,
+            "trials": 9478,
+            "mean_pred": 0.80475,
+            "mean_obs": 0.89291,
+            "gap": -0.08816
+          },
+          {
+            "bin": 4,
+            "trials": 9482,
+            "mean_pred": 0.83299,
+            "mean_obs": 0.88505,
+            "gap": -0.05206
+          },
+          {
+            "bin": 5,
+            "trials": 9479,
+            "mean_pred": 0.8728,
+            "mean_obs": 0.89429,
+            "gap": -0.02149
+          },
+          {
+            "bin": 6,
+            "trials": 9481,
+            "mean_pred": 0.93498,
+            "mean_obs": 0.89379,
+            "gap": 0.04119
+          },
+          {
+            "bin": 7,
+            "trials": 9480,
+            "mean_pred": 0.97364,
+            "mean_obs": 0.898,
+            "gap": 0.07564
+          },
+          {
+            "bin": 8,
+            "trials": 9478,
+            "mean_pred": 0.98575,
+            "mean_obs": 0.9099,
+            "gap": 0.07585
+          },
+          {
+            "bin": 9,
+            "trials": 9482,
+            "mean_pred": 0.99102,
+            "mean_obs": 0.9074,
+            "gap": 0.08362
+          },
+          {
+            "bin": 10,
+            "trials": 9480,
+            "mean_pred": 0.99414,
+            "mean_obs": 0.91656,
+            "gap": 0.07758
+          },
+          {
+            "bin": 11,
+            "trials": 9478,
+            "mean_pred": 0.99631,
+            "mean_obs": 0.92034,
+            "gap": 0.07597
+          },
+          {
+            "bin": 12,
+            "trials": 9476,
+            "mean_pred": 0.99778,
+            "mean_obs": 0.92528,
+            "gap": 0.07249
+          },
+          {
+            "bin": 13,
+            "trials": 9485,
+            "mean_pred": 0.99874,
+            "mean_obs": 0.93326,
+            "gap": 0.06548
+          },
+          {
+            "bin": 14,
+            "trials": 9481,
+            "mean_pred": 0.99942,
+            "mean_obs": 0.93345,
+            "gap": 0.06598
+          }
+        ]
       },
       "fitted_on_train": true,
       "params": {
@@ -94,58 +204,822 @@
     },
     "Xiaoyang-Observable": {
       "metrics_test": {
-        "logloss": 0.356123,
-        "rmse_bins": 0.105736,
-        "ece": 0.08875,
-        "auc": 0.556246,
-        "brier": 0.091484,
-        "mae_p_recall": 0.183999
+        "logloss": 0.370974,
+        "rmse_bins": 0.106385,
+        "ece": 0.090574,
+        "auc": 0.54799,
+        "brier": 0.09592,
+        "mae_p_recall": 0.185492,
+        "quantile_bins_15": [
+          {
+            "bin": 0,
+            "trials": 9479,
+            "mean_pred": 0.65795,
+            "mean_obs": 0.87288,
+            "gap": -0.21492
+          },
+          {
+            "bin": 1,
+            "trials": 9480,
+            "mean_pred": 0.70715,
+            "mean_obs": 0.88945,
+            "gap": -0.1823
+          },
+          {
+            "bin": 2,
+            "trials": 9479,
+            "mean_pred": 0.73822,
+            "mean_obs": 0.8887,
+            "gap": -0.15048
+          },
+          {
+            "bin": 3,
+            "trials": 9480,
+            "mean_pred": 0.76255,
+            "mean_obs": 0.89895,
+            "gap": -0.1364
+          },
+          {
+            "bin": 4,
+            "trials": 9481,
+            "mean_pred": 0.78582,
+            "mean_obs": 0.89832,
+            "gap": -0.11251
+          },
+          {
+            "bin": 5,
+            "trials": 9479,
+            "mean_pred": 0.82086,
+            "mean_obs": 0.91181,
+            "gap": -0.09094
+          },
+          {
+            "bin": 6,
+            "trials": 9481,
+            "mean_pred": 0.88545,
+            "mean_obs": 0.90107,
+            "gap": -0.01562
+          },
+          {
+            "bin": 7,
+            "trials": 9478,
+            "mean_pred": 0.9377,
+            "mean_obs": 0.89935,
+            "gap": 0.03836
+          },
+          {
+            "bin": 8,
+            "trials": 9482,
+            "mean_pred": 0.95976,
+            "mean_obs": 0.90329,
+            "gap": 0.05647
+          },
+          {
+            "bin": 9,
+            "trials": 9479,
+            "mean_pred": 0.97113,
+            "mean_obs": 0.91571,
+            "gap": 0.05543
+          },
+          {
+            "bin": 10,
+            "trials": 9481,
+            "mean_pred": 0.97802,
+            "mean_obs": 0.91984,
+            "gap": 0.05818
+          },
+          {
+            "bin": 11,
+            "trials": 9477,
+            "mean_pred": 0.98264,
+            "mean_obs": 0.9292,
+            "gap": 0.05345
+          },
+          {
+            "bin": 12,
+            "trials": 9483,
+            "mean_pred": 0.98642,
+            "mean_obs": 0.92808,
+            "gap": 0.05834
+          },
+          {
+            "bin": 13,
+            "trials": 9479,
+            "mean_pred": 0.98999,
+            "mean_obs": 0.92436,
+            "gap": 0.06563
+          },
+          {
+            "bin": 14,
+            "trials": 9481,
+            "mean_pred": 0.99505,
+            "mean_obs": 0.91604,
+            "gap": 0.079
+          }
+        ]
       },
       "fitted_on_train": true,
       "params": {
-        "log_s0": -0.84516,
-        "w_right": -0.8217,
-        "w_wrong": -1.0,
-        "w_slow_gain": -1.0,
-        "w_interf": 0.15527,
-        "w_same_pos": 0.38967,
+        "log_s0": -0.49258,
+        "w_right": -1.0,
+        "w_wrong": -0.88013,
+        "w_slow_gain": -0.31472,
+        "w_interf": 0.4277,
+        "w_same_pos": 0.28148,
         "w_decay": 0.05
+      }
+    },
+    "Xiaoyang-Observable-v4": {
+      "metrics_test": {
+        "logloss": 0.288353,
+        "rmse_bins": 0.003192,
+        "ece": 0.002478,
+        "auc": 0.695977,
+        "brier": 0.080477,
+        "mae_p_recall": 0.15795,
+        "quantile_bins_15": [
+          {
+            "bin": 0,
+            "trials": 9478,
+            "mean_pred": 0.7287,
+            "mean_obs": 0.72937,
+            "gap": -0.00067
+          },
+          {
+            "bin": 1,
+            "trials": 9480,
+            "mean_pred": 0.82592,
+            "mean_obs": 0.8289,
+            "gap": -0.00298
+          },
+          {
+            "bin": 2,
+            "trials": 9481,
+            "mean_pred": 0.85771,
+            "mean_obs": 0.85561,
+            "gap": 0.0021
+          },
+          {
+            "bin": 3,
+            "trials": 9480,
+            "mean_pred": 0.87786,
+            "mean_obs": 0.87922,
+            "gap": -0.00136
+          },
+          {
+            "bin": 4,
+            "trials": 9475,
+            "mean_pred": 0.8929,
+            "mean_obs": 0.89003,
+            "gap": 0.00288
+          },
+          {
+            "bin": 5,
+            "trials": 9485,
+            "mean_pred": 0.90498,
+            "mean_obs": 0.90395,
+            "gap": 0.00103
+          },
+          {
+            "bin": 6,
+            "trials": 9479,
+            "mean_pred": 0.91504,
+            "mean_obs": 0.91001,
+            "gap": 0.00503
+          },
+          {
+            "bin": 7,
+            "trials": 9480,
+            "mean_pred": 0.92422,
+            "mean_obs": 0.91751,
+            "gap": 0.00671
+          },
+          {
+            "bin": 8,
+            "trials": 9481,
+            "mean_pred": 0.93258,
+            "mean_obs": 0.92828,
+            "gap": 0.0043
+          },
+          {
+            "bin": 9,
+            "trials": 9480,
+            "mean_pred": 0.94021,
+            "mean_obs": 0.93998,
+            "gap": 0.00023
+          },
+          {
+            "bin": 10,
+            "trials": 9478,
+            "mean_pred": 0.94746,
+            "mean_obs": 0.94503,
+            "gap": 0.00243
+          },
+          {
+            "bin": 11,
+            "trials": 9482,
+            "mean_pred": 0.95489,
+            "mean_obs": 0.95665,
+            "gap": -0.00177
+          },
+          {
+            "bin": 12,
+            "trials": 9479,
+            "mean_pred": 0.96275,
+            "mean_obs": 0.9578,
+            "gap": 0.00494
+          },
+          {
+            "bin": 13,
+            "trials": 9481,
+            "mean_pred": 0.97151,
+            "mean_obs": 0.96962,
+            "gap": 0.00189
+          },
+          {
+            "bin": 14,
+            "trials": 9480,
+            "mean_pred": 0.9836,
+            "mean_obs": 0.98502,
+            "gap": -0.00142
+          }
+        ]
+      },
+      "fitted_on_train": true,
+      "params": {
+        "core_params_train_core": {
+          "log_s0": -0.35933,
+          "w_right": -1.0,
+          "w_wrong": -0.899,
+          "w_slow_gain": -0.19655,
+          "w_interf": 0.49542,
+          "w_same_pos": 0.28459,
+          "w_decay": 0.05
+        },
+        "eb_prior_strengths": {
+          "m_user_online": 20.0,
+          "m_lexeme_train_core": 30.0,
+          "m_lang_train_core": 100.0,
+          "m_item_prior": 6.0,
+          "p0_core": 0.900127
+        },
+        "platt_calibration_train_cal": {
+          "platt_intercept_b": 2.17035,
+          "platt_slope_a": 0.0451,
+          "w_eb_user": 1.06105,
+          "w_eb_lexeme": 0.81736,
+          "w_eb_lang": 0.1964,
+          "w_eb_item": -0.61422,
+          "w_log1p_dt": -0.01821,
+          "w_log1p_interf": 0.01074
+        }
+      }
+    }
+  },
+  "stratified_slices": {
+    "by_learning_language": {
+      "de": {
+        "test_events": 7534,
+        "test_trials": 13641,
+        "pos_rate": 0.90125,
+        "models": {
+          "SM-2": {
+            "logloss": 0.881825,
+            "rmse_bins": 0.22912,
+            "ece": 0.144952,
+            "auc": 0.543175,
+            "brier": 0.143361,
+            "mae_p_recall": 0.190005
+          },
+          "HLR": {
+            "logloss": 0.645374,
+            "rmse_bins": 0.143727,
+            "ece": 0.104755,
+            "auc": 0.555779,
+            "brier": 0.112683,
+            "mae_p_recall": 0.159384
+          },
+          "FSRS-6-Default": {
+            "logloss": 0.552607,
+            "rmse_bins": 0.121469,
+            "ece": 0.098422,
+            "auc": 0.547424,
+            "brier": 0.103911,
+            "mae_p_recall": 0.170165
+          },
+          "FSRS-6-Fitted": {
+            "logloss": 0.408521,
+            "rmse_bins": 0.096699,
+            "ece": 0.082189,
+            "auc": 0.549578,
+            "brier": 0.097998,
+            "mae_p_recall": 0.183551
+          },
+          "Xiaoyang-Observable": {
+            "logloss": 0.378275,
+            "rmse_bins": 0.108865,
+            "ece": 0.093932,
+            "auc": 0.568203,
+            "brier": 0.100366,
+            "mae_p_recall": 0.206887
+          },
+          "Xiaoyang-Observable-v4": {
+            "logloss": 0.302031,
+            "rmse_bins": 0.012784,
+            "ece": 0.009278,
+            "auc": 0.686408,
+            "brier": 0.084837,
+            "mae_p_recall": 0.169925
+          }
+        }
+      },
+      "en": {
+        "test_events": 34966,
+        "test_trials": 62671,
+        "pos_rate": 0.90956,
+        "models": {
+          "SM-2": {
+            "logloss": 0.790758,
+            "rmse_bins": 0.177903,
+            "ece": 0.119231,
+            "auc": 0.541347,
+            "brier": 0.116539,
+            "mae_p_recall": 0.145461
+          },
+          "HLR": {
+            "logloss": 0.640575,
+            "rmse_bins": 0.11564,
+            "ece": 0.093114,
+            "auc": 0.54722,
+            "brier": 0.09898,
+            "mae_p_recall": 0.131845
+          },
+          "FSRS-6-Default": {
+            "logloss": 0.58678,
+            "rmse_bins": 0.104856,
+            "ece": 0.089839,
+            "auc": 0.546678,
+            "brier": 0.093496,
+            "mae_p_recall": 0.135126
+          },
+          "FSRS-6-Fitted": {
+            "logloss": 0.416156,
+            "rmse_bins": 0.091909,
+            "ece": 0.08327,
+            "auc": 0.54612,
+            "brier": 0.090656,
+            "mae_p_recall": 0.148454
+          },
+          "Xiaoyang-Observable": {
+            "logloss": 0.361935,
+            "rmse_bins": 0.103082,
+            "ece": 0.086807,
+            "auc": 0.541337,
+            "brier": 0.092753,
+            "mae_p_recall": 0.174393
+          },
+          "Xiaoyang-Observable-v4": {
+            "logloss": 0.278913,
+            "rmse_bins": 0.004175,
+            "ece": 0.001549,
+            "auc": 0.706908,
+            "brier": 0.077502,
+            "mae_p_recall": 0.152559
+          }
+        }
+      },
+      "es": {
+        "test_events": 20071,
+        "test_trials": 35310,
+        "pos_rate": 0.90484,
+        "models": {
+          "SM-2": {
+            "logloss": 0.780538,
+            "rmse_bins": 0.211034,
+            "ece": 0.134475,
+            "auc": 0.546168,
+            "brier": 0.13227,
+            "mae_p_recall": 0.17123
+          },
+          "HLR": {
+            "logloss": 0.620864,
+            "rmse_bins": 0.130367,
+            "ece": 0.098321,
+            "auc": 0.548501,
+            "brier": 0.105803,
+            "mae_p_recall": 0.14837
+          },
+          "FSRS-6-Default": {
+            "logloss": 0.541197,
+            "rmse_bins": 0.11351,
+            "ece": 0.093882,
+            "auc": 0.546073,
+            "brier": 0.099029,
+            "mae_p_recall": 0.154635
+          },
+          "FSRS-6-Fitted": {
+            "logloss": 0.402781,
+            "rmse_bins": 0.093935,
+            "ece": 0.081406,
+            "auc": 0.547826,
+            "brier": 0.094739,
+            "mae_p_recall": 0.170253
+          },
+          "Xiaoyang-Observable": {
+            "logloss": 0.37295,
+            "rmse_bins": 0.112469,
+            "ece": 0.095672,
+            "auc": 0.55585,
+            "brier": 0.098442,
+            "mae_p_recall": 0.198026
+          },
+          "Xiaoyang-Observable-v4": {
+            "logloss": 0.29437,
+            "rmse_bins": 0.010614,
+            "ece": 0.006602,
+            "auc": 0.689774,
+            "brier": 0.082475,
+            "mae_p_recall": 0.160705
+          }
+        }
+      },
+      "fr": {
+        "test_events": 11573,
+        "test_trials": 21172,
+        "pos_rate": 0.89864,
+        "models": {
+          "SM-2": {
+            "logloss": 0.854041,
+            "rmse_bins": 0.19871,
+            "ece": 0.132546,
+            "auc": 0.543639,
+            "brier": 0.13239,
+            "mae_p_recall": 0.168276
+          },
+          "HLR": {
+            "logloss": 0.707323,
+            "rmse_bins": 0.120485,
+            "ece": 0.100691,
+            "auc": 0.530015,
+            "brier": 0.10919,
+            "mae_p_recall": 0.14528
+          },
+          "FSRS-6-Default": {
+            "logloss": 0.61597,
+            "rmse_bins": 0.110191,
+            "ece": 0.094904,
+            "auc": 0.544707,
+            "brier": 0.103363,
+            "mae_p_recall": 0.153091
+          },
+          "FSRS-6-Fitted": {
+            "logloss": 0.443566,
+            "rmse_bins": 0.092797,
+            "ece": 0.084043,
+            "auc": 0.544451,
+            "brier": 0.099516,
+            "mae_p_recall": 0.167005
+          },
+          "Xiaoyang-Observable": {
+            "logloss": 0.39888,
+            "rmse_bins": 0.103792,
+            "ece": 0.0914,
+            "auc": 0.538258,
+            "brier": 0.101629,
+            "mae_p_recall": 0.189744
+          },
+          "Xiaoyang-Observable-v4": {
+            "logloss": 0.305381,
+            "rmse_bins": 0.007453,
+            "ece": 0.003849,
+            "auc": 0.689204,
+            "brier": 0.086189,
+            "mae_p_recall": 0.167444
+          }
+        }
+      },
+      "it": {
+        "test_events": 3970,
+        "test_trials": 6489,
+        "pos_rate": 0.90923,
+        "models": {
+          "SM-2": {
+            "logloss": 0.696712,
+            "rmse_bins": 0.186322,
+            "ece": 0.123381,
+            "auc": 0.547902,
+            "brier": 0.120463,
+            "mae_p_recall": 0.144972
+          },
+          "HLR": {
+            "logloss": 0.614823,
+            "rmse_bins": 0.103185,
+            "ece": 0.088496,
+            "auc": 0.519973,
+            "brier": 0.094455,
+            "mae_p_recall": 0.121313
+          },
+          "FSRS-6-Default": {
+            "logloss": 0.530863,
+            "rmse_bins": 0.109693,
+            "ece": 0.090456,
+            "auc": 0.542832,
+            "brier": 0.094651,
+            "mae_p_recall": 0.135968
+          },
+          "FSRS-6-Fitted": {
+            "logloss": 0.395092,
+            "rmse_bins": 0.096826,
+            "ece": 0.082503,
+            "auc": 0.542719,
+            "brier": 0.091605,
+            "mae_p_recall": 0.15326
+          },
+          "Xiaoyang-Observable": {
+            "logloss": 0.37102,
+            "rmse_bins": 0.110999,
+            "ece": 0.092708,
+            "auc": 0.532492,
+            "brier": 0.094547,
+            "mae_p_recall": 0.176596
+          },
+          "Xiaoyang-Observable-v4": {
+            "logloss": 0.289585,
+            "rmse_bins": 0.015114,
+            "ece": 0.006942,
+            "auc": 0.664762,
+            "brier": 0.079949,
+            "mae_p_recall": 0.154094
+          }
+        }
+      },
+      "pt": {
+        "test_events": 1837,
+        "test_trials": 2916,
+        "pos_rate": 0.93484,
+        "models": {
+          "SM-2": {
+            "logloss": 0.5576,
+            "rmse_bins": 0.183413,
+            "ece": 0.103824,
+            "auc": 0.563794,
+            "brier": 0.095436,
+            "mae_p_recall": 0.137193
+          },
+          "HLR": {
+            "logloss": 0.452233,
+            "rmse_bins": 0.093989,
+            "ece": 0.069162,
+            "auc": 0.558761,
+            "brier": 0.070227,
+            "mae_p_recall": 0.108167
+          },
+          "FSRS-6-Default": {
+            "logloss": 0.415105,
+            "rmse_bins": 0.09833,
+            "ece": 0.075487,
+            "auc": 0.563507,
+            "brier": 0.070141,
+            "mae_p_recall": 0.120839
+          },
+          "FSRS-6-Fitted": {
+            "logloss": 0.316803,
+            "rmse_bins": 0.096263,
+            "ece": 0.083261,
+            "auc": 0.566931,
+            "brier": 0.069765,
+            "mae_p_recall": 0.138051
+          },
+          "Xiaoyang-Observable": {
+            "logloss": 0.30442,
+            "rmse_bins": 0.11835,
+            "ece": 0.092885,
+            "auc": 0.561592,
+            "brier": 0.074241,
+            "mae_p_recall": 0.164473
+          },
+          "Xiaoyang-Observable-v4": {
+            "logloss": 0.228004,
+            "rmse_bins": 0.029636,
+            "ece": 0.018991,
+            "auc": 0.693666,
+            "brier": 0.05954,
+            "mae_p_recall": 0.129871
+          }
+        }
+      }
+    },
+    "by_history_experience": {
+      "cold_early_seen_0_2": {
+        "test_events": 22788,
+        "test_trials": 49831,
+        "pos_rate": 0.90466,
+        "models": {
+          "SM-2": {
+            "logloss": 0.849942,
+            "rmse_bins": 0.297836,
+            "ece": 0.189073,
+            "auc": 0.532923,
+            "brier": 0.175638,
+            "mae_p_recall": 0.245146
+          },
+          "HLR": {
+            "logloss": 0.563114,
+            "rmse_bins": 0.129277,
+            "ece": 0.093633,
+            "auc": 0.546738,
+            "brier": 0.105849,
+            "mae_p_recall": 0.151081
+          },
+          "FSRS-6-Default": {
+            "logloss": 0.475115,
+            "rmse_bins": 0.139076,
+            "ece": 0.108331,
+            "auc": 0.531986,
+            "brier": 0.105766,
+            "mae_p_recall": 0.186912
+          },
+          "FSRS-6-Fitted": {
+            "logloss": 0.381949,
+            "rmse_bins": 0.114282,
+            "ece": 0.0999,
+            "auc": 0.533392,
+            "brier": 0.099226,
+            "mae_p_recall": 0.195811
+          },
+          "Xiaoyang-Observable": {
+            "logloss": 0.375327,
+            "rmse_bins": 0.116361,
+            "ece": 0.102574,
+            "auc": 0.555593,
+            "brier": 0.099548,
+            "mae_p_recall": 0.20612
+          },
+          "Xiaoyang-Observable-v4": {
+            "logloss": 0.301163,
+            "rmse_bins": 0.014723,
+            "ece": 0.013213,
+            "auc": 0.660248,
+            "brier": 0.083717,
+            "mae_p_recall": 0.1527
+          }
+        }
+      },
+      "intermediate_seen_3_10": {
+        "test_events": 31211,
+        "test_trials": 47758,
+        "pos_rate": 0.90747,
+        "models": {
+          "SM-2": {
+            "logloss": 0.68758,
+            "rmse_bins": 0.126759,
+            "ece": 0.099028,
+            "auc": 0.557811,
+            "brier": 0.102911,
+            "mae_p_recall": 0.137577
+          },
+          "HLR": {
+            "logloss": 0.665215,
+            "rmse_bins": 0.120825,
+            "ece": 0.096839,
+            "auc": 0.553085,
+            "brier": 0.101164,
+            "mae_p_recall": 0.136371
+          },
+          "FSRS-6-Default": {
+            "logloss": 0.582557,
+            "rmse_bins": 0.093618,
+            "ece": 0.083807,
+            "auc": 0.555689,
+            "brier": 0.092823,
+            "mae_p_recall": 0.136919
+          },
+          "FSRS-6-Fitted": {
+            "logloss": 0.403205,
+            "rmse_bins": 0.08085,
+            "ece": 0.073115,
+            "auc": 0.559334,
+            "brier": 0.090303,
+            "mae_p_recall": 0.153477
+          },
+          "Xiaoyang-Observable": {
+            "logloss": 0.361832,
+            "rmse_bins": 0.101564,
+            "ece": 0.084748,
+            "auc": 0.564802,
+            "brier": 0.093969,
+            "mae_p_recall": 0.181736
+          },
+          "Xiaoyang-Observable-v4": {
+            "logloss": 0.279011,
+            "rmse_bins": 0.010124,
+            "ece": 0.006015,
+            "auc": 0.727753,
+            "brier": 0.078285,
+            "mae_p_recall": 0.158231
+          }
+        }
+      },
+      "experienced_seen_gt10": {
+        "test_events": 25952,
+        "test_trials": 44610,
+        "pos_rate": 0.90742,
+        "models": {
+          "SM-2": {
+            "logloss": 0.855977,
+            "rmse_bins": 0.088576,
+            "ece": 0.088365,
+            "auc": 0.566176,
+            "brier": 0.092481,
+            "mae_p_recall": 0.109786
+          },
+          "HLR": {
+            "logloss": 0.702212,
+            "rmse_bins": 0.115174,
+            "ece": 0.09692,
+            "auc": 0.53086,
+            "brier": 0.100867,
+            "mae_p_recall": 0.132991
+          },
+          "FSRS-6-Default": {
+            "logloss": 0.664002,
+            "rmse_bins": 0.086489,
+            "ece": 0.082482,
+            "auc": 0.564582,
+            "brier": 0.091399,
+            "mae_p_recall": 0.119886
+          },
+          "FSRS-6-Fitted": {
+            "logloss": 0.45876,
+            "rmse_bins": 0.078979,
+            "ece": 0.073649,
+            "auc": 0.562576,
+            "brier": 0.089915,
+            "mae_p_recall": 0.136149
+          },
+          "Xiaoyang-Observable": {
+            "logloss": 0.375898,
+            "rmse_bins": 0.100244,
+            "ece": 0.083515,
+            "auc": 0.516318,
+            "brier": 0.093957,
+            "mae_p_recall": 0.171895
+          },
+          "Xiaoyang-Observable-v4": {
+            "logloss": 0.284044,
+            "rmse_bins": 0.008482,
+            "ece": 0.006667,
+            "auc": 0.706465,
+            "brier": 0.079205,
+            "mae_p_recall": 0.162222
+          }
+        }
       }
     }
   },
   "comparison": {
-    "xiaoyang_obs_minus_fsrs6_fitted": {
-      "logloss": -0.038944,
-      "rmse_bins": 0.01264,
-      "ece": 0.006488,
-      "auc": 0.004672,
-      "brier": 0.002424,
-      "mae_p_recall": 0.024651
+    "xiaoyang_v4_minus_fsrs6_fitted": {
+      "logloss": -0.124832,
+      "rmse_bins": -0.089747,
+      "ece": -0.080191,
+      "auc": 0.148736,
+      "brier": -0.012831,
+      "mae_p_recall": -0.001969
     },
-    "xiaoyang_obs_minus_fsrs6_default": {
-      "logloss": -0.18295,
-      "rmse_bins": -0.001914,
-      "ece": 0.000708,
-      "auc": 0.006339,
-      "brier": -0.000866,
-      "mae_p_recall": 0.039274
+    "xiaoyang_v4_minus_xiaoyang_v3_uncal": {
+      "logloss": -0.082621,
+      "rmse_bins": -0.103193,
+      "ece": -0.088096,
+      "auc": 0.147987,
+      "brier": -0.015443,
+      "mae_p_recall": -0.027542
     },
-    "xiaoyang_obs_minus_hlr": {
-      "logloss": -0.247846,
-      "rmse_bins": -0.011638,
-      "ece": -0.000643,
-      "auc": 0.005437,
-      "brier": -0.005672,
-      "mae_p_recall": 0.047189
+    "xiaoyang_v4_minus_fsrs6_default": {
+      "logloss": -0.282104,
+      "rmse_bins": -0.10592,
+      "ece": -0.089507,
+      "auc": 0.149257,
+      "brier": -0.016435,
+      "mae_p_recall": 0.01231
+    },
+    "xiaoyang_v4_minus_hlr": {
+      "logloss": -0.352689,
+      "rmse_bins": -0.118947,
+      "ece": -0.093263,
+      "auc": 0.150724,
+      "brier": -0.022236,
+      "mae_p_recall": 0.018484
     },
     "winner_by_metric": {
-      "logloss_lower_better": "Xiaoyang-Observable",
-      "rmse_bins_lower_better": "FSRS-6-Fitted",
-      "ece_lower_better": "FSRS-6-Fitted",
-      "auc_higher_better": "Xiaoyang-Observable",
+      "logloss_lower_better": "Xiaoyang-Observable-v4",
+      "rmse_bins_lower_better": "Xiaoyang-Observable-v4",
+      "ece_lower_better": "Xiaoyang-Observable-v4",
+      "auc_higher_better": "Xiaoyang-Observable-v4",
+      "brier_lower_better": "Xiaoyang-Observable-v4",
       "mae_p_recall_lower_better": "HLR"
     },
-    "scientific_honesty_note": "Passive Duolingo flashcard logs lack all interactive Xiaoyang-3.0 mechanisms (PSER progressive erasure, CMTF cognitive-map folding, ASP maturity-gated adversarial perturbation, billed waking rest, W1 SH_TF_SIMPLEX triads, and W3 PT_SGMR_NMPH contrast separation). This benchmark therefore tests ONLY whether the passive observable-trace predictive core (dual-timescale stability + spacing-effort + 24h interference proxy) predicts human forgetting better than SM-2, HLR, and FSRS-6 on a strictly causal 80/20 temporal split. Interactive intervention gains remain simulation-only hypotheses requiring controlled human RCTs."
+    "miscalibration_root_cause_diagnosis": "In Duolingo HLR, median inter-review interval is ~0.02 days (~30 min) yet immediate recall has a ~8-10% slip/encoding-error floor (mean recall ~0.91). Pure forgetting curves R(dt, S) = (1 + F*dt/S)^(-w20) are constrained to R(0)=1.0, forcing optimizers to crush S and decay w20 onto their lower bounds and causing systematic bin-level over/under-prediction (Sprint-4 Xiaoyang-Observable ECE ~0.089, RMSE(bins) ~0.106). Decoupling the forgetting core from a nested-TRAIN Platt/temperature calibration layer + strictly causal online Empirical Bayes user/item shrinkage removes this structural constraint with zero future leakage.",
+    "scientific_honesty_note": "Passive Duolingo flashcard logs lack all interactive Xiaoyang-3.0 mechanisms (PSER progressive erasure, CMTF cognitive-map folding, ASP maturity-gated adversarial perturbation, billed waking rest, W1 SH_TF_SIMPLEX triads, and W3 PT_SGMR_NMPH contrast separation). This benchmark evaluates ONLY passive observable-trace forgetting prediction and probability calibration on strictly causal temporal splits. Interactive intervention gains remain simulation-only hypotheses requiring controlled human RCTs."
   },
-  "runtime_sec": 137.32
+  "runtime_sec": 256.65
 }

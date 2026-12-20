@@ -1,41 +1,52 @@
-"""Real Public Human Data Evaluation: Harvard Dataverse Duolingo HLR Subset.
+"""Real Public Human Data Evaluation (Sprint-5): Harvard Dataverse Duolingo HLR.
 
-Streams the first N_ROWS (default: 150,000) from the public open-access Duolingo
+Streams the first N_ROWS (default: 400,000) from the public open-access Duolingo
 Half-Life Regression dataset (Settles & Meeder, ACL 2016):
     DOI: 10.7910/DVN/N8XJME
     File ID: 3091087 (settles.acl16.learning_traces.13m.csv.gz)
 
-Does NOT commit any large raw CSV to the repository. Optionally caches the
-streamed slice under /tmp/duolingo_hlr_150k.csv for fast deterministic re-runs.
+Does NOT commit any large raw CSV to the repository. Caches the streamed slice
+ephemerally under /tmp/duolingo_hlr_<n_rows>.csv for deterministic re-runs.
 
-Strict Causal Temporal Evaluation Protocol:
+Strict Causal Temporal Evaluation Protocol (Zero Future Leakage):
   - Keep users with >= min_user_rows events (default: 10).
   - Sort each user's events chronologically by (timestamp, lexeme_id).
-  - Split 80% earliest events -> TRAIN, 20% latest events -> TEST per user.
+  - Outer split per user: earliest 80% -> TRAIN, latest 20% -> TEST.
   - Assert zero temporal leakage: max(train.timestamp) <= min(test.timestamp)
     for every user.
-  - All fitted parameters are optimized strictly on TRAIN minimizing exact
-    trial-level weighted binary cross-entropy (LogLoss). TEST is never touched
-    during fitting.
+  - Nested calibration split strictly inside TRAIN (earliest 80% of TRAIN ->
+    TRAIN_CORE; latest 20% of TRAIN -> TRAIN_CAL) so Platt/temperature scaling
+    is fitted strictly out-of-sample with respect to core memory parameters,
+    while TEST is never touched by either stage.
 
 Models compared:
-  1. SM-2              : Classic SuperMemo-2 interval tracker + exp forgetting.
-  2. HLR               : Duolingo Half-Life Regression (Settles & Meeder, 2016),
-                         split-fitted on TRAIN.
-  3. FSRS-6-Default    : Published FSRS-6 default weights (21 params, zero fit).
-  4. FSRS-6-Fitted     : FSRS-6 power-law DSR model, split-fitted on TRAIN.
-  5. Xiaoyang-Observable: Observable-trace predictive core of Xiaoyang-3.0
-                         (dual-timescale fast/slow stability + spacing-effort
-                         consolidation + passive interference/context proxy),
-                         split-fitted on TRAIN. Explicitly omits interactive
-                         PSER/CMTF/ASP/waking-rest/W1/W3 interventions that do
-                         not exist in passive flashcard logs.
+  1. SM-2                  : Classic SuperMemo-2 interval tracker + exp forgetting.
+  2. HLR                   : Duolingo Half-Life Regression (Settles & Meeder, 2016),
+                             split-fitted on TRAIN.
+  3. FSRS-6-Default        : Published FSRS-6 default weights (21 params, zero fit).
+  4. FSRS-6-Fitted         : FSRS-6 power-law DSR model, split-fitted on TRAIN.
+  5. Xiaoyang-Observable   : Sprint-4 uncalibrated passive-trace core (kept for
+                             direct before/after calibration ablation).
+  6. Xiaoyang-Observable-v4: Sprint-5 calibrated passive-trace core adding:
+       (a) Strictly causal online Empirical Bayes (EB) per-user shrinkage
+           (updated strictly AFTER predicting each event, zero future leakage),
+       (b) TRAIN-only lexeme & language Empirical Bayes difficulty shrinkage
+           (frozen before evaluating TEST),
+       (c) Nested-TRAIN Platt / temperature-scaling calibration layer
+           `logit(p_cal) = a * logit(R_raw) + b + ...` to eliminate the
+           `dt -> 0 => R -> 1.0` immediate-slip miscalibration diagnosed in
+           Sprint-4.
+
+Stratified robustness slices:
+  - By `learning_language` (languages with >= 500 test events).
+  - By item prior-experience bucket (`cold_early`: hist_seen <= 2,
+    `intermediate`: 3..10, `experienced`: > 10).
 
 Dependencies:
   - Python 3.10+ stdlib, numpy, scipy.
 
 Usage:
-  python3 code/experiments/real_data_benchmark.py
+  python3 code/experiments/real_data_benchmark.py --n-rows 400000
 """
 
 from __future__ import annotations
@@ -63,14 +74,26 @@ if str(_THIS_DIR) not in sys.path:
 from baselines import FSRS6_DEFAULT_WEIGHTS  # noqa: E402
 
 DATAVERSE_FILE_URL = "https://dataverse.harvard.edu/api/access/datafile/3091087"
-DEFAULT_CACHE_PATH = Path("/tmp/duolingo_hlr_150k.csv")
 DEFAULT_OUTPUT_JSON = _REPO_ROOT / "data" / "lab__experiments__real_data_benchmark.json"
 
 
-def download_slice(cache_path: Path, n_rows: int = 150_000) -> dict[str, Any]:
+def _clip_prob(p: np.ndarray) -> np.ndarray:
+    return np.clip(p, 1e-6, 1.0 - 1e-6)
+
+
+def _logit(p: np.ndarray) -> np.ndarray:
+    pc = _clip_prob(p)
+    return np.log(pc / (1.0 - pc))
+
+
+def _sigmoid(x: np.ndarray) -> np.ndarray:
+    xc = np.clip(x, -30.0, 30.0)
+    return 1.0 / (1.0 + np.exp(-xc))
+
+
+def download_slice(cache_path: Path, n_rows: int = 400_000) -> dict[str, Any]:
     """Stream first n_rows of Duolingo HLR gzip CSV into ephemeral cache_path."""
     if cache_path.exists():
-        # Verify row count roughly matches
         with cache_path.open("r", encoding="utf-8") as f:
             line_count = sum(1 for _ in f) - 1
         if line_count >= n_rows:
@@ -96,7 +119,7 @@ def download_slice(cache_path: Path, n_rows: int = 150_000) -> dict[str, Any]:
     last_err: Exception | None = None
     for attempt in range(1, 4):
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=120) as resp:
                 gz = gzip.GzipFile(fileobj=resp)
                 with cache_path.open("wb") as out:
                     header = gz.readline()
@@ -131,7 +154,7 @@ def download_slice(cache_path: Path, n_rows: int = 150_000) -> dict[str, Any]:
 
 def load_and_split_causal(
     csv_path: Path,
-    n_rows: int = 150_000,
+    n_rows: int = 400_000,
     min_user_rows: int = 10,
 ) -> tuple[dict[str, np.ndarray], dict[str, Any]]:
     """Load rows, construct strictly causal observable features, split 80/20 per user."""
@@ -155,7 +178,6 @@ def load_and_split_causal(
                 sess_correct = max(0, min(sess_seen, int(row["session_correct"])))
             except (KeyError, ValueError):
                 continue
-            # Extract coarse public POS tag from lexeme_string (e.g. <vblex>, <n>, <det>)
             pos_tag = "UNK"
             if "<" in lexeme_str and ">" in lexeme_str:
                 start = lexeme_str.index("<") + 1
@@ -180,8 +202,8 @@ def load_and_split_causal(
     if not kept_users:
         raise RuntimeError("No users met min_user_rows threshold")
 
-    # Arrays for all causal events
     is_test_list: list[bool] = []
+    is_train_cal_list: list[bool] = []
     dt_days_list: list[float] = []
     p_recall_list: list[float] = []
     sess_seen_list: list[float] = []
@@ -192,30 +214,40 @@ def load_and_split_causal(
     interf_count_list: list[float] = []
     same_pos_recent_list: list[float] = []
     user_idx_list: list[int] = []
-    # Causal replay indices for sequential stateful models (SM-2, FSRS-6, Xiaoyang-Obs)
-    seq_is_first_seen: list[bool] = []
+    # Strictly causal online per-user running totals BEFORE current event
+    user_prior_trials_list: list[float] = []
+    user_prior_correct_list: list[float] = []
+    user_prior_events_list: list[float] = []
+    # Categorical string identifiers (for TRAIN-only EB & stratified reporting)
+    lang_list: list[str] = []
+    lexeme_list: list[str] = []
+    # Causal replay indices for sequential stateful models
     prev_event_idx_list: list[int] = []
-    prev_rating_list: list[int] = []  # 1=fail, 2=hard, 3=good, 4=easy (causal prior event)
-    # Also store per-event binary rating derived from this row (only used to update AFTER prediction)
+    prev_rating_list: list[int] = []
     row_rating_list: list[int] = []
 
     train_count = 0
+    train_core_count = 0
+    train_cal_count = 0
     test_count = 0
     leakage_violations = 0
     global_idx = 0
 
-    for uid_i, (uid, evs) in enumerate(sorted(kept_users.items())):
+    for uid_i, (_uid, evs) in enumerate(sorted(kept_users.items())):
         evs.sort(key=lambda x: (x[0], x[1]))
         split_pt = int(math.floor(0.8 * len(evs)))
+        cal_split_pt = max(1, int(math.floor(0.8 * split_pt)))
         max_train_ts = evs[split_pt - 1][0]
         min_test_ts = evs[split_pt][0]
         if max_train_ts > min_test_ts:
             leakage_violations += 1
 
         last_idx_for_lex: dict[str, int] = {}
-        recent_lex_times: list[tuple[int, str, str]] = []  # (ts, lexeme_id, pos_tag)
-        # Running sliding window pointer for last 24h passive interference/context proxy
+        recent_lex_times: list[tuple[int, str, str]] = []
         win_start = 0
+        u_prior_trials = 0.0
+        u_prior_correct = 0.0
+        u_prior_events = 0.0
 
         for local_i, ev in enumerate(evs):
             (
@@ -227,11 +259,10 @@ def load_and_split_causal(
                 h_corr,
                 s_seen,
                 s_corr,
-                _lang,
+                lang,
                 pos_tag,
             ) = ev
 
-            # Passive interference proxy: distinct other lexemes practiced within prior 24h (<= ts)
             while win_start < len(recent_lex_times) and (ts - recent_lex_times[win_start][0]) > 86400:
                 win_start += 1
             other_lexes: set[str] = set()
@@ -245,41 +276,42 @@ def load_and_split_causal(
             recent_lex_times.append((ts, lex_id, pos_tag))
 
             is_test = local_i >= split_pt
+            is_cal = (not is_test) and (local_i >= cal_split_pt)
             if is_test:
                 test_count += 1
             else:
                 train_count += 1
+                if is_cal:
+                    train_cal_count += 1
+                else:
+                    train_core_count += 1
 
-            # Strictly prior observable counts (Duolingo history_* excludes current session)
             prior_seen = max(0, h_seen - s_seen)
             prior_corr = max(0, min(prior_seen, h_corr - s_corr))
             prior_wrong = max(0, prior_seen - prior_corr)
             dt_days = max(1.0 / 86400.0, min(365.0, delta_sec / 86400.0))
 
-            # Causal link to previous observation of same (user, lexeme)
             if lex_id in last_idx_for_lex:
                 p_idx = last_idx_for_lex[lex_id]
-                seq_is_first_seen.append(False)
                 prev_event_idx_list.append(p_idx)
                 prev_rating_list.append(row_rating_list[p_idx])
             else:
-                seq_is_first_seen.append(True)
                 prev_event_idx_list.append(-1)
                 prev_rating_list.append(0)
 
-            # Map current session recall fraction to FSRS rating 1..4 (used ONLY after predicting this row)
             if p_rec < 0.5:
-                r_code = 1  # Again
+                r_code = 1
             elif p_rec < 0.8:
-                r_code = 2  # Hard
+                r_code = 2
             elif p_rec < 1.0:
-                r_code = 3  # Good
+                r_code = 3
             elif s_seen >= 2:
-                r_code = 4  # Easy (100% on multi-trial session)
+                r_code = 4
             else:
-                r_code = 3  # Good
+                r_code = 3
 
             is_test_list.append(is_test)
+            is_train_cal_list.append(is_cal)
             dt_days_list.append(dt_days)
             p_recall_list.append(p_rec)
             sess_seen_list.append(float(s_seen))
@@ -290,26 +322,78 @@ def load_and_split_causal(
             interf_count_list.append(float(len(other_lexes)))
             same_pos_recent_list.append(float(same_pos_other))
             user_idx_list.append(uid_i)
+            # Record strictly BEFORE observing current event's outcome!
+            user_prior_trials_list.append(u_prior_trials)
+            user_prior_correct_list.append(u_prior_correct)
+            user_prior_events_list.append(u_prior_events)
+            lang_list.append(lang)
+            lexeme_list.append(lex_id)
             row_rating_list.append(r_code)
+
+            # Update causal online user running counts AFTER recording features
+            u_prior_trials += float(s_seen)
+            u_prior_correct += float(s_corr)
+            u_prior_events += 1.0
 
             last_idx_for_lex[lex_id] = global_idx
             global_idx += 1
 
     assert leakage_violations == 0, f"Temporal leakage detected in {leakage_violations} users!"
 
-    arrays = {
-        "is_test": np.asarray(is_test_list, dtype=bool),
+    is_test_arr = np.asarray(is_test_list, dtype=bool)
+    is_cal_arr = np.asarray(is_train_cal_list, dtype=bool)
+    sess_seen_arr = np.asarray(sess_seen_list, dtype=np.float64)
+    sess_corr_arr = np.asarray(sess_correct_list, dtype=np.float64)
+
+    # TRAIN-only (strictly ~is_test) Empirical Bayes statistics for lexeme & language
+    # Also compute TRAIN_CORE-only stats for fitting the calibration layer without leakage.
+    train_mask = ~is_test_arr
+    train_core_mask = (~is_test_arr) & (~is_cal_arr)
+    p0_train = float(sess_corr_arr[train_mask].sum() / max(1.0, sess_seen_arr[train_mask].sum()))
+    p0_core = float(sess_corr_arr[train_core_mask].sum() / max(1.0, sess_seen_arr[train_core_mask].sum()))
+
+    lex_trials_core: dict[str, float] = defaultdict(float)
+    lex_corr_core: dict[str, float] = defaultdict(float)
+    lang_trials_core: dict[str, float] = defaultdict(float)
+    lang_corr_core: dict[str, float] = defaultdict(float)
+
+    for i in range(global_idx):
+        if train_core_mask[i]:
+            lex_trials_core[lexeme_list[i]] += sess_seen_arr[i]
+            lex_corr_core[lexeme_list[i]] += sess_corr_arr[i]
+            lang_trials_core[lang_list[i]] += sess_seen_arr[i]
+            lang_corr_core[lang_list[i]] += sess_corr_arr[i]
+
+    # Map every row to frozen TRAIN_CORE-only counts (zero leakage into TRAIN_CAL or TEST!)
+    lex_tr_n = np.asarray([lex_trials_core.get(lx, 0.0) for lx in lexeme_list], dtype=np.float64)
+    lex_tr_c = np.asarray([lex_corr_core.get(lx, 0.0) for lx in lexeme_list], dtype=np.float64)
+    lang_tr_n = np.asarray([lang_trials_core.get(lg, 0.0) for lg in lang_list], dtype=np.float64)
+    lang_tr_c = np.asarray([lang_corr_core.get(lg, 0.0) for lg in lang_list], dtype=np.float64)
+
+    arrays: dict[str, Any] = {
+        "is_test": is_test_arr,
+        "is_train_cal": is_cal_arr,
+        "is_train_core": train_core_mask,
         "dt_days": np.asarray(dt_days_list, dtype=np.float64),
         "p_recall": np.asarray(p_recall_list, dtype=np.float64),
-        "sess_seen": np.asarray(sess_seen_list, dtype=np.float64),
-        "sess_correct": np.asarray(sess_correct_list, dtype=np.float64),
+        "sess_seen": sess_seen_arr,
+        "sess_correct": sess_corr_arr,
         "hist_seen": np.asarray(hist_seen_list, dtype=np.float64),
         "hist_correct": np.asarray(hist_correct_list, dtype=np.float64),
         "hist_wrong": np.asarray(hist_wrong_list, dtype=np.float64),
         "interf_count": np.asarray(interf_count_list, dtype=np.float64),
         "same_pos_recent": np.asarray(same_pos_recent_list, dtype=np.float64),
         "user_idx": np.asarray(user_idx_list, dtype=np.int32),
-        "seq_is_first_seen": np.asarray(seq_is_first_seen, dtype=bool),
+        "user_prior_trials": np.asarray(user_prior_trials_list, dtype=np.float64),
+        "user_prior_correct": np.asarray(user_prior_correct_list, dtype=np.float64),
+        "user_prior_events": np.asarray(user_prior_events_list, dtype=np.float64),
+        "lex_tr_n": lex_tr_n,
+        "lex_tr_c": lex_tr_c,
+        "lang_tr_n": lang_tr_n,
+        "lang_tr_c": lang_tr_c,
+        "p0_train": p0_train,
+        "p0_core": p0_core,
+        "lang": np.asarray(lang_list, dtype=object),
         "prev_event_idx": np.asarray(prev_event_idx_list, dtype=np.int32),
         "prev_rating": np.asarray(prev_rating_list, dtype=np.int32),
         "row_rating": np.asarray(row_rating_list, dtype=np.int32),
@@ -321,22 +405,21 @@ def load_and_split_causal(
         "kept_users": len(kept_users),
         "total_events_kept": global_idx,
         "train_events": train_count,
+        "train_core_events": train_core_count,
+        "train_cal_events": train_cal_count,
         "test_events": test_count,
-        "train_trials": int(arrays["sess_seen"][~arrays["is_test"]].sum()),
-        "test_trials": int(arrays["sess_seen"][arrays["is_test"]].sum()),
-        "test_pos_rate": float(
-            arrays["sess_correct"][arrays["is_test"]].sum()
-            / max(1.0, arrays["sess_seen"][arrays["is_test"]].sum())
+        "train_trials": int(sess_seen_arr[train_mask].sum()),
+        "test_trials": int(sess_seen_arr[is_test_arr].sum()),
+        "train_pos_rate": round(p0_train, 6),
+        "test_pos_rate": round(
+            float(sess_corr_arr[is_test_arr].sum() / max(1.0, sess_seen_arr[is_test_arr].sum())),
+            6,
         ),
-        "mean_dt_days_test": float(arrays["dt_days"][arrays["is_test"]].mean()),
-        "median_dt_days_test": float(np.median(arrays["dt_days"][arrays["is_test"]])),
+        "mean_dt_days_test": round(float(arrays["dt_days"][is_test_arr].mean()), 6),
+        "median_dt_days_test": round(float(np.median(arrays["dt_days"][is_test_arr])), 6),
         "temporal_leakage_violations": leakage_violations,
     }
     return arrays, stats
-
-
-def _clip_prob(p: np.ndarray) -> np.ndarray:
-    return np.clip(p, 1e-6, 1.0 - 1e-6)
 
 
 def weighted_logloss(
@@ -355,24 +438,19 @@ def evaluate_predictions(
     sess_seen: np.ndarray,
     sess_correct: np.ndarray,
     n_bins: int = 15,
-) -> dict[str, float]:
+    include_bins: bool = False,
+) -> dict[str, Any]:
     """Compute exact LogLoss, RMSE(bins), ECE, AUC, Brier, and MAE(p_recall)."""
     p = _clip_prob(p_hat)
     total_w = float(sess_seen.sum())
     neg = sess_seen - sess_correct
 
-    # 1. Exact trial-level LogLoss
     ll = weighted_logloss(p, sess_seen, sess_correct)
-
-    # 2. Event-level MAE(p_recall) (for comparison with Settles & Meeder ACL 2016)
     mae = float(np.mean(np.abs(p - p_recall)))
-
-    # 3. Trial-level Brier score
     brier = float(
         (sess_correct * (1.0 - p) ** 2 + neg * (p ** 2)).sum() / max(1.0, total_w)
     )
 
-    # 4. RMSE(bins) — 15 equal-weight (quantile-like) bins + ECE (15 equal-width bins)
     order = np.argsort(p)
     p_sorted = p[order]
     w_sorted = sess_seen[order]
@@ -380,6 +458,7 @@ def evaluate_predictions(
     cum_w = np.cumsum(w_sorted)
     bin_edges_w = np.linspace(0.0, total_w, n_bins + 1)
     rmse_num = 0.0
+    q_bins: list[dict[str, float]] = []
     for b in range(n_bins):
         mask = (cum_w > bin_edges_w[b]) & (cum_w <= bin_edges_w[b + 1])
         wb = float(w_sorted[mask].sum())
@@ -387,9 +466,18 @@ def evaluate_predictions(
             mean_p = float((p_sorted[mask] * w_sorted[mask]).sum() / wb)
             mean_y = float(c_sorted[mask].sum() / wb)
             rmse_num += wb * (mean_p - mean_y) ** 2
+            if include_bins:
+                q_bins.append(
+                    {
+                        "bin": b,
+                        "trials": int(round(wb)),
+                        "mean_pred": round(mean_p, 5),
+                        "mean_obs": round(mean_y, 5),
+                        "gap": round(mean_p - mean_y, 5),
+                    }
+                )
     rmse_bins = math.sqrt(rmse_num / max(1.0, total_w))
 
-    # Equal-width ECE (15 bins over [0, 1])
     edges = np.linspace(0.0, 1.0, n_bins + 1)
     ece = 0.0
     for b in range(n_bins):
@@ -403,22 +491,19 @@ def evaluate_predictions(
             mean_y = float(sess_correct[mask].sum() / wb)
             ece += (wb / total_w) * abs(mean_p - mean_y)
 
-    # 5. Exact weighted ROC AUC (Mann-Whitney U statistic on (pos_w, neg_w))
     pos_total = float(sess_correct.sum())
     neg_total = float(neg.sum())
     if pos_total <= 0.0 or neg_total <= 0.0:
         auc = 0.5
     else:
-        # Aggregate identical predicted probabilities for exact tie handling
         uniq_p, inv = np.unique(p, return_inverse=True)
         pos_agg = np.bincount(inv, weights=sess_correct)
         neg_agg = np.bincount(inv, weights=neg)
-        # Ascending uniq_p: each pos at uniq_p beats all strictly lower neg + 0.5 * tied neg
         cum_neg_below = np.cumsum(neg_agg) - neg_agg
         concordant = float((pos_agg * (cum_neg_below + 0.5 * neg_agg)).sum())
         auc = concordant / (pos_total * neg_total)
 
-    return {
+    out: dict[str, Any] = {
         "logloss": round(ll, 6),
         "rmse_bins": round(rmse_bins, 6),
         "ece": round(ece, 6),
@@ -426,9 +511,12 @@ def evaluate_predictions(
         "brier": round(brier, 6),
         "mae_p_recall": round(mae, 6),
     }
+    if include_bins:
+        out["quantile_bins_15"] = q_bins
+    return out
 
 
-def predict_sm2(data: dict[str, np.ndarray]) -> np.ndarray:
+def predict_sm2(data: dict[str, Any]) -> np.ndarray:
     """Causal Anki SM-2 state transition tracker mapped to exponential recall prob."""
     n = len(data["dt_days"])
     dt_days = data["dt_days"]
@@ -465,7 +553,6 @@ def predict_sm2(data: dict[str, np.ndarray]) -> np.ndarray:
                     i_cur = max(1.0, i_prev * ef_prev)
             ef_cur = max(1.3, ef_prev + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)))
         else:
-            # Cold-start prior strictly from observable history_* before this event
             hs = float(hist_seen[i])
             hc = float(hist_correct[i])
             r_cur = int(min(5, round(hc)))
@@ -475,19 +562,15 @@ def predict_sm2(data: dict[str, np.ndarray]) -> np.ndarray:
         reps[i] = r_cur
         ivl[i] = i_cur
         ef[i] = ef_cur
-        # Standard SM-2 interval interpreted as 90% target -> half-life = ivl / log2(1/0.9)
         s_half = max(0.25, i_cur / 0.1520030934)
         p_hat[i] = math.exp(-ln2 * float(dt_days[i]) / s_half)
 
     return _clip_prob(p_hat)
 
 
-def fit_and_predict_hlr(data: dict[str, np.ndarray]) -> tuple[np.ndarray, dict[str, float]]:
+def fit_and_predict_hlr(data: dict[str, Any]) -> tuple[np.ndarray, dict[str, float]]:
     """Duolingo Half-Life Regression (Settles & Meeder, ACL 2016) fitted on TRAIN."""
-    is_test = data["is_test"]
-    train = ~is_test
-
-    # Standard observable HLR features: bias, sqrt(prior_right), sqrt(prior_wrong), log1p(prior_seen)
+    train = ~data["is_test"]
     X = np.column_stack(
         [
             np.ones(len(data["dt_days"]), dtype=np.float64),
@@ -516,18 +599,17 @@ def fit_and_predict_hlr(data: dict[str, np.ndarray]) -> tuple[np.ndarray, dict[s
     theta_hat = res.x
     log_h_all = np.clip(X @ theta_hat, -10.0, 12.0)
     p_all = _clip_prob(np.exp2(-dt / np.exp2(log_h_all)))
-    params = {
+    return p_all, {
         "bias": round(float(theta_hat[0]), 5),
         "w_sqrt_right": round(float(theta_hat[1]), 5),
         "w_sqrt_wrong": round(float(theta_hat[2]), 5),
         "w_log1p_seen": round(float(theta_hat[3]), 5),
     }
-    return p_all, params
 
 
 def _run_fsrs6_sequence(
     params: tuple[float, ...],
-    data: dict[str, np.ndarray],
+    data: dict[str, Any],
 ) -> np.ndarray:
     """Fast causal FSRS-6 DSR replay using (init_s_scale, growth_scale, fail_scale, decay_w20, d_bias)."""
     init_s_scale, growth_scale, fail_scale, w20, d_bias = params
@@ -597,16 +679,13 @@ def _run_fsrs6_sequence(
 
 
 def fit_and_predict_fsrs6_fitted(
-    data: dict[str, np.ndarray],
+    data: dict[str, Any],
 ) -> tuple[np.ndarray, dict[str, float]]:
     """Split-fit compact FSRS-6 DSR parameters strictly on TRAIN split."""
     train = ~data["is_test"]
     seen_tr = data["sess_seen"][train]
     corr_tr = data["sess_correct"][train]
 
-    # Pre-subset train indices so sequence optimization never touches test rows
-    # (Notice: every train event's prev_event_idx is strictly < i, hence also in train
-    #  because the split is chronological per user!)
     def obj(x: np.ndarray) -> float:
         params = (
             float(np.exp(x[0])),
@@ -620,7 +699,7 @@ def fit_and_predict_fsrs6_fitted(
 
     x0 = np.array([0.0, 0.0, 0.0, FSRS6_DEFAULT_WEIGHTS[20], 0.0])
     bounds = [(-2.0, 3.0), (-2.0, 2.0), (-2.0, 2.0), (0.05, 0.75), (-3.0, 3.0)]
-    res = minimize(obj, x0=x0, method="L-BFGS-B", bounds=bounds, options={"maxiter": 60})
+    res = minimize(obj, x0=x0, method="L-BFGS-B", bounds=bounds, options={"maxiter": 40})
     best = (
         float(np.exp(res.x[0])),
         float(np.exp(res.x[1])),
@@ -640,20 +719,9 @@ def fit_and_predict_fsrs6_fitted(
 
 def _run_xiaoyang_observable(
     params: np.ndarray,
-    data: dict[str, np.ndarray],
+    data: dict[str, Any],
 ) -> np.ndarray:
-    """Observable-trace predictive core of Xiaoyang-3.0 (passive logs only).
-
-    Components strictly derivable from passive flashcard logs:
-      - Dual-timescale memory stability: S_eff = S_fast + alpha_slow * S_slow
-      - Spacing-effort consolidation: prior successful recall after larger dt
-        transfers a fraction of retrieval effort into S_slow.
-      - Passive interference / context proxy: log1p(interf_count) (other lexemes
-        seen within prior 24h) + log1p(same_pos_recent) modestly attenuates
-        effective retrievability / stability.
-      - Historical accuracy calibration (prior observable successes & lapses).
-    NO interactive PSER / CMTF / ASP / waking-rest / W1 / W3 signals exist here.
-    """
+    """Sprint-4 uncalibrated observable-trace predictive core of Xiaoyang-3.0."""
     log_s0, w_right, w_wrong, w_slow_gain, w_interf, w_same_pos, w_decay = params
     s0 = math.exp(float(log_s0))
     decay = -max(0.05, min(0.80, float(w_decay)))
@@ -667,12 +735,9 @@ def _run_xiaoyang_observable(
     log_interf = np.log1p(data["interf_count"])
     log_same_pos = np.log1p(data["same_pos_recent"])
 
-    # Observable spacing-effort consolidation proxy: log1p(dt) gated by prior accuracy
     prior_acc = (hc + 1.0) / (hs + 2.0)
-    # Slow-trace consolidation grows with both repeated correct recall and spacing
     s_fast = s0 * np.exp(np.clip(w_right * sr - w_wrong * sw, -6.0, 8.0))
     s_slow = s0 * np.exp(np.clip(w_slow_gain * prior_acc * np.log1p(hs), -4.0, 6.0))
-    # Passive interference/context attenuation
     interf_mult = np.exp(np.clip(-w_interf * log_interf - w_same_pos * log_same_pos, -4.0, 2.0))
     s_eff = np.clip((s_fast + s_slow) * interf_mult, 0.05, 36500.0)
     p = (1.0 + factor * dt / s_eff) ** decay
@@ -680,54 +745,227 @@ def _run_xiaoyang_observable(
 
 
 def fit_and_predict_xiaoyang_observable(
-    data: dict[str, np.ndarray],
-) -> tuple[np.ndarray, dict[str, float]]:
-    """Split-fit Xiaoyang-Observable strictly on TRAIN split."""
-    train = ~data["is_test"]
-    seen_tr = data["sess_seen"][train]
-    corr_tr = data["sess_correct"][train]
+    data: dict[str, Any],
+    fit_mask: np.ndarray | None = None,
+) -> tuple[np.ndarray, dict[str, float], np.ndarray]:
+    """Split-fit Sprint-4 uncalibrated Xiaoyang-Observable strictly on fit_mask (default TRAIN)."""
+    mask = (~data["is_test"]) if fit_mask is None else fit_mask
+    seen_tr = data["sess_seen"][mask]
+    corr_tr = data["sess_correct"][mask]
 
     def obj(x: np.ndarray) -> float:
         p_all = _run_xiaoyang_observable(x, data)
-        ll = weighted_logloss(p_all[train], seen_tr, corr_tr)
+        ll = weighted_logloss(p_all[mask], seen_tr, corr_tr)
         reg = 1e-4 * float(np.dot(x[1:6], x[1:6]))
         return ll + reg
 
     x0 = np.array([1.2, 0.35, 0.25, 0.25, 0.02, 0.01, 0.20])
     bounds = [
-        (-2.0, 6.0),   # log_s0
-        (-1.0, 2.0),   # w_right
-        (-1.0, 2.0),   # w_wrong
-        (-1.0, 2.0),   # w_slow_gain
-        (-0.5, 1.0),   # w_interf
-        (-0.5, 1.0),   # w_same_pos
-        (0.05, 0.75),  # w_decay
+        (-2.0, 6.0),
+        (-1.0, 2.0),
+        (-1.0, 2.0),
+        (-1.0, 2.0),
+        (-0.5, 1.0),
+        (-0.5, 1.0),
+        (0.05, 0.75),
     ]
     res = minimize(obj, x0=x0, method="L-BFGS-B", bounds=bounds, options={"maxiter": 100})
     p_all = _run_xiaoyang_observable(res.x, data)
     names = ["log_s0", "w_right", "w_wrong", "w_slow_gain", "w_interf", "w_same_pos", "w_decay"]
-    return p_all, {k: round(float(v), 5) for k, v in zip(names, res.x)}
+    return p_all, {k: round(float(v), 5) for k, v in zip(names, res.x)}, res.x
+
+
+def fit_and_predict_xiaoyang_observable_v4(
+    data: dict[str, Any],
+) -> tuple[np.ndarray, dict[str, Any]]:
+    """Sprint-5 calibrated Xiaoyang-Observable-v4 (strictly zero future leakage).
+
+    Stage 1 (TRAIN_CORE only):
+      Fit the dual-timescale observable forgetting core `R_raw(dt, S_eff)`.
+
+    Stage 2 (TRAIN_CAL only — nested chronological holdout inside TRAIN):
+      Construct strictly causal Empirical Bayes (EB) shrinkage features:
+        - Online per-user Beta-Binomial EB logit (using strictly prior trials of that user)
+        - Frozen TRAIN_CORE-only lexeme EB logit (zero leakage into TRAIN_CAL or TEST)
+        - Frozen TRAIN_CORE-only language EB logit (zero leakage into TRAIN_CAL or TEST)
+        - Prior item-level EB accuracy logit from Duolingo observable `hist_seen`/`hist_correct`
+      Fit a Platt / temperature-scaling calibration layer on TRAIN_CAL minimizing
+      exact trial-level LogLoss:
+        `logit(p_cal) = a * logit(R_raw) + b + c_u * eb_user + c_l * eb_lex
+                        + c_g * eb_lang + c_i * eb_item + c_dt * log1p(dt)`
+      Because `b` and `a` decouple the immediate slip floor `p(dt -> 0) < 1` from
+      the forgetting exponent, this eliminates the boundary-crushing miscalibration
+      diagnosed in Sprint-4 while preserving strict out-of-sample causality.
+    """
+    core_mask = data["is_train_core"]
+    cal_mask = data["is_train_cal"]
+
+    # Stage 1: Fit forgetting core strictly on TRAIN_CORE
+    p_raw, core_params, _ = fit_and_predict_xiaoyang_observable(data, fit_mask=core_mask)
+    logit_raw = _logit(p_raw)
+
+    p0 = float(data["p0_core"])
+    logit_p0 = math.log(p0 / (1.0 - p0))
+
+    # Prior strengths for Beta-Binomial Empirical Bayes shrinkage
+    m_user = 20.0
+    m_lex = 30.0
+    m_lang = 100.0
+    m_item = 6.0
+
+    # Strictly causal online per-user EB shrinkage (updated AFTER each event)
+    eb_user_p = (data["user_prior_correct"] + m_user * p0) / (data["user_prior_trials"] + m_user)
+    eb_user_logit = _logit(eb_user_p) - logit_p0
+
+    # Frozen TRAIN_CORE-only lexeme & language EB shrinkage (zero leakage into CAL or TEST)
+    eb_lex_p = (data["lex_tr_c"] + m_lex * p0) / (data["lex_tr_n"] + m_lex)
+    eb_lex_logit = _logit(eb_lex_p) - logit_p0
+
+    eb_lang_p = (data["lang_tr_c"] + m_lang * p0) / (data["lang_tr_n"] + m_lang)
+    eb_lang_logit = _logit(eb_lang_p) - logit_p0
+
+    # Strictly prior per-(user, item) observable EB shrinkage
+    eb_item_p = (data["hist_correct"] + m_item * p0) / (data["hist_seen"] + m_item)
+    eb_item_logit = _logit(eb_item_p) - logit_p0
+
+    log_dt = np.log1p(np.maximum(0.0, data["dt_days"]))
+    log_interf = np.log1p(data["interf_count"])
+
+    Z = np.column_stack(
+        [
+            np.ones(len(logit_raw), dtype=np.float64),
+            logit_raw,
+            eb_user_logit,
+            eb_lex_logit,
+            eb_lang_logit,
+            eb_item_logit,
+            log_dt,
+            log_interf,
+        ]
+    )
+
+    Z_cal = Z[cal_mask]
+    seen_cal = data["sess_seen"][cal_mask]
+    corr_cal = data["sess_correct"][cal_mask]
+    neg_cal = seen_cal - corr_cal
+    w_cal = float(seen_cal.sum())
+    l2_reg = 1e-4
+
+    def cal_obj(w: np.ndarray) -> float:
+        p_c = _clip_prob(_sigmoid(Z_cal @ w))
+        nll = -(corr_cal * np.log(p_c) + neg_cal * np.log(1.0 - p_c)).sum() / max(1.0, w_cal)
+        return float(nll + l2_reg * float(np.dot(w[1:], w[1:])))
+
+    w0 = np.array([logit_p0, 0.2, 0.5, 0.3, 0.2, 0.2, -0.05, -0.01])
+    res = minimize(cal_obj, x0=w0, method="L-BFGS-B", options={"maxiter": 150})
+    w_hat = res.x
+    p_cal_all = _clip_prob(_sigmoid(Z @ w_hat))
+
+    cal_names = [
+        "platt_intercept_b",
+        "platt_slope_a",
+        "w_eb_user",
+        "w_eb_lexeme",
+        "w_eb_lang",
+        "w_eb_item",
+        "w_log1p_dt",
+        "w_log1p_interf",
+    ]
+    params_out = {
+        "core_params_train_core": core_params,
+        "eb_prior_strengths": {
+            "m_user_online": m_user,
+            "m_lexeme_train_core": m_lex,
+            "m_lang_train_core": m_lang,
+            "m_item_prior": m_item,
+            "p0_core": round(p0, 6),
+        },
+        "platt_calibration_train_cal": {k: round(float(v), 5) for k, v in zip(cal_names, w_hat)},
+    }
+    return p_cal_all, params_out
+
+
+def evaluate_stratified_slices(
+    preds_by_model: dict[str, np.ndarray],
+    data: dict[str, Any],
+    min_slice_events: int = 500,
+) -> dict[str, Any]:
+    """Evaluate robustness slices by learning_language and item prior-experience bucket."""
+    is_test = data["is_test"]
+    langs = data["lang"]
+    hist_seen = data["hist_seen"]
+    p_rec = data["p_recall"]
+    seen = data["sess_seen"]
+    corr = data["sess_correct"]
+
+    by_language: dict[str, Any] = {}
+    unique_langs = sorted(set(langs[is_test].tolist()))
+    for lg in unique_langs:
+        mask = is_test & (langs == lg)
+        n_ev = int(mask.sum())
+        if n_ev < min_slice_events:
+            continue
+        by_language[str(lg)] = {
+            "test_events": n_ev,
+            "test_trials": int(seen[mask].sum()),
+            "pos_rate": round(float(corr[mask].sum() / max(1.0, seen[mask].sum())), 5),
+            "models": {
+                mname: evaluate_predictions(p_all[mask], p_rec[mask], seen[mask], corr[mask])
+                for mname, p_all in preds_by_model.items()
+            },
+        }
+
+    exp_buckets = [
+        ("cold_early_seen_0_2", is_test & (hist_seen <= 2.0)),
+        ("intermediate_seen_3_10", is_test & (hist_seen >= 3.0) & (hist_seen <= 10.0)),
+        ("experienced_seen_gt10", is_test & (hist_seen > 10.0)),
+    ]
+    by_experience: dict[str, Any] = {}
+    for bname, mask in exp_buckets:
+        n_ev = int(mask.sum())
+        if n_ev == 0:
+            continue
+        by_experience[bname] = {
+            "test_events": n_ev,
+            "test_trials": int(seen[mask].sum()),
+            "pos_rate": round(float(corr[mask].sum() / max(1.0, seen[mask].sum())), 5),
+            "models": {
+                mname: evaluate_predictions(p_all[mask], p_rec[mask], seen[mask], corr[mask])
+                for mname, p_all in preds_by_model.items()
+            },
+        }
+
+    return {
+        "by_learning_language": by_language,
+        "by_history_experience": by_experience,
+    }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Real public human data benchmark (Duolingo HLR)")
-    parser.add_argument("--n-rows", type=int, default=150_000)
+    parser = argparse.ArgumentParser(description="Real public human data benchmark (Duolingo HLR, Sprint-5)")
+    parser.add_argument("--n-rows", type=int, default=400_000)
     parser.add_argument("--min-user-rows", type=int, default=10)
-    parser.add_argument("--cache-path", type=str, default=str(DEFAULT_CACHE_PATH))
+    parser.add_argument("--cache-path", type=str, default="")
     parser.add_argument("--output-json", type=str, default=str(DEFAULT_OUTPUT_JSON))
     args = parser.parse_args()
 
+    cache_path = (
+        Path(args.cache_path)
+        if args.cache_path
+        else Path(f"/tmp/duolingo_hlr_{args.n_rows // 1000}k.csv")
+    )
+
     t0 = time.time()
-    print(f"[RealData] Streaming/loading {args.n_rows} rows from Duolingo HLR (DOI: 10.7910/DVN/N8XJME)...")
-    dl_meta = download_slice(Path(args.cache_path), n_rows=args.n_rows)
-    print(f"[RealData] Source ready: {dl_meta}")
+    print(f"[RealData S5] Streaming/loading {args.n_rows} rows from Duolingo HLR (DOI: 10.7910/DVN/N8XJME)...", flush=True)
+    dl_meta = download_slice(cache_path, n_rows=args.n_rows)
+    print(f"[RealData S5] Source ready: {dl_meta}", flush=True)
 
     data, split_stats = load_and_split_causal(
-        Path(args.cache_path),
+        cache_path,
         n_rows=args.n_rows,
         min_user_rows=args.min_user_rows,
     )
-    print(f"[RealData] Split stats: {split_stats}")
+    print(f"[RealData S5] Split stats: {split_stats}", flush=True)
 
     is_test = data["is_test"]
     p_rec_te = data["p_recall"][is_test]
@@ -735,82 +973,132 @@ def main() -> None:
     corr_te = data["sess_correct"][is_test]
 
     models: dict[str, Any] = {}
+    preds_by_model: dict[str, np.ndarray] = {}
 
     # 1. SM-2
     p_sm2 = predict_sm2(data)
+    preds_by_model["SM-2"] = p_sm2
     models["SM-2"] = {
         "metrics_test": evaluate_predictions(p_sm2[is_test], p_rec_te, seen_te, corr_te),
         "fitted_on_train": False,
         "params": {"note": "Classic SM-2 interval tracker mapped via S_half = interval / log2(1/0.9)"},
     }
-    print(f"  SM-2                : {models['SM-2']['metrics_test']}")
+    print(f"  SM-2                   : {models['SM-2']['metrics_test']}", flush=True)
 
-    # 2. HLR (Duolingo Half-Life Regression)
+    # 2. HLR
     p_hlr, hlr_params = fit_and_predict_hlr(data)
+    preds_by_model["HLR"] = p_hlr
     models["HLR"] = {
         "metrics_test": evaluate_predictions(p_hlr[is_test], p_rec_te, seen_te, corr_te),
         "fitted_on_train": True,
         "params": hlr_params,
     }
-    print(f"  HLR                 : {models['HLR']['metrics_test']}")
+    print(f"  HLR                    : {models['HLR']['metrics_test']}", flush=True)
 
     # 3. FSRS-6 Default
     p_fsrs_def = _run_fsrs6_sequence((1.0, 1.0, 1.0, FSRS6_DEFAULT_WEIGHTS[20], 0.0), data)
+    preds_by_model["FSRS-6-Default"] = p_fsrs_def
     models["FSRS-6-Default"] = {
         "metrics_test": evaluate_predictions(p_fsrs_def[is_test], p_rec_te, seen_te, corr_te),
         "fitted_on_train": False,
         "params": {"weights": "FSRS6_DEFAULT_WEIGHTS (21 params, published)"},
     }
-    print(f"  FSRS-6-Default      : {models['FSRS-6-Default']['metrics_test']}")
+    print(f"  FSRS-6-Default         : {models['FSRS-6-Default']['metrics_test']}", flush=True)
 
     # 4. FSRS-6 Split-Fitted
     p_fsrs_fit, fsrs_fit_params = fit_and_predict_fsrs6_fitted(data)
+    preds_by_model["FSRS-6-Fitted"] = p_fsrs_fit
     models["FSRS-6-Fitted"] = {
-        "metrics_test": evaluate_predictions(p_fsrs_fit[is_test], p_rec_te, seen_te, corr_te),
+        "metrics_test": evaluate_predictions(
+            p_fsrs_fit[is_test], p_rec_te, seen_te, corr_te, include_bins=True
+        ),
         "fitted_on_train": True,
         "params": fsrs_fit_params,
     }
-    print(f"  FSRS-6-Fitted       : {models['FSRS-6-Fitted']['metrics_test']}")
+    print(
+        f"  FSRS-6-Fitted          : "
+        f"{ {k: v for k, v in models['FSRS-6-Fitted']['metrics_test'].items() if k != 'quantile_bins_15'} }",
+        flush=True,
+    )
 
-    # 5. Xiaoyang-Observable (passive-trace predictive core only)
-    p_xy, xy_params = fit_and_predict_xiaoyang_observable(data)
+    # 5. Xiaoyang-Observable (Sprint-4 uncalibrated baseline)
+    p_xy3, xy3_params, _ = fit_and_predict_xiaoyang_observable(data)
+    preds_by_model["Xiaoyang-Observable"] = p_xy3
     models["Xiaoyang-Observable"] = {
-        "metrics_test": evaluate_predictions(p_xy[is_test], p_rec_te, seen_te, corr_te),
+        "metrics_test": evaluate_predictions(
+            p_xy3[is_test], p_rec_te, seen_te, corr_te, include_bins=True
+        ),
         "fitted_on_train": True,
-        "params": xy_params,
+        "params": xy3_params,
     }
-    print(f"  Xiaoyang-Observable : {models['Xiaoyang-Observable']['metrics_test']}")
+    print(
+        f"  Xiaoyang-Observable    : "
+        f"{ {k: v for k, v in models['Xiaoyang-Observable']['metrics_test'].items() if k != 'quantile_bins_15'} }",
+        flush=True,
+    )
 
-    # Honest exact gap analysis
-    xy_m = models["Xiaoyang-Observable"]["metrics_test"]
+    # 6. Xiaoyang-Observable-v4 (Sprint-5: Causal Online EB + Nested Platt Calibration)
+    p_xy4, xy4_params = fit_and_predict_xiaoyang_observable_v4(data)
+    preds_by_model["Xiaoyang-Observable-v4"] = p_xy4
+    models["Xiaoyang-Observable-v4"] = {
+        "metrics_test": evaluate_predictions(
+            p_xy4[is_test], p_rec_te, seen_te, corr_te, include_bins=True
+        ),
+        "fitted_on_train": True,
+        "params": xy4_params,
+    }
+    print(
+        f"  Xiaoyang-Observable-v4 : "
+        f"{ {k: v for k, v in models['Xiaoyang-Observable-v4']['metrics_test'].items() if k != 'quantile_bins_15'} }",
+        flush=True,
+    )
+
+    # Stratified robustness slices
+    stratified = evaluate_stratified_slices(preds_by_model, data, min_slice_events=500)
+
+    def _diff(a: dict[str, Any], b: dict[str, Any]) -> dict[str, float]:
+        return {
+            k: round(float(a[k]) - float(b[k]), 6)
+            for k in ("logloss", "rmse_bins", "ece", "auc", "brier", "mae_p_recall")
+        }
+
+    xy4_m = models["Xiaoyang-Observable-v4"]["metrics_test"]
+    xy3_m = models["Xiaoyang-Observable"]["metrics_test"]
     ff_m = models["FSRS-6-Fitted"]["metrics_test"]
     fd_m = models["FSRS-6-Default"]["metrics_test"]
     hl_m = models["HLR"]["metrics_test"]
 
-    def _diff(a: dict[str, float], b: dict[str, float]) -> dict[str, float]:
-        return {k: round(a[k] - b[k], 6) for k in ("logloss", "rmse_bins", "ece", "auc", "brier", "mae_p_recall")}
-
     comparison = {
-        "xiaoyang_obs_minus_fsrs6_fitted": _diff(xy_m, ff_m),
-        "xiaoyang_obs_minus_fsrs6_default": _diff(xy_m, fd_m),
-        "xiaoyang_obs_minus_hlr": _diff(xy_m, hl_m),
+        "xiaoyang_v4_minus_fsrs6_fitted": _diff(xy4_m, ff_m),
+        "xiaoyang_v4_minus_xiaoyang_v3_uncal": _diff(xy4_m, xy3_m),
+        "xiaoyang_v4_minus_fsrs6_default": _diff(xy4_m, fd_m),
+        "xiaoyang_v4_minus_hlr": _diff(xy4_m, hl_m),
         "winner_by_metric": {
             "logloss_lower_better": min(models.items(), key=lambda kv: kv[1]["metrics_test"]["logloss"])[0],
             "rmse_bins_lower_better": min(models.items(), key=lambda kv: kv[1]["metrics_test"]["rmse_bins"])[0],
             "ece_lower_better": min(models.items(), key=lambda kv: kv[1]["metrics_test"]["ece"])[0],
             "auc_higher_better": max(models.items(), key=lambda kv: kv[1]["metrics_test"]["auc"])[0],
+            "brier_lower_better": min(models.items(), key=lambda kv: kv[1]["metrics_test"]["brier"])[0],
             "mae_p_recall_lower_better": min(models.items(), key=lambda kv: kv[1]["metrics_test"]["mae_p_recall"])[0],
         },
+        "miscalibration_root_cause_diagnosis": (
+            "In Duolingo HLR, median inter-review interval is ~0.02 days (~30 min) yet "
+            "immediate recall has a ~8-10% slip/encoding-error floor (mean recall ~0.91). "
+            "Pure forgetting curves R(dt, S) = (1 + F*dt/S)^(-w20) are constrained to R(0)=1.0, "
+            "forcing optimizers to crush S and decay w20 onto their lower bounds and causing "
+            "systematic bin-level over/under-prediction (Sprint-4 Xiaoyang-Observable ECE ~0.089, "
+            "RMSE(bins) ~0.106). Decoupling the forgetting core from a nested-TRAIN Platt/temperature "
+            "calibration layer + strictly causal online Empirical Bayes user/item shrinkage removes "
+            "this structural constraint with zero future leakage."
+        ),
         "scientific_honesty_note": (
             "Passive Duolingo flashcard logs lack all interactive Xiaoyang-3.0 mechanisms "
             "(PSER progressive erasure, CMTF cognitive-map folding, ASP maturity-gated "
             "adversarial perturbation, billed waking rest, W1 SH_TF_SIMPLEX triads, and "
-            "W3 PT_SGMR_NMPH contrast separation). This benchmark therefore tests ONLY "
-            "whether the passive observable-trace predictive core (dual-timescale stability "
-            "+ spacing-effort + 24h interference proxy) predicts human forgetting better "
-            "than SM-2, HLR, and FSRS-6 on a strictly causal 80/20 temporal split. "
-            "Interactive intervention gains remain simulation-only hypotheses requiring "
-            "controlled human RCTs."
+            "W3 PT_SGMR_NMPH contrast separation). This benchmark evaluates ONLY passive "
+            "observable-trace forgetting prediction and probability calibration on strictly "
+            "causal temporal splits. Interactive intervention gains remain simulation-only "
+            "hypotheses requiring controlled human RCTs."
         ),
     }
 
@@ -821,10 +1109,14 @@ def main() -> None:
             "file_id": 3091087,
             "filename": "settles.acl16.learning_traces.13m.csv.gz",
             "download_meta": dl_meta,
-            "split_protocol": "strictly causal chronological 80/20 per user (zero future leakage)",
+            "split_protocol": (
+                "strictly causal chronological 80/20 per user (zero future leakage); "
+                "nested 80/20 inside TRAIN for Platt calibration (TRAIN_CORE -> TRAIN_CAL -> TEST)"
+            ),
             "split_stats": split_stats,
         },
         "models": models,
+        "stratified_slices": stratified,
         "comparison": comparison,
         "runtime_sec": round(time.time() - t0, 2),
     }
@@ -833,7 +1125,7 @@ def main() -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
-    print(f"[Done] Wrote {out_path} in {output['runtime_sec']:.2f}s.")
+    print(f"[Done] Wrote {out_path} in {output['runtime_sec']:.2f}s.", flush=True)
 
 
 if __name__ == "__main__":
