@@ -68,5 +68,35 @@
 ## 3. 给 `@lead-lab` 的直接接入建议（按投入产出比排序）
 1. **立即可跑（纯 CSV，含 RT + 诱饵干扰 + 24h 间隔）**：`/tmp/xiaoyang_datasets/emotional_forgetting_2nph5/extracted/exp1_data/processed_data/exp1_memory_data_formatted.csv`（7,200 试次）。
 2. **立即可跑（纯 TSV，真实大规模中文英语学习者 `delta_t` 1–97 天经验遗忘曲线）**：`/tmp/xiaoyang_datasets/maimemo_dv/extracted/opensource_dataset_forgetting_curve.tsv`（71,699 行 / 1.934 亿次复习）& `opensource_dataset_difficulty.tsv`（17,080 词）。
-3. **最高价值 RT 课堂数据（需一次性 R 或 `pyreadr` 转 CSV）**：`/tmp/xiaoyang_datasets/slimstampen_e28nw/cogpsych_data_anon_2018.rda`（**205,639 试次**，含 `reactionTime`、`estimatedAlpha`、真实期末考题得分 `exam.item`）。
+3. **最高价值 RT 课堂数据（Sprint-6 已导出纯 CSV！）**：`/tmp/xiaoyang_datasets/parsed/slimstampen_2018_data.csv`（**205,639 试次**, 129 学生, 454 知识点, 20 章节, 69.54 天跨度, `acc=0.8773`, `reactionTime` 非空 `196,384` 条）+ `slimstampen_2018_exam_item.csv`（`2,580` 行真题映射）。
 4. **干扰与 RCT 佐证集**：`pi_testing_wghbc/OSF_E1_E4_Data.csv`（PI 操纵 + 侵入次数）与 `pretesting_dv/data_stats_exams.csv`（前测/后测迁移 RCT）。
+
+---
+
+## 4. Sprint-6 新增解析 CSV 清单（`/tmp/xiaoyang_datasets/parsed/`，共 15 个 CSV）与新增 STEM / 遗忘公开库
+
+### 4.1 `/tmp/xiaoyang_datasets/parsed/` 即取即用 CSV（已全部校验）
+| 文件名 | 行数 | 体积 | 核心列与说明 |
+| :--- | :---: | :---: | :--- |
+| **`slimstampen_2018_data.csv`** | **205,639** | 59.3 MB | `User, Course.ID, Course, session, Sequence.Number, Chapter.ID, Time, factId, Fact, Number.Of.Alternatives, repetition, presentationStartTime, reactionTime, correct, activation, estimatedAlpha, estimatedResponseTime` *(注：RT 含极少量负时钟漂移 `-8016ms` 及长挂机 `4.18e7ms` 异常值，建模前建议截断至 `[100, 60000]ms`)* |
+| **`slimstampen_2018_exam_item.csv`** | **2,580** | 162 KB | `Username, Chapter.ID, factId, exam.Q, multiple_choice, reps.study, PC.study, final.alpha, studied, correct.exam` |
+| `slimstampen_2018_grades.csv` | 138 | 1.8 KB | `User, Grade` |
+| `slimstampen_2018_study_time.csv` | 276 | 7.1 KB | `User, period, hours` |
+| **`stem_math_bkt_q8kn6_itv.csv`** | **19,952** | 2.47 MB | **真实数学 STEM** (`OSF:q8kn6`)：`user_id, Session, task, stim_num, response, correct, rt, fd_rt, we_rt, problem_id, skill_name, template_id, S1_Pretest_Acc, S2_Itv_Acc, S3_Itv_Acc, S3_Posttest_Acc, S4_Delayed_Posttest_Acc, ...`（含 **3 组 RT 列** + 延迟后测！） |
+| **`spacing_time_3dfky_ex1a.csv`** | **10,320** | 748 KB | **间隔时间分配效应** (`OSF:3dfky`)：`Participant ID, Condition, Counterbalanced Group, List, Serial Position, Item, LogFreqHAL, ConcretenessRating, Output Order, ACC, Retention Interval, Number of Presentations, Study Details` |
+| **`forgetting_curves_etv5y.csv`** | **8,550** | 1.02 MB | **立陶宛-英语配对遗忘曲线** (`OSF:etv5y`)：`lith_word_studied, eng_word_studied, participant_id, delay_group, study1_start..study5_start, jol_start, recall_start, jol_value, eng_word_response, recall_accuracy, study_test_lag` |
+| **`pi_rp_c8h5r_exp3_final_human_scored.csv`** | **6,120** | 291 KB | **人工评分真值版** (`OSF:c8h5r` `final_scored_responses.xlsx`，68 人，`acc_mean=0.7430`，`4,823` 条含口语 RT `start_time_s`/`end_time_s`/`spoken_duration_s`)：`participant_id, trial_idx, intervent_cue, intervent_target, scored_word, acc, start_time_s, end_time_s, spoken_duration_s, word_pos` |
+| `pi_rp_c8h5r_exp3_scored.csv` | 6,120 | 866 KB | ASR 转写原始表（已修正为诚实的 `asr_exact_match` 列，准确率 `0.6678`；建模请优先用上方 `final_human_scored.csv`） |
+| `pi_rp_c8h5r_experiment_word_list.csv` | 355 | 7.8 KB | `WORD, CNC, FAM, IMG, #LET` |
+| `pi_rp_c8h5r_catch_recall_words.csv` | 11 | 177 B | `Day 1, Day 2` |
+| **`flashcards_k9q8r_exp3a_criterial_test.csv`** | **200** | 6.2 KB | `No, Subject, Condition, Type, Score`（`PREMADE`/`SELFMADE` × `APPLICATION`/`DEFINITION`） |
+| `flashcards_k9q8r_exp3a_metacog.csv` | 50 | 1.2 KB | `Subject, JOL.Premade, JOL.Usergen, PRED.Premade, PRED.Usergen, RP.Premade, RP.Usergen` |
+| `flashcards_k9q8r_exp3a_training.csv` | 50 | 2.1 KB | `No, GenerateTime.UserGen, PracticeTime.UserGen, Repetitions.UserGen, Repetitions.Premade` |
+| `flashcards_k9q8r_exp3a_reference.csv` | 2 | 257 B | 文献引用信息 |
+
+### 4.2 Sprint-6 新核验的可达外部 STEM / 教育镜像
+- **ASSISTments 2009-2010 Corrected (Math STEM)**：`http://base.ustc.edu.cn/data/ASSISTment/2009_skill_builder_data_corrected.zip`（HTTP `200 application/zip`，含 `ms_first_response` RT 与技能标签）
+- **CMU OLI Engineering Statics 2011 (University Physics/Engineering STEM)**：`http://base.ustc.edu.cn/data/OLI_data.zip`（HTTP `200 application/zip`）
+- **DeepKnowledgeTracing builder_train.csv**：`https://raw.githubusercontent.com/chrispiech/DeepKnowledgeTracing/master/data/assistments/builder_train.csv`（HTTP `200 text/plain`）
+- **slepemapy.cz**：`http://base.ustc.edu.cn/data/slepemapy.cz/`（HTTP `200`）
+

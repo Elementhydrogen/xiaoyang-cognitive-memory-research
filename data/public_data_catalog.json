@@ -1,5 +1,5 @@
 {
-  "catalog_version": "1.0",
+  "catalog_version": "2.0",
   "generated_by": "data-scout",
   "generated_at": "2026-12-21T02:11:00+08:00",
   "repo": "/home/cyrus/桌面/小样AI研究组-阶段性论文与复现包-20261219",
@@ -17,7 +17,7 @@
     "OpenNeuro",
     "UCI ML Repository / PMLB"
   ],
-  "local_downloaded_count": 8,
+  "local_downloaded_count": 11,
   "local_parse_verified_non_duolingo": [
     {
       "id": "osf_e28nw_slimstampen_2018",
@@ -95,12 +95,26 @@
       "license": "Not explicitly set on OSF node (publicly shared supplement)",
       "size": "7.72 MB (2018 .rda, 56.19 MB decompressed); 9.82 MB (2017 .rda)",
       "domain": "University classroom adaptive fact-learning (Cognitive Psychology, VanRijnLab / Sense et al.)",
-      "record_count": "205,639 trials (2018 cohort; plus exam.item, grades, study_time)",
+      "record_count": "205,639 trials, 129 university students, 454 facts, 20 chapters, 69.54-day span, acc_mean=0.8773, RT n=196,384 (p50=4252ms, p95=16056ms; clip min=-8016ms & max=41769587ms outliers)",
       "schema_columns": [
-        "Course.ID", "Course", "User", "Chapter.ID", "Chapter", "Sequence.Number",
-        "factId", "Fact", "Time", "Number.Of.Alternatives", "session", "repetition",
-        "presentationStartTime", "reactionTime", "correct", "activation",
-        "estimatedAlpha", "estimatedResponseTime"
+        "Course.ID",
+        "Course",
+        "User",
+        "Chapter.ID",
+        "Chapter",
+        "Sequence.Number",
+        "factId",
+        "Fact",
+        "Time",
+        "Number.Of.Alternatives",
+        "session",
+        "repetition",
+        "presentationStartTime",
+        "reactionTime",
+        "correct",
+        "activation",
+        "estimatedAlpha",
+        "estimatedResponseTime"
       ],
       "features": {
         "reaction_time_rt": true,
@@ -110,7 +124,13 @@
         "multi_day_intervals": true,
         "notes": "Chapter.ID provides topic/cluster tags; exam.item links practice facts to real graded course exam questions."
       },
-      "priority_tier": "P0_TOP_NON_DUOLINGO_RT"
+      "priority_tier": "P0_TOP_NON_DUOLINGO_RT",
+      "local_parsed_csvs": [
+        "/tmp/xiaoyang_datasets/parsed/slimstampen_2018_data.csv",
+        "/tmp/xiaoyang_datasets/parsed/slimstampen_2018_exam_item.csv",
+        "/tmp/xiaoyang_datasets/parsed/slimstampen_2018_grades.csv",
+        "/tmp/xiaoyang_datasets/parsed/slimstampen_2018_study_time.csv"
+      ]
     },
     {
       "id": "osf_2nph5_emotional_forgetting",
@@ -129,7 +149,16 @@
       "domain": "Controlled human recognition forgetting experiment with lures & DistilBERT semantic similarity materials",
       "record_count": "7,200 formatted trials (Exp 1: 60 participants, 120 items, 3 sessions)",
       "schema_columns": [
-        "pid", "session", "cond", "func", "stim1", "response", "Confidence", "rating", "correct", "RT"
+        "pid",
+        "session",
+        "cond",
+        "func",
+        "stim1",
+        "response",
+        "Confidence",
+        "rating",
+        "correct",
+        "RT"
       ],
       "features": {
         "reaction_time_rt": true,
@@ -161,7 +190,14 @@
       "domain": "Large-scale mobile vocabulary spaced repetition (Chinese EFL learners, ~220M logs)",
       "record_count": "17,080 words (difficulty, 36.6M reviews); 71,699 state rows (forgetting_curve, 193.4M reviews)",
       "schema_columns": [
-        "d", "i", "t_history", "r_history", "delta_t", "p_recall", "total_cnt", "(difficulty adds: w)"
+        "d",
+        "i",
+        "t_history",
+        "r_history",
+        "delta_t",
+        "p_recall",
+        "total_cnt",
+        "(difficulty adds: w)"
       ],
       "features": {
         "reaction_time_rt": false,
@@ -190,9 +226,17 @@
       "domain": "Human RCT: pre-testing vs post-testing vs reading on delayed exam retention & transfer",
       "record_count": "285 participants x 68 columns (52 items)",
       "schema_columns": [
-        "participants", "user_regrank", "learning_condition", "test_type",
-        "question_1..question_52", "scoreTrained_exam", "scoreNew_exam",
-        "scoreGeneral_exam", "scoreUntrained_exam", "scoreCatch_exam", "scoreTotal_exam"
+        "participants",
+        "user_regrank",
+        "learning_condition",
+        "test_type",
+        "question_1..question_52",
+        "scoreTrained_exam",
+        "scoreNew_exam",
+        "scoreGeneral_exam",
+        "scoreUntrained_exam",
+        "scoreCatch_exam",
+        "scoreTotal_exam"
       ],
       "features": {
         "reaction_time_rt": false,
@@ -209,7 +253,9 @@
       "platform": "OSF",
       "title": "Does testing enhance new learning because it insulates against proactive interference? (E1-E4)",
       "url": "https://osf.io/wghbc/",
-      "direct_download_urls": ["https://osf.io/download/jmtfb/"],
+      "direct_download_urls": [
+        "https://osf.io/download/jmtfb/"
+      ],
       "http_status": 200,
       "download_verified": true,
       "local_path": "/tmp/xiaoyang_datasets/pi_testing_wghbc/OSF_E1_E4_Data.csv",
@@ -218,9 +264,22 @@
       "domain": "Controlled human proactive interference & testing-effect lab experiments (E1-E4)",
       "record_count": "356 participants across 4 experiments",
       "schema_columns": [
-        "Experiment", "Subject", "Session", "Cdn", "PI manipulation",
-        "L1_RclP", "L2_RclP", "L3_RclP", "L4_RclP", "L5_RclP",
-        "Int_L2", "Int_L3", "Int_L4", "Int_L5", "CW_Int_L5", "Outliers"
+        "Experiment",
+        "Subject",
+        "Session",
+        "Cdn",
+        "PI manipulation",
+        "L1_RclP",
+        "L2_RclP",
+        "L3_RclP",
+        "L4_RclP",
+        "L5_RclP",
+        "Int_L2",
+        "Int_L3",
+        "Int_L4",
+        "Int_L5",
+        "CW_Int_L5",
+        "Outliers"
       ],
       "features": {
         "reaction_time_rt": false,
@@ -247,7 +306,7 @@
       "license": "Not explicitly set on OSF node (modified 2026-11-10)",
       "size": "585.7 KB (scored_data.xlsx); 30.4 KB (Word_List.xlsx)",
       "domain": "Controlled human proactive interference & retrieval practice (spoken recall + word norms)",
-      "record_count": "Multiple participant sheets (~90 rows/sheet) + 356 normed stimulus words",
+      "record_count": "6,120 trials across 68 participants; TRUE human binary acc (mean=0.7430), 4,823 trials with spoken onset/offset RT proxy; 355 normed stimulus words (CNC/FAM/IMG/#LET)",
       "schema_columns": [
         "Exp3_scored_data: Speech, Confidence, Each_Word (JSON startTime/endTime), File_Name, recording, scored_word",
         "Word_List: WORD, CNC, FAM, IMG, #LET"
@@ -260,7 +319,13 @@
         "multi_day_intervals": true,
         "notes": "`Each_Word` JSON contains spoken onset/offset (`startTime`, `endTime`) usable as recall latency proxy; Exp 1 & 2 have Day 1 & Day 2 files."
       },
-      "priority_tier": "P1_INTERFERENCE_RT_PROXY"
+      "priority_tier": "P1_INTERFERENCE_RT_PROXY",
+      "local_parsed_csvs": [
+        "/tmp/xiaoyang_datasets/parsed/pi_rp_c8h5r_exp3_final_human_scored.csv",
+        "/tmp/xiaoyang_datasets/parsed/pi_rp_c8h5r_exp3_scored.csv",
+        "/tmp/xiaoyang_datasets/parsed/pi_rp_c8h5r_experiment_word_list.csv",
+        "/tmp/xiaoyang_datasets/parsed/pi_rp_c8h5r_catch_recall_words.csv"
+      ]
     },
     {
       "id": "osf_k9q8r_digital_flashcards",
@@ -291,14 +356,21 @@
         "multi_day_intervals": false,
         "notes": "Includes study/generation time and metacognitive JOL vs actual recall (RP) calibration."
       },
-      "priority_tier": "P2_FLASHCARD_METACOG"
+      "priority_tier": "P2_FLASHCARD_METACOG",
+      "local_parsed_csvs": [
+        "/tmp/xiaoyang_datasets/parsed/flashcards_k9q8r_exp3a_criterial_test.csv",
+        "/tmp/xiaoyang_datasets/parsed/flashcards_k9q8r_exp3a_metacog.csv",
+        "/tmp/xiaoyang_datasets/parsed/flashcards_k9q8r_exp3a_training.csv"
+      ]
     },
     {
       "id": "osf_kz2xd_med_student_srs",
       "platform": "OSF",
       "title": "Continuous Measurement of Medical Student Knowledge Using an AI-Driven Spaced Repetition Platform",
       "url": "https://osf.io/kz2xd/",
-      "direct_download_urls": ["https://osf.io/download/n7zs4/"],
+      "direct_download_urls": [
+        "https://osf.io/download/n7zs4/"
+      ],
       "http_status": 200,
       "download_verified": true,
       "local_path": "/tmp/xiaoyang_datasets/med_srs_kz2xd/aggregate_data_2026.csv",
@@ -307,9 +379,14 @@
       "domain": "Medical education real-world AI-driven spaced repetition linked to course exams",
       "record_count": "259 medical students (3 cohorts: H Fa24, NN Fa23, NN Fa24)",
       "schema_columns": [
-        "Class", "User ID", "B1/B2/B3 Total cards reviewed", "App Acc First Viewing",
-        "B1/B2/B3 App Acc Last Viewing", "Change in Acc from First to Last Viewing",
-        "B1/B2/B3 Exam Score", "Final Course Grade"
+        "Class",
+        "User ID",
+        "B1/B2/B3 Total cards reviewed",
+        "App Acc First Viewing",
+        "B1/B2/B3 App Acc Last Viewing",
+        "Change in Acc from First to Last Viewing",
+        "B1/B2/B3 Exam Score",
+        "Final Course Grade"
       ],
       "features": {
         "reaction_time_rt": false,
@@ -337,7 +414,9 @@
       "size": "297 KB (Exp1 .sav); 149 KB (Exp2 .sav); 11 KB (Word list stimuli.xlsx)",
       "domain": "Contextual variation x retrieval practice (directly relevant to T4 single-context escape)",
       "record_count": "2 experiments (SPSS .sav; requires pyreadstat/R)",
-      "schema_columns": ["Not unpacked locally (SPSS .sav binary)"],
+      "schema_columns": [
+        "Not unpacked locally (SPSS .sav binary)"
+      ],
       "features": {
         "reaction_time_rt": null,
         "user_id": true,
@@ -353,7 +432,9 @@
       "platform": "OSF",
       "title": "Predictive learning and the testing effect (Experiments 1-4)",
       "url": "https://osf.io/tghu9/",
-      "direct_download_urls": ["https://osf.io/download/zr5sa/"],
+      "direct_download_urls": [
+        "https://osf.io/download/zr5sa/"
+      ],
       "http_status": 200,
       "download_verified": false,
       "local_path": null,
@@ -361,7 +442,9 @@
       "size": "6.90 MB (Experiment1 zip)",
       "domain": "Computational & behavioral testing effect across 4 experiments",
       "record_count": "4 experiments (zip archives)",
-      "schema_columns": ["Not unpacked locally (zip)"],
+      "schema_columns": [
+        "Not unpacked locally (zip)"
+      ],
       "features": {
         "reaction_time_rt": null,
         "user_id": true,
@@ -377,7 +460,9 @@
       "platform": "OSF",
       "title": "Semantic relatedness and the efficacy of retrieval practice",
       "url": "https://osf.io/dyv3h/",
-      "direct_download_urls": ["https://osf.io/download/5tmv7/"],
+      "direct_download_urls": [
+        "https://osf.io/download/5tmv7/"
+      ],
       "http_status": 200,
       "download_verified": false,
       "local_path": null,
@@ -414,8 +499,13 @@
       "domain": "Wild Anki flashcard spaced repetition logs (multi-year, multi-domain)",
       "record_count": "~727M reviews / 9,999 users",
       "schema_columns": [
-        "card_id", "review_th", "elapsed_days", "elapsed_seconds",
-        "rating (1-4)", "state", "duration (answer time AT in ms, per srs-benchmark README)"
+        "card_id",
+        "review_th",
+        "elapsed_days",
+        "elapsed_seconds",
+        "rating (1-4)",
+        "state",
+        "duration (answer time AT in ms, per srs-benchmark README)"
       ],
       "features": {
         "reaction_time_rt": true,
@@ -443,7 +533,16 @@
       "size": "15.5 GB total (opensource_dataset.tsv 11.0 GB, offset.tsv 4.51 GB, forgetting_curve.tsv 4.52 MB, difficulty.tsv 479 KB)",
       "domain": "MaiMemo vocabulary logs mirror (same data as Dataverse doi:10.7910/DVN/VAGUL0)",
       "record_count": "~220M review logs",
-      "schema_columns": ["w", "d", "i", "t_history", "r_history", "delta_t", "p_recall", "total_cnt"],
+      "schema_columns": [
+        "w",
+        "d",
+        "i",
+        "t_history",
+        "r_history",
+        "delta_t",
+        "p_recall",
+        "total_cnt"
+      ],
       "features": {
         "reaction_time_rt": false,
         "user_id": false,
@@ -473,7 +572,9 @@
       "size": "Code & benchmark toolkits (pair with OSF e28nw & Dataverse VAGUL0)",
       "domain": "Spaced repetition analysis packages, ACT-R / SlimStampen alpha estimators, FSRS/HLR/DASH/ACT-R benchmark harnesses",
       "record_count": "Tooling repos (note: memorize/data/observations_1k.csv returned 404 at checked path)",
-      "schema_columns": ["SlimStampen: alpha, activation, reactionTime, correct; DAS3H: ASSISTments/Duolingo skill-tag logs"],
+      "schema_columns": [
+        "SlimStampen: alpha, activation, reactionTime, correct; DAS3H: ASSISTments/Duolingo skill-tag logs"
+      ],
       "features": {
         "reaction_time_rt": true,
         "user_id": true,
@@ -501,7 +602,9 @@
       "size": "46.9 MB (en_es); 35.1 MB (es_en); 16.1 MB (fr_en)",
       "domain": "Duolingo second language acquisition token-level logs",
       "record_count": "3 language tracks",
-      "schema_columns": ["token, POS, dependency features, user, time, days, session, format, binary error"],
+      "schema_columns": [
+        "token, POS, dependency features, user, time, days, session, format, binary error"
+      ],
       "features": {
         "reaction_time_rt": false,
         "user_id": true,
@@ -517,7 +620,9 @@
       "platform": "Harvard Dataverse",
       "title": "Replication Data for: A Trainable Spaced Repetition Model for Language Learning (Duolingo HLR - current baseline)",
       "url": "https://doi.org/10.7910/DVN/N8XJME",
-      "direct_download_urls": ["https://dataverse.harvard.edu/api/access/datafile/3091087"],
+      "direct_download_urls": [
+        "https://dataverse.harvard.edu/api/access/datafile/3091087"
+      ],
       "http_status": 202,
       "download_verified": false,
       "local_path": null,
@@ -525,7 +630,20 @@
       "size": "379.0 MB (settles.acl16.learning_traces.13m.csv.gz)",
       "domain": "Duolingo language learning traces (already evaluated in Sprint-4/5)",
       "record_count": "~12.85M rows",
-      "schema_columns": ["p_recall", "timestamp", "delta", "user_id", "learning_language", "ui_language", "lexeme_id", "lexeme_string", "history_seen", "history_correct", "session_seen", "session_correct"],
+      "schema_columns": [
+        "p_recall",
+        "timestamp",
+        "delta",
+        "user_id",
+        "learning_language",
+        "ui_language",
+        "lexeme_id",
+        "lexeme_string",
+        "history_seen",
+        "history_correct",
+        "session_seen",
+        "session_correct"
+      ],
       "features": {
         "reaction_time_rt": false,
         "user_id": true,
@@ -541,7 +659,9 @@
       "platform": "Zenodo",
       "title": "Dataset for 'Distinguishing between temporary and permanent removal in verbal working memory'",
       "url": "https://zenodo.org/records/12085679",
-      "direct_download_urls": ["https://zenodo.org/api/records/12085679/files/one_row_per_trial.csv/content"],
+      "direct_download_urls": [
+        "https://zenodo.org/api/records/12085679/files/one_row_per_trial.csv/content"
+      ],
       "http_status": 403,
       "api_metadata_status": 200,
       "download_verified": false,
@@ -550,7 +670,9 @@
       "size": "387.1 KB (one_row_per_trial.csv); 545.1 KB (.xlsx)",
       "domain": "Human verbal working memory removal experiment (trial-level)",
       "record_count": "Metadata verified via Zenodo REST API",
-      "schema_columns": ["Unverified locally due to HTTP 403 download block"],
+      "schema_columns": [
+        "Unverified locally due to HTTP 403 download block"
+      ],
       "features": {
         "reaction_time_rt": null,
         "user_id": true,
@@ -566,7 +688,9 @@
       "platform": "Zenodo",
       "title": "Comparison of Test Scores and Metacognitive Ratings after Restudy and Retrieval Practice",
       "url": "https://zenodo.org/records/16044096",
-      "direct_download_urls": ["https://zenodo.org/records/16044096/files/End%20of%20Part%20One%20Data.csv?download=1"],
+      "direct_download_urls": [
+        "https://zenodo.org/records/16044096/files/End%20of%20Part%20One%20Data.csv?download=1"
+      ],
       "http_status": 403,
       "download_verified": false,
       "local_path": null,
@@ -574,7 +698,9 @@
       "size": "2.67 KB (Part One CSV); 0.96 KB (Part Two CSV)",
       "domain": "Restudy vs retrieval practice metacognitive ratings",
       "record_count": "Small summary CSVs",
-      "schema_columns": ["Unverified locally due to HTTP 403 download block"],
+      "schema_columns": [
+        "Unverified locally due to HTTP 403 download block"
+      ],
       "features": {
         "reaction_time_rt": null,
         "user_id": true,
@@ -589,7 +715,9 @@
       "platform": "Figshare",
       "title": "Table 1: The influence of working memory capacity and material complexity on the testing effect",
       "url": "https://frontiersin.figshare.com/articles/dataset/Table_1_The_influence_of_working_memory_capacity_and_material_complexity_on_the_testing_effect_xls/34866060",
-      "direct_download_urls": ["https://ndownloader.figshare.com/files/70907448"],
+      "direct_download_urls": [
+        "https://ndownloader.figshare.com/files/70907448"
+      ],
       "http_status": 403,
       "api_metadata_status": 200,
       "download_verified": false,
@@ -598,7 +726,9 @@
       "size": "57.9 KB (.xls)",
       "domain": "Testing effect x working memory capacity x material complexity (Frontiers in Psychology)",
       "record_count": "Metadata verified via Figshare v2 API",
-      "schema_columns": ["Unverified locally due to ndownloader HTTP 403"],
+      "schema_columns": [
+        "Unverified locally due to ndownloader HTTP 403"
+      ],
       "features": {
         "reaction_time_rt": null,
         "user_id": true,
@@ -614,7 +744,9 @@
       "platform": "arXiv / GitHub",
       "title": "DAS3H: Modeling Student Learning and Forgetting for Optimally Scheduling Distributed Practice of Skills (Choffin et al., EDM 2019)",
       "url": "https://arxiv.org/abs/1905.06873",
-      "direct_download_urls": ["https://raw.githubusercontent.com/BenoitChoffin/das3h/master/prepare_data.py"],
+      "direct_download_urls": [
+        "https://raw.githubusercontent.com/BenoitChoffin/das3h/master/prepare_data.py"
+      ],
       "http_status": 200,
       "download_verified": true,
       "local_path": null,
@@ -622,7 +754,9 @@
       "size": "Code repository (expects ASSISTments 2012-2013 / Algebra 2005 / Bridge to Algebra CSVs)",
       "domain": "Educational distributed practice with skill-level timestamps",
       "record_count": "Benchmark pipeline",
-      "schema_columns": ["user_id, item_id, skill_id, timestamp, correct, ms_first_response (ASSISTments)"],
+      "schema_columns": [
+        "user_id, item_id, skill_id, timestamp, correct, ms_first_response (ASSISTments)"
+      ],
       "features": {
         "reaction_time_rt": true,
         "user_id": true,
@@ -638,7 +772,9 @@
       "platform": "Academic (Riiid / arXiv:1912.03072)",
       "title": "EdNet-KT1 Large-Scale Tutoring Interaction Dataset",
       "url": "https://github.com/riiid/ednet",
-      "direct_download_urls": ["http://bit.ly/ednet_kt1"],
+      "direct_download_urls": [
+        "http://bit.ly/ednet_kt1"
+      ],
       "http_status": 200,
       "resolved_host": "https://drive.google.com/file/d/1AmGcOs5U31wIIqvthn9ARqJMrMTFTcaw/view?usp=sharing",
       "download_verified": false,
@@ -647,7 +783,9 @@
       "size": "Multi-GB Google Drive archive (784k users, 131M interactions across KT1-KT4)",
       "domain": "TOEIC intelligent tutoring system interaction traces with elapsed_time (RT)",
       "record_count": "~131M interactions",
-      "schema_columns": ["timestamp, solving_id, question_id, user_answer, elapsed_time (ms)"],
+      "schema_columns": [
+        "timestamp, solving_id, question_id, user_answer, elapsed_time (ms)"
+      ],
       "features": {
         "reaction_time_rt": true,
         "user_id": true,
@@ -663,7 +801,9 @@
       "platform": "PMC / PsyArXiv / OpenNeuro / UCI / PMLB",
       "title": "Cross-Repository Sweep Summary (PMC8821056, PsyArXiv 74ux5_v1, OpenNeuro GraphQL, UCI, PMLB)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8821056/",
-      "direct_download_urls": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8821056/"],
+      "direct_download_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8821056/"
+      ],
       "http_status": 200,
       "download_verified": false,
       "local_path": null,
@@ -681,6 +821,456 @@
         "notes": "Verified sweep; OSF links extracted from PMC8821056 XML returned 404 (truncated/citation-mismatch or moved IDs). Direct tabular memory datasets are best sourced from OSF and Harvard Dataverse."
       },
       "priority_tier": "SURVEY_COVERAGE"
+    },
+    {
+      "id": "osf_etv5y_forgetting_curves",
+      "platform": "OSF",
+      "title": "Data Release 1: Forgetting curves (Lithuanian-English paired associates + JOL + multi-study timestamps)",
+      "url": "https://osf.io/etv5y/",
+      "direct_download_urls": [
+        "https://osf.io/download/epvbn/"
+      ],
+      "http_status": 200,
+      "download_verified": true,
+      "local_path": "/tmp/xiaoyang_datasets/parsed/forgetting_curves_etv5y.csv",
+      "license": "Not explicitly set on OSF node (public data release)",
+      "size": "1.02 MB",
+      "domain": "Controlled human forgetting curves across delay groups with 5 study timestamps and JOL ratings",
+      "record_count": "8,550 trials",
+      "schema_columns": [
+        "lith_word_studied",
+        "eng_word_studied",
+        "participant_id",
+        "delay_group",
+        "study1_start",
+        "study2_start",
+        "study3_start",
+        "study4_start",
+        "study5_start",
+        "jol_start",
+        "recall_start",
+        "jol_value",
+        "eng_word_response",
+        "recall_accuracy",
+        "study_test_lag"
+      ],
+      "features": {
+        "reaction_time_rt": false,
+        "user_id": true,
+        "item_concept_id": true,
+        "semantic_interference_tags": false,
+        "multi_day_intervals": true,
+        "notes": "Explicit 5-study schedule timestamps, JOL (0-100), delay_group, and continuous study_test_lag."
+      },
+      "priority_tier": "P0_FORGETTING_CURVES_CSV"
+    },
+    {
+      "id": "edudata_assistments_2009_stem",
+      "platform": "Academic Mirror (USTC EduData / ASSISTments)",
+      "title": "ASSISTments 2009-2010 Skill Builder Corrected (Mathematics STEM)",
+      "url": "http://base.ustc.edu.cn/data/ASSISTment/2009_skill_builder_data_corrected.zip",
+      "direct_download_urls": [
+        "http://base.ustc.edu.cn/data/ASSISTment/2009_skill_builder_data_corrected.zip",
+        "https://raw.githubusercontent.com/chrispiech/DeepKnowledgeTracing/master/data/assistments/builder_train.csv"
+      ],
+      "http_status": 200,
+      "download_verified": false,
+      "local_path": null,
+      "license": "Academic open educational dataset",
+      "size": "Zip archive (HTTP 200 application/zip verified via curl -sI)",
+      "domain": "K-12 Mathematics STEM tutoring with skill tags and response latency (ms_first_response)",
+      "record_count": "~346k interactions (corrected skill-builder release)",
+      "schema_columns": [
+        "user_id",
+        "problem_id",
+        "skill_id",
+        "correct",
+        "ms_first_response",
+        "attempt_count",
+        "hint_count"
+      ],
+      "features": {
+        "reaction_time_rt": true,
+        "user_id": true,
+        "item_concept_id": true,
+        "semantic_interference_tags": true,
+        "multi_day_intervals": false,
+        "notes": "Classic STEM knowledge tracing benchmark reachable HTTP 200 without auth."
+      },
+      "priority_tier": "P1_STEM_MATH_RT"
+    },
+    {
+      "id": "edudata_oli_statics_2011_stem",
+      "platform": "Academic Mirror (USTC EduData / CMU OLI)",
+      "title": "CMU OLI Engineering Statics 2011 (University Physics/Engineering STEM)",
+      "url": "http://base.ustc.edu.cn/data/OLI_data.zip",
+      "direct_download_urls": [
+        "http://base.ustc.edu.cn/data/OLI_data.zip"
+      ],
+      "http_status": 200,
+      "download_verified": false,
+      "local_path": null,
+      "license": "Academic open educational dataset (CMU DataShop ID 507 mirror)",
+      "size": "Zip archive (HTTP 200 application/zip verified via curl -sI)",
+      "domain": "University Engineering Statics STEM tutoring logs",
+      "record_count": "~189k student-step transactions (typical OLI Fall 2011 release)",
+      "schema_columns": [
+        "Anon Student Id",
+        "Problem Name",
+        "Step Name",
+        "Time",
+        "Outcome",
+        "KC (Knowledge Component)"
+      ],
+      "features": {
+        "reaction_time_rt": true,
+        "user_id": true,
+        "item_concept_id": true,
+        "semantic_interference_tags": true,
+        "multi_day_intervals": true,
+        "notes": "Real university engineering STEM course with timestamps and knowledge component tags."
+      },
+      "priority_tier": "P1_STEM_ENGINEERING"
+    },
+    {
+      "id": "osf_q8kn6_bkt_scaffolding",
+      "platform": "OSF",
+      "title": "Using Bayesian Knowledge Tracing to Evaluate Perceptual Scaffolding and Desirable Difficulties",
+      "url": "https://osf.io/q8kn6/",
+      "direct_download_urls": [
+        "https://osf.io/download/3skd8/"
+      ],
+      "http_status": 200,
+      "download_verified": true,
+      "local_path": "/tmp/xiaoyang_datasets/parsed/stem_math_bkt_q8kn6_itv.csv",
+      "license": "Not explicitly set on OSF node",
+      "size": "2.47 MB (itv.csv)",
+      "domain": "Desirable difficulties & Bayesian knowledge tracing (STEM/perceptual tutoring)",
+      "record_count": "19952 trials, 688 students, skills=['order-of-operations rule'], sessions=['S2', 'S3'], acc_mean=0.5669",
+      "schema_columns": [
+        "user_id",
+        "Session",
+        "task",
+        "stim_num",
+        "response",
+        "correct",
+        "rt",
+        "fd_rt",
+        "we_rt",
+        "problem_id",
+        "skill_name",
+        "template_id",
+        "S1_Pretest_Acc",
+        "S2_Itv_Acc",
+        "S3_Itv_Acc",
+        "S3_Posttest_Acc",
+        "S4_Delayed_Posttest_Acc",
+        "S1_PMET_Acc",
+        "S1_MA_AVER_SC",
+        "TeacherUniqueID_all"
+      ],
+      "features": {
+        "reaction_time_rt": true,
+        "user_id": true,
+        "item_concept_id": true,
+        "semantic_interference_tags": true,
+        "multi_day_intervals": true,
+        "notes": "Real human math STEM dataset with 3 RT columns (rt, fd_rt, we_rt), skill tags, and delayed posttest!"
+      },
+      "priority_tier": "P0_TOP_STEM_MATH_RT_CSV"
+    },
+    {
+      "id": "osf_3dfky_spacing_time_distribution",
+      "platform": "OSF",
+      "title": "Going Beyond the Spacing Effect: Does it Matter How Time on a Task is Distributed?",
+      "url": "https://osf.io/3dfky/",
+      "direct_download_urls": [
+        "https://osf.io/download/z9qm4/",
+        "https://osf.io/download/97qzu/",
+        "https://osf.io/download/u5eqp/"
+      ],
+      "http_status": 200,
+      "download_verified": true,
+      "local_path": "/tmp/xiaoyang_datasets/parsed/spacing_time_3dfky_ex1a.csv",
+      "license": "Not explicitly set on OSF node (modified 2026-03-18)",
+      "size": "748 KB (Ex1a Output.csv) + Ex1b/Ex2a/Ex2b/Ex3 CSVs",
+      "domain": "Controlled human spacing effect (time-on-task distribution vs repetitions)",
+      "record_count": "10320 trials, 86 participants, 303 items, acc_mean=0.5196",
+      "schema_columns": [
+        "Participant ID",
+        "Condition",
+        "Counterbalanced Group",
+        "List",
+        "Serial Position",
+        "Item",
+        "LogFreqHAL",
+        "ConcretenessRating",
+        "Output Order",
+        "ACC",
+        "Retention Interval",
+        "Number of Presentations",
+        "Study Details"
+      ],
+      "features": {
+        "reaction_time_rt": false,
+        "user_id": true,
+        "item_concept_id": true,
+        "semantic_interference_tags": true,
+        "multi_day_intervals": true,
+        "notes": "Psycholinguistic norms (LogFreqHAL, ConcretenessRating), Study Details, and Retention Interval."
+      },
+      "priority_tier": "P1_SPACING_TIME_CSV"
+    }
+  ],
+  "updated_at": "2026-12-21T02:29:00+08:00",
+  "parsed_csv_dir": "/tmp/xiaoyang_datasets/parsed",
+  "parsed_csv_manifest": [
+    {
+      "file": "flashcards_k9q8r_exp3a_criterial_test.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/flashcards_k9q8r_exp3a_criterial_test.csv",
+      "bytes": 6242,
+      "rows": 200,
+      "cols": [
+        "No",
+        "Subject",
+        "Condition",
+        "Type",
+        "Score"
+      ]
+    },
+    {
+      "file": "flashcards_k9q8r_exp3a_metacog.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/flashcards_k9q8r_exp3a_metacog.csv",
+      "bytes": 1187,
+      "rows": 50,
+      "cols": [
+        "Subject",
+        "JOL.Premade",
+        "JOL.Usergen",
+        "PRED.Premade",
+        "PRED.Usergen",
+        "RP.Premade",
+        "RP.Usergen"
+      ]
+    },
+    {
+      "file": "flashcards_k9q8r_exp3a_reference.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/flashcards_k9q8r_exp3a_reference.csv",
+      "bytes": 257,
+      "rows": 2,
+      "cols": [
+        "These data were used for the following article:"
+      ]
+    },
+    {
+      "file": "flashcards_k9q8r_exp3a_training.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/flashcards_k9q8r_exp3a_training.csv",
+      "bytes": 2098,
+      "rows": 50,
+      "cols": [
+        "No",
+        "GenerateTime.UserGen",
+        "PracticeTime.UserGen",
+        "Repetitions.UserGen",
+        "Repetitions.Premade"
+      ]
+    },
+    {
+      "file": "forgetting_curves_etv5y.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/forgetting_curves_etv5y.csv",
+      "bytes": 1023393,
+      "rows": 8550,
+      "cols": [
+        "lith_word_studied",
+        "eng_word_studied",
+        "participant_id",
+        "delay_group",
+        "study1_start",
+        "study2_start",
+        "study3_start",
+        "study4_start",
+        "study5_start",
+        "jol_start",
+        "recall_start",
+        "jol_value",
+        "eng_word_response",
+        "recall_accuracy",
+        "study_test_lag"
+      ]
+    },
+    {
+      "file": "pi_rp_c8h5r_catch_recall_words.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/pi_rp_c8h5r_catch_recall_words.csv",
+      "bytes": 177,
+      "rows": 11,
+      "cols": [
+        "Day 1 ",
+        "Day 2"
+      ]
+    },
+    {
+      "file": "pi_rp_c8h5r_exp3_final_human_scored.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/pi_rp_c8h5r_exp3_final_human_scored.csv",
+      "bytes": 290929,
+      "rows": 6120,
+      "cols": [
+        "participant_id",
+        "trial_idx",
+        "intervent_cue",
+        "intervent_target",
+        "scored_word",
+        "acc",
+        "start_time_s",
+        "end_time_s",
+        "spoken_duration_s",
+        "word_pos"
+      ]
+    },
+    {
+      "file": "pi_rp_c8h5r_exp3_scored.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/pi_rp_c8h5r_exp3_scored.csv",
+      "bytes": 866156,
+      "rows": 6120,
+      "cols": [
+        "participant_id",
+        "trial_idx",
+        "speech",
+        "confidence",
+        "start_time_s",
+        "end_time_s",
+        "spoken_duration_s",
+        "file_name",
+        "recording",
+        "scored_word",
+        "asr_exact_match",
+        "speech_nonempty"
+      ]
+    },
+    {
+      "file": "pi_rp_c8h5r_experiment_word_list.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/pi_rp_c8h5r_experiment_word_list.csv",
+      "bytes": 7822,
+      "rows": 355,
+      "cols": [
+        "WORD",
+        "CNC",
+        "FAM",
+        "IMG",
+        "#LET"
+      ]
+    },
+    {
+      "file": "slimstampen_2018_data.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/slimstampen_2018_data.csv",
+      "bytes": 59280061,
+      "rows": 205639,
+      "cols": [
+        "User",
+        "Course.ID",
+        "Course",
+        "session",
+        "Sequence.Number",
+        "Chapter.ID",
+        "Time",
+        "factId",
+        "Fact",
+        "Number.Of.Alternatives",
+        "repetition",
+        "presentationStartTime",
+        "reactionTime",
+        "correct",
+        "activation",
+        "estimatedAlpha",
+        "estimatedResponseTime"
+      ]
+    },
+    {
+      "file": "slimstampen_2018_exam_item.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/slimstampen_2018_exam_item.csv",
+      "bytes": 161552,
+      "rows": 2580,
+      "cols": [
+        "Username",
+        "Chapter.ID",
+        "factId",
+        "exam.Q",
+        "multiple_choice",
+        "reps.study",
+        "PC.study",
+        "final.alpha",
+        "studied",
+        "correct.exam"
+      ]
+    },
+    {
+      "file": "slimstampen_2018_grades.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/slimstampen_2018_grades.csv",
+      "bytes": 1806,
+      "rows": 138,
+      "cols": [
+        "User",
+        "Grade"
+      ]
+    },
+    {
+      "file": "slimstampen_2018_study_time.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/slimstampen_2018_study_time.csv",
+      "bytes": 7140,
+      "rows": 276,
+      "cols": [
+        "User",
+        "period",
+        "hours"
+      ]
+    },
+    {
+      "file": "spacing_time_3dfky_ex1a.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/spacing_time_3dfky_ex1a.csv",
+      "bytes": 748352,
+      "rows": 10320,
+      "cols": [
+        "Participant ID",
+        "Condition",
+        "Counterbalanced Group",
+        "List",
+        "Serial Position",
+        "Item",
+        "LogFreqHAL",
+        "ConcretenessRating",
+        "Output Order",
+        "ACC",
+        "Retention Interval",
+        "Number of Presentations",
+        "Study Details"
+      ]
+    },
+    {
+      "file": "stem_math_bkt_q8kn6_itv.csv",
+      "local_path": "/tmp/xiaoyang_datasets/parsed/stem_math_bkt_q8kn6_itv.csv",
+      "bytes": 2465065,
+      "rows": 19952,
+      "cols": [
+        "user_id",
+        "Session",
+        "task",
+        "stim_num",
+        "response",
+        "correct",
+        "rt",
+        "fd_rt",
+        "we_rt",
+        "problem_id",
+        "skill_name",
+        "template_id",
+        "S1_Pretest_Acc",
+        "S2_Itv_Acc",
+        "S3_Itv_Acc",
+        "S3_Posttest_Acc",
+        "S4_Delayed_Posttest_Acc",
+        "S1_PMET_Acc",
+        "S1_MA_AVER_SC",
+        "TeacherUniqueID_all"
+      ]
     }
   ]
 }
