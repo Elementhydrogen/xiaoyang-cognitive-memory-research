@@ -71,14 +71,33 @@
 
   /* Tabs */
   .tabs {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-bottom: 16px;
   }
-  @media (max-width: 760px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 960px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
   .tab-btn {
-    text-align: left; cursor: pointer; padding: 12px 14px; border-radius: 14px;
+    text-align: left; cursor: pointer; padding: 11px 12px; border-radius: 14px;
     border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
     transition: all 0.2s ease; position: relative; overflow: hidden;
   }
+  /* Live Engine Stage */
+  .engine-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; }
+  @media (max-width: 860px) { .engine-grid { grid-template-columns: 1fr; } }
+  .stage-card {
+    border-radius: 14px; border: 1px solid var(--border-hi);
+    background: linear-gradient(165deg, rgba(12, 22, 42, 0.94), rgba(6, 11, 22, 0.96));
+    padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .stage-prompt { font-size: 16px; font-weight: 700; line-height: 1.65; color: #f8fafc; }
+  .stage-sub { font-size: 12.5px; color: var(--muted); }
+  .rt-bar-wrap { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; }
+  .deck-table-wrap { max-height: 245px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .deck-table { width: 100%; border-collapse: collapse; font-size: 11.5px; font-family: var(--font-mono); }
+  .deck-table th, .deck-table td { padding: 6px 8px; border-bottom: 1px solid rgba(148,163,184,0.12); text-align: left; }
+  .deck-table th { position: sticky; top: 0; background: #0a1224; color: var(--cyan); font-weight: 700; }
+  .deck-table tr.active-row { background: rgba(56, 189, 248, 0.14); }
+  .badge-mini { padding: 1px 6px; border-radius: 999px; font-size: 10px; border: 1px solid var(--border); }
+  .badge-struct { color: var(--cyan); border-color: rgba(56,189,248,0.45); }
+  .badge-flat { color: var(--violet); border-color: rgba(167,139,250,0.45); }
   .tab-btn:hover { border-color: var(--border-hi); transform: translateY(-1px); }
   .tab-btn.active {
     border-color: var(--cyan);
@@ -286,30 +305,107 @@
 <main class="shell">
   <section>
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="cmtf">
-        <span class="tag tag-s">P4 · S-Tier 8.45</span>
+      <button class="tab-btn active" data-tab="engine">
+        <span class="tag tag-s">Kernel · Xiaoyang-3.0</span>
+        <span class="title">实时双引擎学习应用</span>
+        <span class="desc">双时间尺度更新 + RT 流畅度 + 动态排期 + 持久化</span>
+      </button>
+      <button class="tab-btn" data-tab="cmtf">
+        <span class="tag tag-s">P4 · S-Tier 8.55</span>
         <span class="title">CMTF 认知地图拓扑折叠</span>
         <span class="desc">2D→3D 物理对折修复拓扑撕裂 + 迷雾盲导航</span>
       </button>
       <button class="tab-btn" data-tab="pser">
-        <span class="tag tag-s">P2 · S-Tier 8.59</span>
+        <span class="tag tag-s">P2 · S-Tier 8.23</span>
         <span class="title">PSER 渐进式语义擦除织锦</span>
         <span class="desc">自适应熵梯度雾化 + ≤4 空洞工作记忆护栏</span>
       </button>
       <button class="tab-btn" data-tab="asp">
-        <span class="tag tag-a">P3 · A-Tier 7.63</span>
+        <span class="tag tag-a">P3 · A-Tier 7.41</span>
         <span class="title">ASP 红队苏格拉底抓虫剧场</span>
-        <span class="desc">超校正爆破 + DG/CA3 模式分离 + KC-05 防伪</span>
+        <span class="desc">超校正纠偏 + DG/CA3 模式分离 + KC-05 防伪</span>
       </button>
       <button class="tab-btn" data-tab="flat">
         <span class="tag tag-v">v2.5 · XY-REV-2026-001</span>
-        <span class="title">扁平事实分支 & 结构门控</span>
+        <span class="title">扁平事实分支 &amp; 结构门控</span>
         <span class="desc">0-桥禁盲猜 + 闭合 2-单纯形 + NMPH 排斥带</span>
       </button>
     </nav>
 
+    <!-- ===================== MODULE 0: LIVE XIAOYANG-3.0 LEARNING ENGINE ===================== -->
+    <div class="panel active" id="panel-engine">
+      <div class="panel-head">
+        <div>
+          <h2>Xiaoyang-3.0 内置双引擎实时学习内核（Single-File Offline App）</h2>
+          <p>忠实移植 <code>Xiaoyang-3.0</code> 域路由与双时间尺度记忆状态机：高结构域路由至 <b>CMTF / PSER / ASP-Gated</b>（无活跃卡上限限制），扁平任意事实域路由至 <b>2-单纯形 (W1) + NMPH 信念排斥 (W3) + W4a (≤22%) + 域隔离 active_deck_cap</b>（已永久剥离 <code>W4b</code> 庞加莱双曲视口）。每次作答实时追踪反应时（RT Fluency）、动态排定下一张复习卡并自动持久化至 <code>localStorage</code>。</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn active-seg" id="engDomainMix">混合双域</button>
+          <button class="btn" id="engDomainStruct">仅高结构域 (S=0.78)</button>
+          <button class="btn" id="engDomainFlat">仅扁平事实域 (S=0.04)</button>
+          <button class="btn amber" id="engNextDayBtn">⏩ 模拟推进 +1 天</button>
+        </div>
+      </div>
+
+      <div class="ctrl-bar">
+        <span class="pill cyan" id="engDayPill">模拟第 1 天</span>
+        <span class="pill green" id="engRoutePill">当前路由：STRUCTURED → CMTF/PSER/ASP</span>
+        <span class="pill amber" id="engCapPill">扁平域 active_deck_cap：0 / 6（结构域无上限）</span>
+        <span class="pill" id="engFatiguePill">疲劳守卫：正常 (RT 中位数 —)</span>
+        <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn" id="engExportBtn">⬇ 导出日志 JSON</button>
+          <button class="btn" id="engImportBtn">⬆ 导入日志 JSON</button>
+          <input type="file" id="engImportFile" accept=".json,application/json" style="display:none;" />
+          <button class="btn rose" id="engResetBtn">↺ 重置内核</button>
+        </div>
+      </div>
+
+      <div class="engine-grid">
+        <div class="stage-card" id="engStageCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill cyan" id="engCardMeta">等待调度…</span>
+            <span class="pill amber" id="engModeBadge">MODE</span>
+            <span class="pill" id="engRtLive">⏱ RT: 0.0s</span>
+          </div>
+          <div class="stage-sub" id="engCardContext">域上下文与路由机制说明</div>
+          <div class="stage-prompt" id="engCardPrompt">正在加载下一张待复习卡片…</div>
+          <div id="engCardChoices" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="engCardFeedback" style="font-size:12.5px;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border);">
+            <span class="small-note" id="engCardStateLine">双时间尺度状态：s_fast=— | s_slow=— | w_slow=— | D90预测=—</span>
+            <button class="btn primary" id="engNextCardBtn" disabled>调度下一张最优卡片 →</button>
+          </div>
+        </div>
+
+        <div class="inspector">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;font-weight:700;color:var(--cyan);">📊 双时间尺度调度队列（实时）</span>
+            <span class="small-note" id="engDeckSummary">0 复习 | 0 日志</span>
+          </div>
+          <div class="deck-table-wrap">
+            <table class="deck-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>域</th>
+                  <th>模式</th>
+                  <th>S_f / S_s</th>
+                  <th>D90</th>
+                  <th>Due</th>
+                </tr>
+              </thead>
+              <tbody id="engDeckTbody"></tbody>
+            </table>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);padding-top:6px;border-top:1px solid var(--border);" id="engPersistStatus">
+            localStorage 自动持久化已就绪 · 刷新页面自动恢复状态
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ===================== MODULE 1: CMTF ===================== -->
-    <div class="panel active" id="panel-cmtf">
+    <div class="panel" id="panel-cmtf">
       <div class="panel-head">
         <div>
           <h2>P4 · 认知地图拓扑折叠工作台（CMTF / Cognitive-Map Topological Folding）</h2>
@@ -455,7 +551,7 @@
       <div class="panel-head">
         <div>
           <h2>Xiaoyang-2.5 扁平任意事实分支（审批文号 XY-REV-2026-001）</h2>
-          <p>直面认知科学死角：对于<b>零因果图谱的纯任意配对</b>（生词、年份、随机药名），<code>StructuralityGate</code> 自动熔断 CMTF/PSER（0 秒空间税！），无缝切换至内容审批总署过审的四层扁平分支（严格排除已隔离项 W4b 庞加莱视口）。</p>
+          <p>面向<b>零因果图谱的纯任意配对</b>（生词、年份、随机药名），<code>StructuralityGate</code> 自动熔断 CMTF/PSER（0 秒空间税），切换至过审的四层扁平分支（<b><code>W4b</code> 庞加莱双曲视口已正式裁决 <code>REJECT</code> 并永久剥离</b>：移动端 100% 边界拥挤 + <code>+1.56s</code> 延迟）。</p>
         </div>
         <div style="display:flex;gap:8px;">
           <button class="btn active-seg" id="gateModeRich">模拟结构化领域 (S=0.78)</button>
@@ -527,6 +623,7 @@
       <div class="metric-row"><span>等时预算已消耗（静息税）</span><span class="metric-val" id="telRestSec">0s</span></div>
       <div class="metric-row"><span>剩余每日预算（900s 封顶）</span><span class="metric-val" id="telRemSec" style="color:var(--amber);">900s</span></div>
       <div class="metric-row"><span>ASP 判别灵敏度 d'</span><span class="metric-val" id="telDprime">1.00</span></div>
+      <div class="metric-row"><span>最近反应时 / 流畅度</span><span class="metric-val" id="telRtFluency">—</span></div>
       <div class="metric-row"><span>RIF 兄弟保护锁</span><span class="metric-val" style="color:var(--emerald);">ACTIVE (skew ≤ 1)</span></div>
     </div>
 
@@ -535,6 +632,8 @@
       <div class="metric-row"><span>伪科学黑名单命中</span><span class="metric-val" style="color:var(--emerald);">0 HITS</span></div>
       <div class="metric-row"><span>潜变量偷窥（Oracle Leak）</span><span class="metric-val" style="color:var(--emerald);">0 LEAKS</span></div>
       <div class="metric-row"><span>静息与封尾 100% 计费</span><span class="metric-val" style="color:var(--emerald);">ENFORCED</span></div>
+      <div class="metric-row"><span>W4b 庞加莱双曲视口</span><span class="metric-val" style="color:var(--rose);">REJECT (已剥离)</span></div>
+      <div class="metric-row"><span>active_deck_cap 隔离</span><span class="metric-val" style="color:var(--emerald);">FLAT-ONLY</span></div>
       <div class="metric-row"><span>人体 RCT 预注册状态</span><span class="metric-val" style="color:var(--emerald);">FULL PASS (N=760)</span></div>
       <div class="small-note" style="margin-top:8px;">
         严格遵循 <code>audit/neuro_lit_2023_2026.md</code>：无无锁相脑波、无盲放睡眠音频、无泛化人类 STC 夸大。
@@ -630,10 +729,11 @@
       btn.classList.add("active");
       const target = btn.dataset.tab;
       $("panel-" + target).classList.add("active");
-      const modeMap = { cmtf: "CMTF_FOLD", pser: "PROGRESSIVE_ERASURE", asp: "ASP_GATED", flat: "FLAT_BRANCH_V25" };
-      state.currentMode = modeMap[target];
+      const modeMap = { engine: "XIAOYANG_3_KERNEL", cmtf: "CMTF_FOLD", pser: "PROGRESSIVE_ERASURE", asp: "ASP_GATED", flat: "FLAT_BRANCH_V25" };
+      state.currentMode = modeMap[target] || "XIAOYANG_3_KERNEL";
       updateTelemetry();
       if (target === "cmtf") drawCMTF();
+      if (target === "engine" && typeof window.__xyEngineRender === "function") window.__xyEngineRender();
     });
   });
 
@@ -1537,6 +1637,733 @@
   }
   $("ptagSlider").addEventListener("input", updatePtag);
 
+  // ==================== MODULE 0: XIAOYANG-3.0 DUAL-ENGINE SCHEDULING KERNEL ====================
+  const STORAGE_KEY = "xiaoyang_v3_kernel_state_v5";
+
+  const INITIAL_DECK = [
+    // --- High-Schema Structured Domain (S_struct = 0.78, graph_is_structured = true, NO active_deck_cap) ---
+    {
+      id: "S01", domain: "structured", schemaId: "pharma_beta", structurality: 0.78, isOutlier: false,
+      title: "普萘洛尔 (Propranolol)", partnerId: "S02",
+      prompt: "【结构域 · 自主神经药理】非选择性 β₁+β₂ 阻滞剂普萘洛尔为何禁用于支气管哮喘患者？",
+      options: [
+        { txt: "阻断气道平滑肌 β₂ 受体，诱发支气管收缩痉挛", ok: true },
+        { txt: "选择性激活外周 α₁ 受体导致肺动脉高压", ok: false },
+        { txt: "仅阻断心脏 β₁ 受体且脂溶性极低", ok: false },
+      ],
+      explain: "β₂ 受体介导支气管舒张；非选择性阻滞会消除舒张拮抗并诱发哮喘急性痉挛。",
+      aspPrompt: "【ASP 盲审】「大剂量（200mg）心脏选择性 β₁ 阻滞剂美托洛尔在任何剂量下都绝对不会交叉阻断气道 β₂ 受体。」该命题是否正确？",
+      aspOptions: [
+        { txt: "谬误：β₁ 选择性具剂量依赖性，高剂量仍可交叉阻断 β₂", ok: true },
+        { txt: "正确：选择性 β₁ 阻滞剂在任意剂量均与 β₂ 无亲和力", ok: false },
+      ],
+    },
+    {
+      id: "S02", domain: "structured", schemaId: "pharma_beta", structurality: 0.78, isOutlier: false,
+      title: "美托洛尔 (Metoprolol)", partnerId: "S01",
+      prompt: "【结构域 · 药理流形】在合并轻度气道高反应且需中枢穿透的高血压患者中，美托洛尔相较普萘洛尔的拓扑优势是？",
+      options: [
+        { txt: "相对选择性 β₁ 阻滞 + 较高脂溶性（避开低剂量 β₂ 雷区）", ok: true },
+        { txt: "完全水溶性且优先阻滞外周 α₁ 受体", ok: false },
+        { txt: "通过抑制 ACE 酶减少缓激肽降解", ok: false },
+      ],
+      explain: "美托洛尔位于「选择性 β₁ × 高脂溶」象限，低中剂量下降低支气管痉挛风险。",
+      aspPrompt: "【ASP 盲审 · 洁净真命题】「美托洛尔的高脂溶性使其易于穿透血脑屏障，在临床剂量下相对优先阻滞心脏 β₁ 受体。」",
+      aspOptions: [
+        { txt: "洁净真命题（逻辑严谨，放行）", ok: true },
+        { txt: "谬误：美托洛尔属于水溶性非选择性阻滞剂", ok: false },
+      ],
+    },
+    {
+      id: "S03", domain: "structured", schemaId: "pharma_beta", structurality: 0.78, isOutlier: false,
+      title: "卡维地洛 (Carvedilol)", partnerId: "S04",
+      prompt: "【结构域 · CMTF 拓扑折叠】卡维地洛为何在 2D 受体平面引发拓扑撕裂并需要 3D 折叠铆钉？",
+      options: [
+        { txt: "同时阻滞非选择性 β₁/β₂ 与远端大陆 α₁ 受体实现双重舒张", ok: true },
+        { txt: "仅作用于中枢多巴胺 D₂ 受体，与肾上腺素能无关", ok: false },
+        { txt: "属于纯水溶性利尿剂，位于独立平面", ok: false },
+      ],
+      explain: "跨受体簇的双重阻滞形成非欧捷径，CMTF 通过 K_handle ≤ 3 拓扑铆钉压缩表征。",
+      aspPrompt: "【ASP 盲审】「卡维地洛阻滞 α₁ 受体会导致外周血管强烈收缩，从而显著升高舒张压。」",
+      aspOptions: [
+        { txt: "谬误：α₁ 阻滞舒张外周阻力血管，降低后负荷与血压", ok: true },
+        { txt: "正确：α₁ 阻滞直接增强血管平滑肌收缩", ok: false },
+      ],
+    },
+    {
+      id: "S04", domain: "structured", schemaId: "pharma_beta", structurality: 0.78, isOutlier: false,
+      title: "哌唑嗪 (Prazosin)", partnerId: "S03",
+      prompt: "【结构域 · 血管阻力机制】选择性 α₁ 受体阻滞剂哌唑嗪首次给药时为何需警惕「首剂低血压」？",
+      options: [
+        { txt: "同时舒张外周小动脉与静脉容量血管，致体位性回心血量骤降", ok: true },
+        { txt: "直接阻断窦房结 β₁ 受体导致三度房室传导阻滞", ok: false },
+        { txt: "通过激活肾素-血管紧张素系统引发反射性高血压", ok: false },
+      ],
+      explain: "α₁ 阻滞同时扩张动静脉，体位变动时易引发体位性低血压，建议睡前小剂量起始。",
+      aspPrompt: "【ASP 盲审】「哌唑嗪因选择性阻滞突触前膜 α₂ 受体，故完全不引起反射性心动过速。」",
+      aspOptions: [
+        { txt: "谬误：哌唑嗪保留突触前 α₂ 负反馈（不阻滞 α₂），从而减轻反射性心率加快", ok: true },
+        { txt: "正确：哌唑嗪强效阻滞突触前 α₂ 受体", ok: false },
+      ],
+    },
+    {
+      id: "S05", domain: "structured", schemaId: "tf_grad", structurality: 0.80, isOutlier: false,
+      title: "Scaled Dot-Product (1/√d_k)", partnerId: "S06",
+      prompt: "【结构域 · Transformer 梯度流】为何 Self-Attention 需将 QKᵀ 点积除以 √d_k？",
+      options: [
+        { txt: "将点积方差稳定在 1，防止 Softmax 进入极值饱和导致梯度消失", ok: true },
+        { txt: "将注意力矩阵复杂度从 O(N²d) 降至 O(Nd)", ok: false },
+        { txt: "强制所有注意力权重相等以去除位置偏差", ok: false },
+      ],
+      explain: "独立零均值单位方差分量内积的方差为 d_k，除以 √d_k 恢复单位方差。",
+      aspPrompt: "【ASP 盲审 · 洁净真命题】「当 d_k 增大而未除以 √d_k 时，大绝对值 logits 会把 Softmax 推向极值区，使雅可比梯度趋近于 0。」",
+      aspOptions: [
+        { txt: "洁净真命题（放行）", ok: true },
+        { txt: "谬误：logits 越大 Softmax 梯度越大", ok: false },
+      ],
+    },
+    {
+      id: "S06", domain: "structured", schemaId: "tf_grad", structurality: 0.80, isOutlier: false,
+      title: "Pre-LN 恒等残差通路", partnerId: "S05",
+      prompt: "【结构域 · PSER 因果织锦】相较 Post-LN，Pre-LN 在深层 Transformer 初始化时更稳定的根本原因是？",
+      options: [
+        { txt: "保留未被 LN 截断的恒等残差梯度主干，梯度范数上界与深度 L 解耦", ok: true },
+        { txt: "完全移除了残差连接，仅靠 LayerNorm 传播梯度", ok: false },
+        { txt: "将浮点精度自动提升至 FP64", ok: false },
+      ],
+      explain: "Pre-LN 将归一化置于子层分支内部，保证梯度沿恒等通路无衰减反传。",
+      aspPrompt: "【ASP 盲审】「Post-LN 即使完全取消学习率 Warmup，也能在百层 Transformer 中于初始步稳定收敛。」",
+      aspOptions: [
+        { txt: "谬误：Post-LN 在输出层附近梯度方差随深度累积，无 Warmup 易发散（反图式特例）", ok: true },
+        { txt: "正确：Post-LN 天然免疫初始化梯度爆炸", ok: false },
+      ],
+    },
+    // --- Flat Arbitrary Facts Domain (S_struct = 0.04, graph_is_structured = false, domain-isolated active_deck_cap=6) ---
+    {
+      id: "F01", domain: "flat", bucketId: "B1", triadId: "T1", structurality: 0.04, confusable: false,
+      title: "任意词对 · krev ↔ 锚",
+      prompt: "【扁平域 · W1 闭合 2-单纯形 T1】零图式生词 `krev` 对应的任意词义是？（非易混跨桶三元组 T1: krev-zolu-tarn）",
+      options: [
+        { txt: "锚（Anchor）", ok: true },
+        { txt: "沙漏（Hourglass）", ok: false },
+        { txt: "纺锤（Spindle）", ok: false },
+      ],
+      explain: "W1 闭合三角 T1 (krev-zolu-tarn) 以 ρ_corr=0.35 折扣保守提供 2-跳备份路径，无 CMTF 空间税。",
+    },
+    {
+      id: "F02", domain: "flat", bucketId: "B2", triadId: "T1", structurality: 0.04, confusable: false,
+      title: "任意词对 · zolu ↔ 棱镜",
+      prompt: "【扁平域 · W1 闭合 2-单纯形 T1】零图式生词 `zolu` 对应的任意词义是？（跨桶三元组 T1: krev-zolu-tarn）",
+      options: [
+        { txt: "棱镜（Prism）", ok: true },
+        { txt: "罗盘（Compass）", ok: false },
+        { txt: "风箱（Bellows）", ok: false },
+      ],
+      explain: "跨桶非易混三元组满足 J_sim < 0.45，避免 BadWeld 诱饵污染。",
+    },
+    {
+      id: "F03", domain: "flat", bucketId: "B3", triadId: "T1", structurality: 0.04, confusable: false,
+      title: "任意词对 · tarn ↔ 冰斗湖",
+      prompt: "【扁平域 · W1 闭合 2-单纯形 T1】生词 `tarn` 对应的词义是？（跨桶三元组 T1: krev-zolu-tarn）",
+      options: [
+        { txt: "冰斗湖（Mountain Tarn）", ok: true },
+        { txt: "悬索桥（Suspension Bridge）", ok: false },
+        { txt: "风向标（Weathervane）", ok: false },
+      ],
+      explain: "闭合 2-单纯形在 ρ=0.50 最坏相关失效下仍稳守 +6.25pp 成对可达性下界。",
+    },
+    {
+      id: "F04", domain: "flat", bucketId: "B1", triadId: "T2", structurality: 0.04, confusable: false,
+      title: "任意编号 · 1789 ↔ 巴士底日",
+      prompt: "【扁平域 · W1 闭合 2-单纯形 T2】历史年份 `1789` 对应的独立任意事件是？（跨桶三元组 T2）",
+      options: [
+        { txt: "攻占巴士底狱 / 法国大革命爆发", ok: true },
+        { txt: "威斯特伐利亚和约签署", ok: false },
+        { txt: "维也纳会议闭幕", ok: false },
+      ],
+      explain: "非易混任意年份通过 W1 三角轮换线索方向巩固，杜绝 0-桥 Trial 1 盲猜。",
+    },
+    {
+      id: "F05", domain: "flat", bucketId: "B2", triadId: "T2", structurality: 0.04, confusable: false,
+      title: "任意常数 · 6.626e-34 ↔ 普朗克常数",
+      prompt: "【扁平域 · W1 闭合 2-单纯形 T2】数值 `6.626 × 10⁻³⁴ J·s` 对应的物理常数是？",
+      options: [
+        { txt: "普朗克常数 h", ok: true },
+        { txt: "玻尔兹曼常数 k_B", ok: false },
+        { txt: "阿伏伽德罗常数 N_A", ok: false },
+      ],
+      explain: "W1 锻造税 +10s 仅在首次闭合三元组时一次性计入等时预算。",
+    },
+    {
+      id: "F06", domain: "flat", bucketId: "B3", triadId: "T2", structurality: 0.04, confusable: false,
+      title: "任意代号 · CYP3A4 ↔ 葡萄柚汁抑制",
+      prompt: "【扁平域 · W1 闭合 2-单纯形 T2】葡萄柚汁呋喃香豆素主要不可逆抑制哪一肠道代谢酶？",
+      options: [
+        { txt: "CYP3A4", ok: true },
+        { txt: "CYP2D6", ok: false },
+        { txt: "CYP1A2", ok: false },
+      ],
+      explain: "T2 跨桶非易混三元组完成闭合后，每次轮换提取同步巩固两条关联边。",
+    },
+    {
+      id: "F07", domain: "flat", bucketId: "B_CONF", triadId: null, structurality: 0.04, confusable: true,
+      title: "高易混词对 · 奎尼丁 (Quinidine)",
+      prompt: "【扁平域 · W3 NMPH 中度共激活排斥 (a_j=0.45, b=0.80)】高易混项「奎尼丁」的独立信念框架（心律失常通道）是？（严禁与奎宁同屏并排！）",
+      options: [
+        { txt: "IA 类钠通道阻滞剂（抗心律失常）", ok: true },
+        { txt: "纯抗疟原虫血内裂殖体药（不作抗心律失常）", ok: false },
+        { txt: "第三代头孢菌素类抗生素", ok: false },
+      ],
+      explain: "W3 间隔竞争保持 a_j=0.45 ∈ [0.30, 0.60] + 正交内部信念框架，驱动海马 CA3/DG 排斥分化。",
+    },
+    {
+      id: "F08", domain: "flat", bucketId: "B_CONF", triadId: null, structurality: 0.04, confusable: true,
+      title: "高易混词对 · 奎宁 (Quinine)",
+      prompt: "【扁平域 · W3 NMPH 中度共激活排斥 (a_j=0.45, b=0.80)】高易混项「奎宁」的独立信念框架（热带传染病）是？",
+      options: [
+        { txt: "抗氯喹恶性疟原虫治疗药（金鸡纳碱）", ok: true },
+        { txt: "一线 IA 类室性心律失常维持药", ok: false },
+        { txt: "强效质子泵抑制剂", ok: false },
+      ],
+      explain: "与奎尼丁滞后间隔施测而非同屏对比（杜绝 a_j>0.70 融合陷阱），压低混淆误信。",
+    },
+    {
+      id: "F09", domain: "flat", bucketId: "B_CONF", triadId: null, structurality: 0.04, confusable: true,
+      title: "高易混药名 · 肼屈嗪 (Hydralazine)",
+      prompt: "【扁平域 · W3 NMPH 中度共激活排斥】高易混项「肼屈嗪（Hydralazine）」的独立信念框架是？（区分于羟嗪 Hydroxyzine）",
+      options: [
+        { txt: "直接扩张小动脉降压药（可致药物性狼疮）", ok: true },
+        { txt: "第一代 H₁ 抗组胺镇静抗焦虑药", ok: false },
+        { txt: "选择性 5-HT 再摄取抑制剂", ok: false },
+      ],
+      explain: "通过正交临床场景信念框架实现模式分离，并受扁平域 active_deck_cap=6 波次护栏保护。",
+    },
+  ];
+
+  class Xiaoyang30Kernel {
+    constructor() {
+      this.version = "xiaoyang-3.0-sprint5";
+      this.flatActiveDeckCap = 6; // Proportional to 135/180 (75%) in flat domain ONLY; structured domain = unrestricted
+      this.prodCapRatio = 0.22;   // W4a strict <= 22% (< 25% redline)
+      this.flatBlockK = 6;        // K=6 orthogonal-block amortized 18s rest
+      this.resetState(false);
+      this.loadFromStorage();
+    }
+
+    makeInitialCardState(card) {
+      return {
+        id: card.id,
+        domain: card.domain,
+        introduced: false,
+        s_fast: 0.45,     // Fast episodic/hippocampal stability (days)
+        s_slow: 2.0,      // Slow cortical/schema stability (days)
+        w_slow: 0.08,     // Slow-system consolidation weight in [0, 1]
+        difficulty: 5.0,  // [1, 10]
+        reps: 0,
+        lapses: 0,
+        cmtf_drills: 0,
+        pser_drills: 0,
+        asp_drills: 0,
+        simplex_drills: 0,
+        nmph_drills: 0,
+        due_day: 0,
+        last_review_day: -1,
+        reviewed_today: 0,
+        ema_rt_ms: 0,
+        last_rt_ms: 0,
+        last_mode: "UNSEEN",
+      };
+    }
+
+    resetState(clearStorage = true) {
+      this.simDay = 1;
+      this.domainFilter = "mix"; // "mix" | "structured" | "flat"
+      this.structEma = 0.78;
+      this.gateStructured = true; // Schmitt trigger: enter >=0.48, exit <=0.40
+      this.dailyActions = 0;
+      this.dailyProdActions = 0;
+      this.flatBlockCounter = 0;
+      this.forgedTriads = {};
+      this.rtHistoryMs = [];
+      this.consecutiveErrors = 0;
+      this.fatigueDownshift = false;
+      this.cardStates = {};
+      INITIAL_DECK.forEach((c) => {
+        this.cardStates[c.id] = this.makeInitialCardState(c);
+      });
+      this.reviewLogs = [];
+      if (clearStorage) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      }
+    }
+
+    // Schmitt-trigger hysteresis StructuralityGate (alpha=0.35, hi=0.48, lo=0.40)
+    updateStructuralityGate(obsS) {
+      this.structEma = 0.35 * obsS + 0.65 * this.structEma;
+      if (!this.gateStructured && this.structEma >= 0.48) this.gateStructured = true;
+      else if (this.gateStructured && this.structEma <= 0.40) this.gateStructured = false;
+      return this.gateStructured;
+    }
+
+    // Dual-timescale retrievability R_hat(t)
+    rHat(st, dayNow = this.simDay) {
+      if (!st.introduced) return 0.0;
+      const dt = Math.max(0.05, dayNow - st.last_review_day);
+      const rFast = Math.exp(-dt / Math.max(0.2, st.s_fast));
+      const rSlow = Math.exp(-dt / Math.max(0.8, st.s_slow));
+      return (1 - st.w_slow) * rFast + st.w_slow * rSlow;
+    }
+
+    // Projected Day-90 retention horizon (mirrors _horizon_r_hat in run_experiments_v3.py)
+    horizonRHat(st) {
+      if (!st.introduced) return 0.0;
+      const dt90 = 90.0;
+      const rFast = Math.exp(-dt90 / Math.max(0.2, st.s_fast));
+      const rSlow = Math.exp(-dt90 / Math.max(0.8, st.s_slow));
+      return (1 - st.w_slow) * rFast + st.w_slow * rSlow;
+    }
+
+    getMedianRtMs() {
+      if (this.rtHistoryMs.length === 0) return 4500;
+      const arr = [...this.rtHistoryMs].sort((a, b) => a - b);
+      const mid = Math.floor(arr.length / 2);
+      return arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+    }
+
+    getFlatIntroducedCount() {
+      return INITIAL_DECK.filter((c) => c.domain === "flat" && this.cardStates[c.id].introduced).length;
+    }
+
+    shouldSelectiveProduce() {
+      const projected = (this.dailyProdActions + 1) / Math.max(1, this.dailyActions + 1);
+      return projected <= this.prodCapRatio;
+    }
+
+    // Dynamic next-card scheduler (faithful dual-engine routing + domain-isolated active_deck_cap)
+    selectNextAction() {
+      const candidates = INITIAL_DECK.filter((c) =>
+        this.domainFilter === "mix" ? true : c.domain === this.domainFilter
+      );
+      if (candidates.length === 0) return null;
+
+      const flatIntro = this.getFlatIntroducedCount();
+      const due = [];
+      const unseenAllowed = [];
+      const reviewPool = [];
+
+      for (const card of candidates) {
+        const st = this.cardStates[card.id];
+        if (!st.introduced) {
+          // Domain-isolated active_deck_cap: ONLY enforced in flat domain (structured = unrestricted)
+          if (card.domain === "flat" && flatIntro >= this.flatActiveDeckCap && this.simDay < 10) {
+            continue;
+          }
+          unseenAllowed.push(card);
+        } else {
+          if (st.due_day <= this.simDay && st.reviewed_today === 0) due.push(card);
+          reviewPool.push(card);
+        }
+      }
+
+      let picked = null;
+      if (due.length > 0) {
+        due.sort((a, b) => {
+          const sa = this.cardStates[a.id], sb = this.cardStates[b.id];
+          return this.horizonRHat(sa) - this.horizonRHat(sb) || this.rHat(sa) - this.rHat(sb);
+        });
+        picked = due[0];
+      } else if (unseenAllowed.length > 0) {
+        picked = unseenAllowed[0];
+      } else if (reviewPool.length > 0) {
+        reviewPool.sort((a, b) => {
+          const sa = this.cardStates[a.id], sb = this.cardStates[b.id];
+          return sa.reviewed_today - sb.reviewed_today || this.horizonRHat(sa) - this.horizonRHat(sb);
+        });
+        picked = reviewPool[0];
+      } else {
+        picked = candidates[0];
+      }
+
+      const st = this.cardStates[picked.id];
+      const isStruct = picked.domain === "structured";
+      this.updateStructuralityGate(picked.structurality);
+
+      let mode = "FLASHCARD_SCAFFOLD";
+      let billedSec = 10;
+      let restSec = 0;
+      let selectiveProd = false;
+      let forgeTax = 0;
+
+      if (isStruct) {
+        // High-schema structured domain: CMTF -> PSER -> ASP-Gated (zero W4b, no active_deck_cap)
+        if (!st.introduced) {
+          mode = "STRUCT_INIT_ANCHOR";
+          billedSec = 12;
+        } else if (!this.fatigueDownshift && st.asp_drills < 2 && st.cmtf_drills >= 1 && st.reps >= 2 && (this.simDay - st.last_review_day >= 1 || st.s_slow >= 3.0)) {
+          mode = "ASP_GATED";
+          billedSec = 24; // includes +8s mandatory truth-anchor closing
+        } else if (st.cmtf_drills < 3) {
+          mode = "CMTF_FOLD";
+          billedSec = 22;
+        } else {
+          mode = this.fatigueDownshift ? "PSER_SCAFFOLD" : "PSER_ERASURE";
+          billedSec = 20;
+        }
+      } else {
+        // Flat arbitrary facts domain: W2 Errorless Scaffold (Trial 1) -> W1 2-Simplex / W3 NMPH + W4a (<=22%) + K=6 18s rest
+        selectiveProd = this.shouldSelectiveProduce();
+        const prodTax = selectiveProd ? 1.5 : 0;
+        if ((this.flatBlockCounter + 1) % this.flatBlockK === 0) restSec = 18;
+        if (!st.introduced) {
+          mode = "W2_ERRORLESS_SCAFFOLD"; // TRAP-S2-01: no blind guessing on 0-bridge Trial 1
+          billedSec = Math.round(10 + prodTax);
+        } else if (picked.confusable || !picked.triadId) {
+          mode = "W3_PT_SGMR_NMPH"; // a_j=0.45 moderate co-activation + belief frame b=0.80
+          billedSec = Math.round(18 + prodTax);
+        } else {
+          mode = "W1_SH_TF_SIMPLEX"; // rho_corr=0.35 closed 2-simplex
+          if (!this.forgedTriads[picked.triadId]) forgeTax = 10;
+          billedSec = Math.round(16 + forgeTax + prodTax);
+        }
+      }
+
+      return { card: picked, state: st, mode, billedSec, restSec, selectiveProd, forgeTax };
+    }
+
+    // Update dual-timescale memory state using response correctness + real-time RT fluency
+    recordResponse(action, correct, rtMs) {
+      const { card, mode, billedSec, restSec, selectiveProd } = action;
+      const st = this.cardStates[card.id];
+      const clampedRt = Math.max(400, Math.min(60000, Math.round(rtMs)));
+      const medRt = this.getMedianRtMs();
+      const rtFluency = Math.max(0.55, Math.min(1.45, medRt / clampedRt));
+
+      this.rtHistoryMs.push(clampedRt);
+      if (this.rtHistoryMs.length > 40) this.rtHistoryMs.shift();
+      st.last_rt_ms = clampedRt;
+      st.ema_rt_ms = st.ema_rt_ms === 0 ? clampedRt : Math.round(0.35 * clampedRt + 0.65 * st.ema_rt_ms);
+
+      // Fatigue auto-downshift guard: RT > 1.38 * median OR >= 3 consecutive errors
+      if (correct) this.consecutiveErrors = 0;
+      else this.consecutiveErrors += 1;
+      const rtSpike = this.rtHistoryMs.length >= 4 && clampedRt > 1.38 * medRt;
+      this.fatigueDownshift = rtSpike || this.consecutiveErrors >= 3;
+
+      const rBefore = st.introduced ? this.rHat(st, this.simDay) : 0.30;
+      const spacingEffort = 1.0 + 0.55 * (1.0 - rBefore); // Desirable difficulty bonus
+
+      // Mode consolidation multipliers (zero-oracle, aligned with Xiaoyang-3.0 mechanisms)
+      let slowTransfer = 0.14;
+      let slowGrowth = 1.55;
+      if (mode === "CMTF_FOLD") { st.cmtf_drills += 1; slowTransfer = 0.22; slowGrowth = 1.85; }
+      else if (mode === "PSER_ERASURE" || mode === "PSER_SCAFFOLD") { st.pser_drills += 1; slowTransfer = 0.20; slowGrowth = 1.80; }
+      else if (mode === "ASP_GATED") { st.asp_drills += 1; slowTransfer = 0.21; slowGrowth = 1.82; }
+      else if (mode === "W1_SH_TF_SIMPLEX") {
+        st.simplex_drills += 1;
+        if (card.triadId) this.forgedTriads[card.triadId] = true;
+        // Correlated-failure discounted synergy (rho_corr=0.35 -> 1 - 0.35 = 0.65 factor)
+        slowTransfer = 0.18 * (1 - 0.35 * 0.4);
+        slowGrowth = 1.68;
+      } else if (mode === "W3_PT_SGMR_NMPH") {
+        st.nmph_drills += 1;
+        slowTransfer = 0.17;
+        slowGrowth = 1.64;
+      }
+      if (selectiveProd) {
+        slowGrowth += 0.08;
+        this.dailyProdActions += 1;
+      }
+
+      st.introduced = true;
+      st.reps += 1;
+      st.reviewed_today += 1;
+      st.last_review_day = this.simDay;
+      st.last_mode = mode;
+
+      if (correct) {
+        st.s_fast = Math.min(45, +(st.s_fast * (1.45 + 0.35 * rtFluency) * spacingEffort).toFixed(2));
+        st.s_slow = Math.min(365, +(st.s_slow * (1.0 + (slowGrowth - 1.0) * (0.7 + 0.3 * rtFluency) * spacingEffort)).toFixed(2));
+        st.w_slow = Math.min(0.92, +(st.w_slow + slowTransfer * (1 - st.w_slow) * (0.75 + 0.25 * rtFluency)).toFixed(3));
+        st.difficulty = Math.max(1.0, +(st.difficulty - 0.25 * rtFluency).toFixed(2));
+      } else {
+        st.lapses += 1;
+        st.s_fast = Math.max(0.35, +(st.s_fast * 0.48).toFixed(2));
+        st.s_slow = Math.max(1.2, +(st.s_slow * 0.78).toFixed(2));
+        st.w_slow = Math.max(0.05, +(st.w_slow * 0.85).toFixed(3));
+        st.difficulty = Math.min(10.0, +(st.difficulty + 0.65).toFixed(2));
+      }
+
+      // Compute next optimal interval targeting R*=0.76
+      const effS = (1 - st.w_slow) * st.s_fast + st.w_slow * st.s_slow;
+      const nextInterval = correct ? Math.max(1, Math.min(90, Math.round(-effS * Math.log(0.76)))) : 1;
+      st.due_day = this.simDay + nextInterval;
+
+      this.dailyActions += 1;
+      if (card.domain === "flat") this.flatBlockCounter += 1;
+
+      const logEntry = {
+        ts: new Date().toISOString(),
+        sim_day: this.simDay,
+        card_id: card.id,
+        domain: card.domain,
+        mode,
+        correct,
+        rt_ms: clampedRt,
+        rt_fluency: +rtFluency.toFixed(3),
+        s_fast: st.s_fast,
+        s_slow: st.s_slow,
+        w_slow: st.w_slow,
+        r_d90: +this.horizonRHat(st).toFixed(4),
+        next_due_day: st.due_day,
+        billed_sec: billedSec,
+        rest_sec: restSec,
+        selective_production: selectiveProd,
+      };
+      this.reviewLogs.push(logEntry);
+      this.saveToStorage();
+      return logEntry;
+    }
+
+    advanceDay() {
+      this.simDay += 1;
+      this.dailyActions = 0;
+      this.dailyProdActions = 0;
+      this.flatBlockCounter = 0;
+      this.consecutiveErrors = 0;
+      this.fatigueDownshift = false;
+      Object.values(this.cardStates).forEach((st) => { st.reviewed_today = 0; });
+      this.saveToStorage();
+    }
+
+    exportJSON() {
+      return JSON.stringify({
+        schema_version: this.version,
+        exported_at: new Date().toISOString(),
+        sim_day: this.simDay,
+        domain_filter: this.domainFilter,
+        struct_ema: this.structEma,
+        gate_structured: this.gateStructured,
+        flat_active_deck_cap: this.flatActiveDeckCap,
+        forged_triads: this.forgedTriads,
+        rt_history_ms: this.rtHistoryMs,
+        card_states: this.cardStates,
+        review_logs: this.reviewLogs,
+      }, null, 2);
+    }
+
+    importJSON(rawText) {
+      const parsed = JSON.parse(rawText);
+      if (!parsed || typeof parsed !== "object" || !parsed.card_states || !Array.isArray(parsed.review_logs)) {
+        throw new Error("JSON 缺少必需字段 card_states 或 review_logs");
+      }
+      this.simDay = Number(parsed.sim_day) || 1;
+      this.domainFilter = ["mix", "structured", "flat"].includes(parsed.domain_filter) ? parsed.domain_filter : "mix";
+      this.structEma = Number.isFinite(parsed.struct_ema) ? parsed.struct_ema : 0.78;
+      this.gateStructured = typeof parsed.gate_structured === "boolean" ? parsed.gate_structured : true;
+      this.forgedTriads = parsed.forged_triads && typeof parsed.forged_triads === "object" ? parsed.forged_triads : {};
+      this.rtHistoryMs = Array.isArray(parsed.rt_history_ms) ? parsed.rt_history_ms.slice(-40) : [];
+      INITIAL_DECK.forEach((c) => {
+        const incoming = parsed.card_states[c.id];
+        this.cardStates[c.id] = incoming ? { ...this.makeInitialCardState(c), ...incoming } : this.makeInitialCardState(c);
+      });
+      this.reviewLogs = parsed.review_logs.slice(-500);
+      this.saveToStorage();
+    }
+
+    saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, this.exportJSON());
+      } catch (_) {}
+    }
+
+    loadFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) this.importJSON(saved);
+      } catch (_) {}
+    }
+  }
+
+  const kernel = new Xiaoyang30Kernel();
+  let currentAction = null;
+  let cardPresentedAt = 0;
+  let rtTickTimer = null;
+  let cardAnswered = false;
+
+  function renderDeckTable() {
+    const tbody = $("engDeckTbody");
+    tbody.innerHTML = "";
+    const list = INITIAL_DECK.filter((c) =>
+      kernel.domainFilter === "mix" ? true : c.domain === kernel.domainFilter
+    );
+    list.forEach((c) => {
+      const st = kernel.cardStates[c.id];
+      const tr = document.createElement("tr");
+      if (currentAction && currentAction.card.id === c.id) tr.className = "active-row";
+      const d90 = st.introduced ? `${(kernel.horizonRHat(st) * 100).toFixed(1)}%` : "—";
+      const dueTxt = st.introduced ? `D${st.due_day}` : "NEW";
+      tr.innerHTML = `
+        <td><b>${c.id}</b></td>
+        <td><span class="badge-mini ${c.domain === "structured" ? "badge-struct" : "badge-flat"}">${c.domain === "structured" ? "结构" : "扁平"}</span></td>
+        <td>${st.last_mode.replace(/_/g, " ").slice(0, 14)}</td>
+        <td>${st.s_fast.toFixed(1)}/${st.s_slow.toFixed(1)}</td>
+        <td>${d90}</td>
+        <td>${dueTxt}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+    $("engDeckSummary").textContent = `${kernel.reviewLogs.length} 条日志 | 扁平活跃 ${kernel.getFlatIntroducedCount()}/${kernel.flatActiveDeckCap}`;
+  }
+
+  function updateEngineHeader() {
+    $("engDayPill").textContent = `模拟第 ${kernel.simDay} 天`;
+    $("engRoutePill").textContent = kernel.gateStructured
+      ? `当前路由：STRUCTURED (S=${kernel.structEma.toFixed(2)}) → CMTF/PSER/ASP`
+      : `当前路由：FLAT (S=${kernel.structEma.toFixed(2)}) → W1 2-Simplex / W3 NMPH`;
+    $("engCapPill").textContent = `扁平域 active_deck_cap：${kernel.getFlatIntroducedCount()} / ${kernel.flatActiveDeckCap}（结构域无上限）`;
+    const med = kernel.rtHistoryMs.length ? `${(kernel.getMedianRtMs() / 1000).toFixed(2)}s` : "—";
+    $("engFatiguePill").textContent = kernel.fatigueDownshift
+      ? `疲劳守卫：已触发降档 (RT 中位数 ${med})`
+      : `疲劳守卫：正常 (RT 中位数 ${med})`;
+    $("engFatiguePill").className = kernel.fatigueDownshift ? "pill amber" : "pill green";
+    [$("engDomainMix"), $("engDomainStruct"), $("engDomainFlat")].forEach((b) => b.classList.remove("active-seg"));
+    if (kernel.domainFilter === "mix") $("engDomainMix").classList.add("active-seg");
+    else if (kernel.domainFilter === "structured") $("engDomainStruct").classList.add("active-seg");
+    else $("engDomainFlat").classList.add("active-seg");
+  }
+
+  function presentNextEngineCard() {
+    clearInterval(rtTickTimer);
+    currentAction = kernel.selectNextAction();
+    cardAnswered = false;
+    $("engNextCardBtn").disabled = true;
+    $("engCardFeedback").innerHTML = "";
+    updateEngineHeader();
+
+    if (!currentAction) {
+      $("engCardPrompt").textContent = "当前域暂无待排期卡片。";
+      return;
+    }
+
+    const { card, state: st, mode, selectiveProd, forgeTax, restSec } = currentAction;
+    state.structurality = card.structurality;
+    state.currentMode = mode;
+    updateTelemetry();
+
+    const isAsp = mode === "ASP_GATED" && card.aspPrompt;
+    const promptTxt = isAsp ? card.aspPrompt : card.prompt;
+    const opts = isAsp ? card.aspOptions : card.options;
+
+    $("engCardMeta").textContent = `${card.id} · ${card.title} (reps=${st.reps}, lapses=${st.lapses})`;
+    $("engModeBadge").textContent = mode + (selectiveProd ? " + W4a" : "") + (forgeTax > 0 ? " (+10s锻造)" : "");
+    $("engCardContext").textContent =
+      card.domain === "structured"
+        ? `高结构域 (S=${card.structurality.toFixed(2)}) · 域隔离规则：不施加 active_deck_cap · 路由至 ${mode}`
+        : `零图式扁平域 (S=${card.structurality.toFixed(2)}) · 0s 空间税 · W4b 已 REJECT 剥离 · ${restSec > 0 ? "本题后触发 K=6 共享 18s 静息" : "常规排期"}`;
+    $("engCardPrompt").textContent = promptTxt;
+    $("engCardStateLine").textContent =
+      `双时间尺度状态：s_fast=${st.s_fast.toFixed(2)}d | s_slow=${st.s_slow.toFixed(2)}d | w_slow=${st.w_slow.toFixed(2)} | D90预测=${(kernel.horizonRHat(st) * 100).toFixed(1)}%`;
+
+    const cBox = $("engCardChoices");
+    cBox.innerHTML = "";
+    cardPresentedAt = performance.now();
+    $("engRtLive").textContent = "⏱ RT: 0.0s";
+    rtTickTimer = setInterval(() => {
+      if (cardAnswered) return;
+      const elapsed = (performance.now() - cardPresentedAt) / 1000;
+      $("engRtLive").textContent = `⏱ RT: ${elapsed.toFixed(1)}s`;
+    }, 100);
+
+    opts.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.className = "choice-card";
+      btn.textContent = opt.txt;
+      btn.addEventListener("click", () => {
+        if (cardAnswered) return;
+        cardAnswered = true;
+        clearInterval(rtTickTimer);
+        const rtMs = performance.now() - cardPresentedAt;
+        btn.classList.add(opt.ok ? "correct" : "wrong");
+        const entry = kernel.recordResponse(currentAction, opt.ok, rtMs);
+        billTime(currentAction.billedSec, currentAction.restSec, mode);
+        $("telRtFluency").textContent = `${(entry.rt_ms / 1000).toFixed(2)}s (f=${entry.rt_fluency.toFixed(2)})`;
+        $("engRtLive").textContent = `⏱ RT: ${(entry.rt_ms / 1000).toFixed(2)}s (流畅度 ${entry.rt_fluency.toFixed(2)})`;
+        $("engCardFeedback").innerHTML = `
+          <div class="banner ${opt.ok ? "ok" : "warn"}" style="margin:0;">
+            <span><b>${opt.ok ? "✓ 记忆轨迹已强化" : "✗ 触发纠错再巩固"}</b>（RT=${(entry.rt_ms / 1000).toFixed(2)}s，下次复习：第 ${entry.next_due_day} 天，D90预测 ${(entry.r_d90 * 100).toFixed(1)}%）— ${card.explain}</span>
+          </div>
+        `;
+        $("engCardStateLine").textContent =
+          `更新后状态：s_fast=${entry.s_fast.toFixed(2)}d | s_slow=${entry.s_slow.toFixed(2)}d | w_slow=${entry.w_slow.toFixed(2)} | D90预测=${(entry.r_d90 * 100).toFixed(1)}%`;
+        $("engNextCardBtn").disabled = false;
+        $("engPersistStatus").textContent = `已自动持久化至 localStorage（共 ${kernel.reviewLogs.length} 条日志）`;
+        logEvent(`内核调度 ${card.id} [${mode}] ${opt.ok ? "PASS" : "FAIL"} RT=${entry.rt_ms}ms → D${entry.next_due_day}`, opt.ok ? "good" : "warn");
+        updateEngineHeader();
+        renderDeckTable();
+      });
+      cBox.appendChild(btn);
+    });
+
+    renderDeckTable();
+  }
+
+  $("engNextCardBtn").addEventListener("click", presentNextEngineCard);
+  $("engDomainMix").addEventListener("click", () => { kernel.domainFilter = "mix"; kernel.saveToStorage(); presentNextEngineCard(); });
+  $("engDomainStruct").addEventListener("click", () => { kernel.domainFilter = "structured"; kernel.saveToStorage(); presentNextEngineCard(); });
+  $("engDomainFlat").addEventListener("click", () => { kernel.domainFilter = "flat"; kernel.saveToStorage(); presentNextEngineCard(); });
+  $("engNextDayBtn").addEventListener("click", () => {
+    kernel.advanceDay();
+    logEvent(`模拟时间推进至第 ${kernel.simDay} 天，到期卡片重新进入排期队列`, "good");
+    presentNextEngineCard();
+  });
+
+  $("engExportBtn").addEventListener("click", () => {
+    const blob = new Blob([kernel.exportJSON()], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `xiaoyang_v3_review_log_day${kernel.simDay}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    $("engPersistStatus").textContent = `已导出 JSON 日志（${kernel.reviewLogs.length} 条记录）`;
+    logEvent(`导出复习日志 JSON（${kernel.reviewLogs.length} 条）`, "good");
+  });
+
+  $("engImportBtn").addEventListener("click", () => $("engImportFile").click());
+  $("engImportFile").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        kernel.importJSON(String(reader.result || ""));
+        $("engPersistStatus").textContent = `✓ 成功导入 JSON（恢复 ${kernel.reviewLogs.length} 条日志，第 ${kernel.simDay} 天）`;
+        logEvent(`成功导入复习日志 JSON（${kernel.reviewLogs.length} 条）`, "good");
+        presentNextEngineCard();
+      } catch (err) {
+        $("engPersistStatus").textContent = `✗ 导入失败：${err.message}`;
+        logEvent(`JSON 导入校验失败：${err.message}`, "warn");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file, "utf-8");
+  });
+
+  $("engResetBtn").addEventListener("click", () => {
+    kernel.resetState(true);
+    $("telRtFluency").textContent = "—";
+    $("engPersistStatus").textContent = "内核与 localStorage 已重置为初始状态";
+    logEvent("Xiaoyang-3.0 调度内核与 localStorage 已重置", "warn");
+    presentNextEngineCard();
+  });
+
+  window.__xyEngineRender = () => {
+    updateEngineHeader();
+    renderDeckTable();
+  };
+
   // ==================== BOOT ====================
   drawCMTF();
   renderPSER();
@@ -1545,8 +2372,9 @@
   updateRho();
   updateNmph();
   updatePtag();
+  presentNextEngineCard();
   updateTelemetry();
-  logEvent("Xiaoyang-3.0 交互原型就绪（0 外部依赖 / 0 伪科学）", "good");
+  logEvent("Xiaoyang-3.0 双引擎内核就绪（0 外部依赖 / W4b 已剥离 / localStorage 已启用）", "good");
 })();
 </script>
 </body>
