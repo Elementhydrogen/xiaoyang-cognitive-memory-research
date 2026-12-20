@@ -98,6 +98,27 @@
   .badge-mini { padding: 1px 6px; border-radius: 999px; font-size: 10px; border: 1px solid var(--border); }
   .badge-struct { color: var(--cyan); border-color: rgba(56,189,248,0.45); }
   .badge-flat { color: var(--violet); border-color: rgba(167,139,250,0.45); }
+  /* v4.1 Calibration & Retention Analytics Panel */
+  .analytics-panel {
+    margin-top: 14px; border-radius: 14px; border: 1px solid var(--border);
+    background: rgba(8, 13, 25, 0.82); padding: 14px;
+  }
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0 12px;
+  }
+  @media (max-width: 820px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+  .stat-tile {
+    padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(15, 23, 42, 0.78); font-family: var(--font-mono);
+  }
+  .stat-tile .lbl { font-size: 10.5px; color: var(--muted); display: block; }
+  .stat-tile .val { font-size: 14px; font-weight: 700; color: var(--cyan); }
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 820px) { .charts-grid { grid-template-columns: 1fr; } }
+  .chart-box {
+    border-radius: 12px; border: 1px solid var(--border); background: #050912; padding: 10px;
+  }
+  .chart-box svg { width: 100%; height: 195px; display: block; }
   .tab-btn:hover { border-color: var(--border-hi); transform: translateY(-1px); }
   .tab-btn.active {
     border-color: var(--cyan);
@@ -306,9 +327,9 @@
   <section>
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="engine">
-        <span class="tag tag-s">Kernel · Xiaoyang-3.0</span>
+        <span class="tag tag-s">Kernel · v4.1</span>
         <span class="title">实时双引擎学习应用</span>
-        <span class="desc">双时间尺度更新 + RT 流畅度 + 动态排期 + 持久化</span>
+        <span class="desc">EB+Platt 校准 + CSV/TSV 导入 + 留存分析</span>
       </button>
       <button class="tab-btn" data-tab="cmtf">
         <span class="tag tag-s">P4 · S-Tier 8.55</span>
@@ -332,12 +353,12 @@
       </button>
     </nav>
 
-    <!-- ===================== MODULE 0: LIVE XIAOYANG-3.0 LEARNING ENGINE ===================== -->
+    <!-- ===================== MODULE 0: LIVE XIAOYANG-3.0 (v4.1) LEARNING ENGINE ===================== -->
     <div class="panel active" id="panel-engine">
       <div class="panel-head">
         <div>
-          <h2>Xiaoyang-3.0 内置双引擎实时学习内核（Single-File Offline App）</h2>
-          <p>忠实移植 <code>Xiaoyang-3.0</code> 域路由与双时间尺度记忆状态机：高结构域路由至 <b>CMTF / PSER / ASP-Gated</b>（无活跃卡上限限制），扁平任意事实域路由至 <b>2-单纯形 (W1) + NMPH 信念排斥 (W3) + W4a (≤22%) + 域隔离 active_deck_cap</b>（已永久剥离 <code>W4b</code> 庞加莱双曲视口）。每次作答实时追踪反应时（RT Fluency）、动态排定下一张复习卡并自动持久化至 <code>localStorage</code>。</p>
+          <h2>Xiaoyang-3.0 内置双引擎实时学习内核（v4.1 · Single-File Offline App）</h2>
+          <p>忠实移植 <code>Xiaoyang-3.0</code> 域路由与双时间尺度记忆状态机，并嵌入 <b>v4.1 经验贝叶斯收缩（小样本岭门控）+ 因果在线 Platt 失误校准预测器</b>：高结构域走 <b>CMTF / PSER / ASP-Gated</b>（无活跃卡上限），扁平任意事实域走 <b>2-单纯形 (W1) + NMPH (W3) + W4a (≤22%) + 域隔离 active_deck_cap</b>（已永久剥离 <code>W4b</code>）。支持离线 <b>CSV/TSV 自定义词表导入</b>、RT 流畅度追踪、<code>localStorage</code> 持久化与实时校准/留存曲线分析。</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn active-seg" id="engDomainMix">混合双域</button>
@@ -353,6 +374,9 @@
         <span class="pill amber" id="engCapPill">扁平域 active_deck_cap：0 / 6（结构域无上限）</span>
         <span class="pill" id="engFatiguePill">疲劳守卫：正常 (RT 中位数 —)</span>
         <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn emerald" id="engCsvImportBtn">📥 导入 CSV/TSV 词表</button>
+          <input type="file" id="engCsvFile" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" style="display:none;" />
+          <button class="btn" id="engCsvTemplateBtn">📄 下载 CSV 模板</button>
           <button class="btn" id="engExportBtn">⬇ 导出日志 JSON</button>
           <button class="btn" id="engImportBtn">⬆ 导入日志 JSON</button>
           <input type="file" id="engImportFile" accept=".json,application/json" style="display:none;" />
@@ -365,6 +389,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="pill cyan" id="engCardMeta">等待调度…</span>
             <span class="pill amber" id="engModeBadge">MODE</span>
+            <span class="pill green" id="engCalibPill">P_cal=— (±—)</span>
             <span class="pill" id="engRtLive">⏱ RT: 0.0s</span>
           </div>
           <div class="stage-sub" id="engCardContext">域上下文与路由机制说明</div>
@@ -398,7 +423,32 @@
             </table>
           </div>
           <div style="font-size:11.5px;color:var(--muted);padding-top:6px;border-top:1px solid var(--border);" id="engPersistStatus">
-            localStorage 自动持久化已就绪 · 刷新页面自动恢复状态
+            localStorage 自动持久化已就绪 · 支持自定义 CSV/TSV 离线题库导入
+          </div>
+        </div>
+      </div>
+
+      <!-- v4.1 Calibration & Retention Analytics Panel -->
+      <div class="analytics-panel" id="engAnalyticsPanel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:13.5px;font-weight:700;color:var(--cyan);">📈 v4.1 经验贝叶斯 + Platt 校准与双时间尺度留存分析</span>
+          <span class="small-note" id="engAnalyticsHint">严格因果预测（仅使用作答前特征，零未来泄露）</span>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-tile"><span class="lbl">Brier Score ↓</span><span class="val" id="anBrier">—</span></div>
+          <div class="stat-tile"><span class="lbl">LogLoss ↓</span><span class="val" id="anLogLoss">—</span></div>
+          <div class="stat-tile"><span class="lbl">ECE (5-bin) ↓</span><span class="val" id="anEce">—</span></div>
+          <div class="stat-tile"><span class="lbl">RMSE (bins) ↓</span><span class="val" id="anRmseBins">—</span></div>
+          <div class="stat-tile"><span class="lbl">Platt (a,b) / EB w</span><span class="val" id="anPlatt">—</span></div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-box">
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">分箱校准可靠性曲线（Predicted P_cal vs Observed Recall）</div>
+            <svg id="engCalibSvg" viewBox="0 0 420 195" aria-label="分箱校准曲线"></svg>
+          </div>
+          <div class="chart-box">
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">当前卡片 90 天双时间尺度留存衰减曲线（Dual-Timescale vs Fast-Only）</div>
+            <svg id="engDecaySvg" viewBox="0 0 420 195" aria-label="双时间尺度留存曲线"></svg>
           </div>
         </div>
       </div>
@@ -1842,7 +1892,7 @@
 
   class Xiaoyang30Kernel {
     constructor() {
-      this.version = "xiaoyang-3.0-sprint5";
+      this.version = "xiaoyang-3.0-v4.1-sprint6";
       this.flatActiveDeckCap = 6; // Proportional to 135/180 (75%) in flat domain ONLY; structured domain = unrestricted
       this.prodCapRatio = 0.22;   // W4a strict <= 22% (< 25% redline)
       this.flatBlockK = 6;        // K=6 orthogonal-block amortized 18s rest
@@ -1887,14 +1937,247 @@
       this.rtHistoryMs = [];
       this.consecutiveErrors = 0;
       this.fatigueDownshift = false;
+      // v4.1 Empirical Bayes + Causal Online Platt Calibration state
+      this.plattA = 1.0;
+      this.plattB = 0.0;
+      this.ebPriorAlpha = 7.0;  // Beta prior centered at ~0.70 recall
+      this.ebPriorBeta = 3.0;
+      this.customCards = [];
+      this.deck = INITIAL_DECK.map((c) => ({ ...c }));
+      this.flatActiveDeckCap = 6;
       this.cardStates = {};
-      INITIAL_DECK.forEach((c) => {
+      this.deck.forEach((c) => {
         this.cardStates[c.id] = this.makeInitialCardState(c);
       });
       this.reviewLogs = [];
       if (clearStorage) {
         try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       }
+    }
+
+    static sigmoid(z) {
+      if (z >= 0) {
+        const ez = Math.exp(-z);
+        return 1 / (1 + ez);
+      }
+      const ez = Math.exp(z);
+      return ez / (1 + ez);
+    }
+
+    static logit(p) {
+      const cp = Math.max(1e-4, Math.min(1 - 1e-4, p));
+      return Math.log(cp / (1 - cp));
+    }
+
+    // v4.1 Empirical Bayes Shrinkage (small-sample ridge gating when N < 500) + Platt calibration
+    predictCalibrated(st, dayNow = this.simDay) {
+      const nObs = this.reviewLogs.length;
+      const empPos = this.reviewLogs.reduce((acc, r) => acc + (r.correct ? 1 : 0), 0);
+      const muPrior = (this.ebPriorAlpha + empPos) / (this.ebPriorAlpha + this.ebPriorBeta + nObs);
+
+      // Raw dual-timescale prediction (unseen cards start near prior-blended baseline)
+      const pRaw = st.introduced ? this.rHat(st, dayNow) : Math.max(0.25, Math.min(0.85, muPrior * 0.88));
+      // Adaptive small-sample EB ridge shrinkage: stronger shrinkage when N_obs < 500
+      const tauEb = nObs < 500 ? 10.0 : 4.0;
+      const nCardEff = st.reps + 0.5 * (st.cmtf_drills + st.pser_drills + st.simplex_drills + st.nmph_drills);
+      const wEb = nCardEff / (nCardEff + tauEb);
+      const pEb = wEb * pRaw + (1 - wEb) * muPrior;
+
+      // Causal Platt / temperature scaling
+      const zCal = this.plattA * Xiaoyang30Kernel.logit(pEb) + this.plattB;
+      const pCal = Math.max(0.01, Math.min(0.99, Xiaoyang30Kernel.sigmoid(zCal)));
+
+      // 95% Wilson-like uncertainty half-width reflecting effective sample size
+      const nEffTotal = Math.max(4, nCardEff + Math.min(40, nObs * 0.25));
+      const se = Math.sqrt((pCal * (1 - pCal)) / nEffTotal);
+      const ci95 = Math.min(0.35, +(1.96 * se).toFixed(3));
+      return {
+        p_raw: +pRaw.toFixed(4),
+        p_eb: +pEb.toFixed(4),
+        p_cal: +pCal.toFixed(4),
+        w_eb: +wEb.toFixed(3),
+        mu_prior: +muPrior.toFixed(3),
+        ci95,
+      };
+    }
+
+    // Strictly causal online Platt update (called AFTER outcome y in {0,1} is observed)
+    updatePlattOnline(pEb, y) {
+      const x = Xiaoyang30Kernel.logit(pEb);
+      const pHat = Xiaoyang30Kernel.sigmoid(this.plattA * x + this.plattB);
+      const err = pHat - y;
+      const n = this.reviewLogs.length + 1;
+      const lr = 0.08 / Math.sqrt(1 + 0.05 * n);
+      const l2 = 0.02;
+      this.plattA = Math.max(0.35, Math.min(2.5, +(this.plattA - lr * (err * x + l2 * (this.plattA - 1.0))).toFixed(4)));
+      this.plattB = Math.max(-1.8, Math.min(1.8, +(this.plattB - lr * (err + l2 * this.plattB)).toFixed(4)));
+    }
+
+    computeCalibrationMetrics() {
+      const logs = this.reviewLogs.filter((r) => Number.isFinite(r.p_pred_cal));
+      const n = logs.length;
+      if (n === 0) {
+        return { n: 0, brier: null, logLoss: null, ece: null, rmseBins: null, bins: [] };
+      }
+      let brierSum = 0;
+      let llSum = 0;
+      const numBins = 5;
+      const bins = Array.from({ length: numBins }, (_, i) => ({
+        idx: i,
+        lo: i / numBins,
+        hi: (i + 1) / numBins,
+        count: 0,
+        sumPred: 0,
+        sumObs: 0,
+      }));
+      for (const r of logs) {
+        const p = Math.max(1e-4, Math.min(1 - 1e-4, r.p_pred_cal));
+        const y = r.correct ? 1 : 0;
+        brierSum += (p - y) * (p - y);
+        llSum += -(y * Math.log(p) + (1 - y) * Math.log(1 - p));
+        const bi = Math.min(numBins - 1, Math.floor(p * numBins));
+        bins[bi].count += 1;
+        bins[bi].sumPred += p;
+        bins[bi].sumObs += y;
+      }
+      let ece = 0;
+      let rmseSq = 0;
+      const outBins = bins.map((b) => {
+        if (b.count === 0) return { ...b, meanPred: null, meanObs: null };
+        const mp = b.sumPred / b.count;
+        const mo = b.sumObs / b.count;
+        const w = b.count / n;
+        ece += w * Math.abs(mp - mo);
+        rmseSq += w * (mp - mo) * (mp - mo);
+        return { ...b, meanPred: +mp.toFixed(4), meanObs: +mo.toFixed(4) };
+      });
+      return {
+        n,
+        brier: +(brierSum / n).toFixed(4),
+        logLoss: +(llSum / n).toFixed(4),
+        ece: +ece.toFixed(4),
+        rmseBins: +Math.sqrt(rmseSq).toFixed(4),
+        bins: outBins,
+      };
+    }
+
+    // Offline CSV/TSV parser supporting quoted fields & auto delimiter (\t vs ,)
+    static parseDelimitedRows(rawText) {
+      const lines = rawText.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").filter((l) => l.trim().length > 0);
+      if (lines.length < 2) throw new Error("CSV/TSV 至少需要表头 + 1 行数据");
+      const delim = (lines[0].split("\t").length > lines[0].split(",").length) ? "\t" : ",";
+      const splitLine = (line) => {
+        const out = [];
+        let cur = "";
+        let inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i += 1; }
+            else inQ = !inQ;
+          } else if (ch === delim && !inQ) {
+            out.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      };
+      const headers = splitLine(lines[0]).map((h) => h.toLowerCase().replace(/\s+/g, "_"));
+      const rows = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = splitLine(lines[i]);
+        if (cols.every((c) => !c)) continue;
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = cols[idx] !== undefined ? cols[idx] : ""; });
+        rows.push(obj);
+      }
+      return { delim, headers, rows };
+    }
+
+    // Import custom CSV/TSV vocabulary or medical cards with automatic domain routing
+    importCsvTsv(rawText) {
+      const { rows } = Xiaoyang30Kernel.parseDelimitedRows(rawText);
+      if (rows.length === 0) throw new Error("未解析到有效数据行");
+
+      const pickCol = (row, names) => {
+        for (const k of names) {
+          if (row[k] !== undefined && String(row[k]).trim() !== "") return String(row[k]).trim();
+        }
+        return "";
+      };
+
+      const answersPool = rows.map((r) => pickCol(r, ["answer", "back", "meaning", "definition", "target", "a"])).filter(Boolean);
+      const added = [];
+      const baseIdx = this.customCards.length;
+      let flatSeq = 0;
+
+      rows.forEach((row, idx) => {
+        const prompt = pickCol(row, ["prompt", "front", "word", "question", "term", "cue", "q"]);
+        const answer = pickCol(row, ["answer", "back", "meaning", "definition", "target", "a"]);
+        if (!prompt || !answer) return;
+
+        const rawDomain = pickCol(row, ["domain", "type", "category"]).toLowerCase();
+        const schemaId = pickCol(row, ["schema_id", "schema", "cluster", "chapter"]);
+        const confRaw = pickCol(row, ["confusable", "is_confusable"]).toLowerCase();
+        const confusable = confRaw === "1" || confRaw === "true" || confRaw === "yes";
+
+        // Auto-route domain: explicit domain > presence of schema_id / causal keywords > flat default
+        const causalHint = /机制|因果|导致|阻滞|受体|梯度|方程|because|causes|inhibits|mechanism/i.test(prompt + " " + answer);
+        const isStruct = rawDomain === "structured" || rawDomain === "struct" || (!rawDomain && (Boolean(schemaId) || causalHint));
+        const domain = isStruct ? "structured" : "flat";
+        const structurality = isStruct ? 0.78 : 0.04;
+
+        let d1 = pickCol(row, ["distractor1", "d1", "wrong1"]);
+        let d2 = pickCol(row, ["distractor2", "d2", "wrong2"]);
+        const fallbacks = answersPool.filter((a) => a !== answer);
+        if (!d1) d1 = fallbacks[(idx + 1) % Math.max(1, fallbacks.length)] || "（干扰项 A：与该词条无关）";
+        if (!d2) d2 = fallbacks[(idx + 2) % Math.max(1, fallbacks.length)] || "（干扰项 B：常见混淆义项）";
+        if (d2 === d1) d2 = "（干扰项 B：其他语义项）";
+
+        const id = `U${String(baseIdx + added.length + 1).padStart(2, "0")}`;
+        let triadId = null;
+        if (domain === "flat" && !confusable) {
+          triadId = `UT${Math.floor(flatSeq / 3) + 1}`;
+          flatSeq += 1;
+        }
+        const card = {
+          id,
+          domain,
+          schemaId: schemaId || (isStruct ? "custom_schema" : undefined),
+          bucketId: pickCol(row, ["bucket_id", "bucket"]) || (confusable ? "U_CONF" : `UB${(idx % 3) + 1}`),
+          triadId,
+          structurality,
+          confusable,
+          isCustom: true,
+          title: `自定义 · ${prompt.slice(0, 22)}`,
+          prompt: isStruct
+            ? `【自定义结构域 · ${schemaId || "自动路由"}】${prompt}`
+            : `【自定义扁平域 · ${confusable ? "W3 NMPH 排斥" : `W1 单纯形 ${triadId}`}】${prompt}`,
+          options: [
+            { txt: answer, ok: true },
+            { txt: d1, ok: false },
+            { txt: d2, ok: false },
+          ],
+          explain: pickCol(row, ["explain", "note", "notes"]) || `正确答案：${answer}（已通过 ${isStruct ? "高结构域" : "零图式扁平域"} 自动路由）。`,
+        };
+        added.push(card);
+      });
+
+      if (added.length === 0) throw new Error("未找到包含 prompt/front/word 与 answer/back/meaning 的有效行");
+      this.customCards.push(...added);
+      this.deck.push(...added);
+      added.forEach((c) => { this.cardStates[c.id] = this.makeInitialCardState(c); });
+      const flatTotal = this.deck.filter((c) => c.domain === "flat").length;
+      this.flatActiveDeckCap = Math.max(6, Math.round(0.75 * flatTotal));
+      this.saveToStorage();
+      return {
+        imported: added.length,
+        structuredCount: added.filter((c) => c.domain === "structured").length,
+        flatCount: added.filter((c) => c.domain === "flat").length,
+      };
     }
 
     // Schmitt-trigger hysteresis StructuralityGate (alpha=0.35, hi=0.48, lo=0.40)
@@ -1931,7 +2214,7 @@
     }
 
     getFlatIntroducedCount() {
-      return INITIAL_DECK.filter((c) => c.domain === "flat" && this.cardStates[c.id].introduced).length;
+      return this.deck.filter((c) => c.domain === "flat" && this.cardStates[c.id] && this.cardStates[c.id].introduced).length;
     }
 
     shouldSelectiveProduce() {
@@ -1941,7 +2224,7 @@
 
     // Dynamic next-card scheduler (faithful dual-engine routing + domain-isolated active_deck_cap)
     selectNextAction() {
-      const candidates = INITIAL_DECK.filter((c) =>
+      const candidates = this.deck.filter((c) =>
         this.domainFilter === "mix" ? true : c.domain === this.domainFilter
       );
       if (candidates.length === 0) return null;
@@ -2027,13 +2310,16 @@
         }
       }
 
-      return { card: picked, state: st, mode, billedSec, restSec, selectiveProd, forgeTax };
+      // Strictly causal v4.1 calibrated prediction computed BEFORE response
+      const pred = this.predictCalibrated(st, this.simDay);
+      return { card: picked, state: st, mode, billedSec, restSec, selectiveProd, forgeTax, pred };
     }
 
     // Update dual-timescale memory state using response correctness + real-time RT fluency
     recordResponse(action, correct, rtMs) {
       const { card, mode, billedSec, restSec, selectiveProd } = action;
       const st = this.cardStates[card.id];
+      const pred = action.pred || this.predictCalibrated(st, this.simDay);
       const clampedRt = Math.max(400, Math.min(60000, Math.round(rtMs)));
       const medRt = this.getMedianRtMs();
       const rtFluency = Math.max(0.55, Math.min(1.45, medRt / clampedRt));
@@ -2108,6 +2394,10 @@
         domain: card.domain,
         mode,
         correct,
+        p_pred_raw: pred.p_raw,
+        p_pred_eb: pred.p_eb,
+        p_pred_cal: pred.p_cal,
+        w_eb: pred.w_eb,
         rt_ms: clampedRt,
         rt_fluency: +rtFluency.toFixed(3),
         s_fast: st.s_fast,
@@ -2120,6 +2410,8 @@
         selective_production: selectiveProd,
       };
       this.reviewLogs.push(logEntry);
+      // Causal online Platt update AFTER recording logEntry (zero future leakage)
+      this.updatePlattOnline(pred.p_eb, correct ? 1 : 0);
       this.saveToStorage();
       return logEntry;
     }
@@ -2144,8 +2436,11 @@
         struct_ema: this.structEma,
         gate_structured: this.gateStructured,
         flat_active_deck_cap: this.flatActiveDeckCap,
+        platt_a: this.plattA,
+        platt_b: this.plattB,
         forged_triads: this.forgedTriads,
         rt_history_ms: this.rtHistoryMs,
+        custom_cards: this.customCards,
         card_states: this.cardStates,
         review_logs: this.reviewLogs,
       }, null, 2);
@@ -2160,9 +2455,16 @@
       this.domainFilter = ["mix", "structured", "flat"].includes(parsed.domain_filter) ? parsed.domain_filter : "mix";
       this.structEma = Number.isFinite(parsed.struct_ema) ? parsed.struct_ema : 0.78;
       this.gateStructured = typeof parsed.gate_structured === "boolean" ? parsed.gate_structured : true;
+      this.plattA = Number.isFinite(parsed.platt_a) ? parsed.platt_a : 1.0;
+      this.plattB = Number.isFinite(parsed.platt_b) ? parsed.platt_b : 0.0;
       this.forgedTriads = parsed.forged_triads && typeof parsed.forged_triads === "object" ? parsed.forged_triads : {};
       this.rtHistoryMs = Array.isArray(parsed.rt_history_ms) ? parsed.rt_history_ms.slice(-40) : [];
-      INITIAL_DECK.forEach((c) => {
+      this.customCards = Array.isArray(parsed.custom_cards) ? parsed.custom_cards : [];
+      this.deck = INITIAL_DECK.map((c) => ({ ...c })).concat(this.customCards);
+      const flatTotal = this.deck.filter((c) => c.domain === "flat").length;
+      this.flatActiveDeckCap = Math.max(6, Math.round(0.75 * flatTotal));
+      this.cardStates = {};
+      this.deck.forEach((c) => {
         const incoming = parsed.card_states[c.id];
         this.cardStates[c.id] = incoming ? { ...this.makeInitialCardState(c), ...incoming } : this.makeInitialCardState(c);
       });
@@ -2190,10 +2492,82 @@
   let rtTickTimer = null;
   let cardAnswered = false;
 
+  function renderAnalyticsCharts() {
+    const m = kernel.computeCalibrationMetrics();
+    $("anBrier").textContent = m.brier !== null ? m.brier.toFixed(4) : "—";
+    $("anLogLoss").textContent = m.logLoss !== null ? m.logLoss.toFixed(4) : "—";
+    $("anEce").textContent = m.ece !== null ? m.ece.toFixed(4) : "—";
+    $("anRmseBins").textContent = m.rmseBins !== null ? m.rmseBins.toFixed(4) : "—";
+    const wLast = kernel.reviewLogs.length ? kernel.reviewLogs[kernel.reviewLogs.length - 1].w_eb : 0;
+    $("anPlatt").textContent = `a=${kernel.plattA.toFixed(2)} b=${kernel.plattB.toFixed(2)} w=${Number(wLast || 0).toFixed(2)}`;
+    $("engAnalyticsHint").textContent = m.n > 0
+      ? `基于 ${m.n} 条严格因果复习日志实时计算（EB 小样本岭门控 N<500 已激活）`
+      : "完成至少 1 次作答后实时绘制分箱校准曲线（零未来泄露）";
+
+    // 1. Calibration Reliability SVG (420x195)
+    const padL = 38, padR = 16, padT = 14, padB = 26;
+    const W = 420 - padL - padR, H = 195 - padT - padB;
+    const sx = (v) => padL + v * W;
+    const sy = (v) => padT + (1 - v) * H;
+    let calHtml = `
+      <rect x="${padL}" y="${padT}" width="${W}" height="${H}" fill="#070d1c" stroke="rgba(148,163,184,0.2)"/>
+      <line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(1)}" y2="${sy(1)}" stroke="rgba(148,163,184,0.45)" stroke-dasharray="4 4"/>
+      <text x="${padL}" y="186" font-size="10" fill="#94a3b8">0.0</text>
+      <text x="${sx(0.5) - 8}" y="186" font-size="10" fill="#94a3b8">0.5 (预测)</text>
+      <text x="${sx(1) - 14}" y="186" font-size="10" fill="#94a3b8">1.0</text>
+      <text x="6" y="${sy(1) + 4}" font-size="10" fill="#94a3b8">1.0</text>
+      <text x="6" y="${sy(0.5) + 4}" font-size="10" fill="#94a3b8">0.5</text>
+      <text x="6" y="${sy(0) + 4}" font-size="10" fill="#94a3b8">0.0</text>
+    `;
+    const pts = m.bins.filter((b) => b.count > 0);
+    if (pts.length > 1) {
+      const poly = pts.map((b) => `${sx(b.meanPred).toFixed(1)},${sy(b.meanObs).toFixed(1)}`).join(" ");
+      calHtml += `<polyline points="${poly}" fill="none" stroke="#38bdf8" stroke-width="2.2"/>`;
+    }
+    pts.forEach((b) => {
+      const cx = sx(b.meanPred), cy = sy(b.meanObs);
+      calHtml += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#34d399" stroke="#050912" stroke-width="1.2"/>`;
+      calHtml += `<text x="${(cx + 6).toFixed(1)}" y="${Math.max(padT + 10, cy - 4).toFixed(1)}" font-size="9.5" fill="#a7f3d0">n=${b.count}</text>`;
+    });
+    if (pts.length === 0) {
+      calHtml += `<text x="${padL + W / 2}" y="${padT + H / 2}" text-anchor="middle" font-size="11" fill="#64748b">作答后自动生成 5-bin 校准点</text>`;
+    }
+    $("engCalibSvg").innerHTML = calHtml;
+
+    // 2. Dual-Timescale Retention Curve SVG (Day 0..90)
+    const st = currentAction ? kernel.cardStates[currentAction.card.id] : null;
+    const sFast = st ? Math.max(0.2, st.s_fast) : 0.45;
+    const sSlow = st ? Math.max(0.8, st.s_slow) : 2.0;
+    const wSlow = st ? st.w_slow : 0.08;
+    const dualPts = [];
+    const fastPts = [];
+    for (let d = 0; d <= 90; d += 3) {
+      const rF = Math.exp(-d / sFast);
+      const rS = Math.exp(-d / sSlow);
+      const rDual = (1 - wSlow) * rF + wSlow * rS;
+      dualPts.push(`${sx(d / 90).toFixed(1)},${sy(rDual).toFixed(1)}`);
+      fastPts.push(`${sx(d / 90).toFixed(1)},${sy(rF).toFixed(1)}`);
+    }
+    const decHtml = `
+      <rect x="${padL}" y="${padT}" width="${W}" height="${H}" fill="#070d1c" stroke="rgba(148,163,184,0.2)"/>
+      <line x1="${padL}" y1="${sy(0.76)}" x2="${padL + W}" y2="${sy(0.76)}" stroke="rgba(251,191,36,0.35)" stroke-dasharray="3 3"/>
+      <polyline points="${fastPts.join(" ")}" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <polyline points="${dualPts.join(" ")}" fill="none" stroke="#34d399" stroke-width="2.5"/>
+      <text x="${padL}" y="186" font-size="10" fill="#94a3b8">D0</text>
+      <text x="${sx(0.5) - 10}" y="186" font-size="10" fill="#94a3b8">D45</text>
+      <text x="${sx(1) - 18}" y="186" font-size="10" fill="#94a3b8">D90</text>
+      <text x="6" y="${sy(1) + 4}" font-size="10" fill="#94a3b8">100%</text>
+      <text x="6" y="${sy(0.5) + 4}" font-size="10" fill="#94a3b8">50%</text>
+      <text x="${padL + 8}" y="${padT + 14}" font-size="10" fill="#34d399">━ Dual (S_f=${sFast.toFixed(1)}d, S_s=${sSlow.toFixed(1)}d, w=${wSlow.toFixed(2)})</text>
+      <text x="${padL + 8}" y="${padT + 27}" font-size="10" fill="#fda4af">┅ Fast-Only 基线  |  目标 R*=76%</text>
+    `;
+    $("engDecaySvg").innerHTML = decHtml;
+  }
+
   function renderDeckTable() {
     const tbody = $("engDeckTbody");
     tbody.innerHTML = "";
-    const list = INITIAL_DECK.filter((c) =>
+    const list = kernel.deck.filter((c) =>
       kernel.domainFilter === "mix" ? true : c.domain === kernel.domainFilter
     );
     list.forEach((c) => {
@@ -2212,7 +2586,7 @@
       `;
       tbody.appendChild(tr);
     });
-    $("engDeckSummary").textContent = `${kernel.reviewLogs.length} 条日志 | 扁平活跃 ${kernel.getFlatIntroducedCount()}/${kernel.flatActiveDeckCap}`;
+    $("engDeckSummary").textContent = `${kernel.deck.length} 卡 (${kernel.customCards.length} 自定义) | ${kernel.reviewLogs.length} 日志`;
   }
 
   function updateEngineHeader() {
@@ -2242,10 +2616,11 @@
 
     if (!currentAction) {
       $("engCardPrompt").textContent = "当前域暂无待排期卡片。";
+      renderAnalyticsCharts();
       return;
     }
 
-    const { card, state: st, mode, selectiveProd, forgeTax, restSec } = currentAction;
+    const { card, state: st, mode, selectiveProd, forgeTax, restSec, pred } = currentAction;
     state.structurality = card.structurality;
     state.currentMode = mode;
     updateTelemetry();
@@ -2256,6 +2631,7 @@
 
     $("engCardMeta").textContent = `${card.id} · ${card.title} (reps=${st.reps}, lapses=${st.lapses})`;
     $("engModeBadge").textContent = mode + (selectiveProd ? " + W4a" : "") + (forgeTax > 0 ? " (+10s锻造)" : "");
+    $("engCalibPill").textContent = `P_cal=${(pred.p_cal * 100).toFixed(1)}% (±${(pred.ci95 * 100).toFixed(1)}%, w_eb=${pred.w_eb.toFixed(2)})`;
     $("engCardContext").textContent =
       card.domain === "structured"
         ? `高结构域 (S=${card.structurality.toFixed(2)}) · 域隔离规则：不施加 active_deck_cap · 路由至 ${mode}`
@@ -2290,21 +2666,23 @@
         $("engRtLive").textContent = `⏱ RT: ${(entry.rt_ms / 1000).toFixed(2)}s (流畅度 ${entry.rt_fluency.toFixed(2)})`;
         $("engCardFeedback").innerHTML = `
           <div class="banner ${opt.ok ? "ok" : "warn"}" style="margin:0;">
-            <span><b>${opt.ok ? "✓ 记忆轨迹已强化" : "✗ 触发纠错再巩固"}</b>（RT=${(entry.rt_ms / 1000).toFixed(2)}s，下次复习：第 ${entry.next_due_day} 天，D90预测 ${(entry.r_d90 * 100).toFixed(1)}%）— ${card.explain}</span>
+            <span><b>${opt.ok ? "✓ 记忆轨迹已强化" : "✗ 触发纠错再巩固"}</b>（因果预测 P_cal=${(entry.p_pred_cal * 100).toFixed(1)}%，RT=${(entry.rt_ms / 1000).toFixed(2)}s，下次复习：第 ${entry.next_due_day} 天，D90预测 ${(entry.r_d90 * 100).toFixed(1)}%）— ${card.explain}</span>
           </div>
         `;
         $("engCardStateLine").textContent =
           `更新后状态：s_fast=${entry.s_fast.toFixed(2)}d | s_slow=${entry.s_slow.toFixed(2)}d | w_slow=${entry.w_slow.toFixed(2)} | D90预测=${(entry.r_d90 * 100).toFixed(1)}%`;
         $("engNextCardBtn").disabled = false;
-        $("engPersistStatus").textContent = `已自动持久化至 localStorage（共 ${kernel.reviewLogs.length} 条日志）`;
-        logEvent(`内核调度 ${card.id} [${mode}] ${opt.ok ? "PASS" : "FAIL"} RT=${entry.rt_ms}ms → D${entry.next_due_day}`, opt.ok ? "good" : "warn");
+        $("engPersistStatus").textContent = `已自动持久化至 localStorage（共 ${kernel.reviewLogs.length} 条日志 · Platt a=${kernel.plattA.toFixed(2)}, b=${kernel.plattB.toFixed(2)}）`;
+        logEvent(`内核调度 ${card.id} [${mode}] ${opt.ok ? "PASS" : "FAIL"} P_cal=${(entry.p_pred_cal * 100).toFixed(0)}% RT=${entry.rt_ms}ms → D${entry.next_due_day}`, opt.ok ? "good" : "warn");
         updateEngineHeader();
         renderDeckTable();
+        renderAnalyticsCharts();
       });
       cBox.appendChild(btn);
     });
 
     renderDeckTable();
+    renderAnalyticsCharts();
   }
 
   $("engNextCardBtn").addEventListener("click", presentNextEngineCard);
@@ -2317,12 +2695,52 @@
     presentNextEngineCard();
   });
 
+  // CSV/TSV Custom Deck Import & Template Download
+  $("engCsvImportBtn").addEventListener("click", () => $("engCsvFile").click());
+  $("engCsvFile").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const res = kernel.importCsvTsv(String(reader.result || ""));
+        $("engPersistStatus").textContent = `✓ 已导入 ${res.imported} 张自定义卡片（结构域 ${res.structuredCount} / 扁平域 ${res.flatCount}），已自动域路由并持久化`;
+        logEvent(`离线导入 CSV/TSV 词表：+${res.imported} 卡（结构 ${res.structuredCount} / 扁平 ${res.flatCount}）`, "good");
+        presentNextEngineCard();
+      } catch (err) {
+        $("engPersistStatus").textContent = `✗ CSV/TSV 导入失败：${err.message}`;
+        logEvent(`CSV/TSV 导入失败：${err.message}`, "warn");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file, "utf-8");
+  });
+
+  $("engCsvTemplateBtn").addEventListener("click", () => {
+    const sample = [
+      "prompt,answer,distractor1,distractor2,domain,schema_id,confusable,note",
+      "\"卡托普利 (Captopril) 致干咳的机制是什么？\",\"抑制 ACE 导致缓激肽蓄积刺激气道\",\"选择性激活 β2 受体\",\"直接阻滞钙离子通道\",structured,pharma_raas,false,\"ARB 不抑制缓激肽降解\"",
+      "\"ephemeral (英文生词)\",\"短暂的 / 转瞬即逝的\",\"坚固的\",\"冗长的\",flat,,false,\"自动编入 W1 闭合 2-单纯形\"",
+      "\"氯丙嗪 vs 氯氮平：氯氮平最需警惕的血液学不良反应？\",\"粒细胞缺乏症（需定期监测血常规）\",\"急性高钾血症\",\"溶血性黄疸\",flat,,true,\"高易混项自动路由 W3 NMPH\"",
+    ].join("\n");
+    const blob = new Blob([sample], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "xiaoyang_v41_custom_deck_template.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    logEvent("已下载自定义 CSV 词表模板", "good");
+  });
+
   $("engExportBtn").addEventListener("click", () => {
     const blob = new Blob([kernel.exportJSON()], { type: "application/json;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `xiaoyang_v3_review_log_day${kernel.simDay}.json`;
+    a.download = `xiaoyang_v41_review_log_day${kernel.simDay}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -2339,7 +2757,7 @@
     reader.onload = () => {
       try {
         kernel.importJSON(String(reader.result || ""));
-        $("engPersistStatus").textContent = `✓ 成功导入 JSON（恢复 ${kernel.reviewLogs.length} 条日志，第 ${kernel.simDay} 天）`;
+        $("engPersistStatus").textContent = `✓ 成功导入 JSON（恢复 ${kernel.reviewLogs.length} 条日志，${kernel.customCards.length} 张自定义卡，第 ${kernel.simDay} 天）`;
         logEvent(`成功导入复习日志 JSON（${kernel.reviewLogs.length} 条）`, "good");
         presentNextEngineCard();
       } catch (err) {
@@ -2355,13 +2773,14 @@
     kernel.resetState(true);
     $("telRtFluency").textContent = "—";
     $("engPersistStatus").textContent = "内核与 localStorage 已重置为初始状态";
-    logEvent("Xiaoyang-3.0 调度内核与 localStorage 已重置", "warn");
+    logEvent("Xiaoyang-3.0 (v4.1) 调度内核与 localStorage 已重置", "warn");
     presentNextEngineCard();
   });
 
   window.__xyEngineRender = () => {
     updateEngineHeader();
     renderDeckTable();
+    renderAnalyticsCharts();
   };
 
   // ==================== BOOT ====================
@@ -2374,7 +2793,7 @@
   updatePtag();
   presentNextEngineCard();
   updateTelemetry();
-  logEvent("Xiaoyang-3.0 双引擎内核就绪（0 外部依赖 / W4b 已剥离 / localStorage 已启用）", "good");
+  logEvent("Xiaoyang-3.0 (v4.1) 双引擎内核就绪（EB+Platt 校准 / CSV 导入 / 0 外链 / W4b 已剥离）", "good");
 })();
 </script>
 </body>
