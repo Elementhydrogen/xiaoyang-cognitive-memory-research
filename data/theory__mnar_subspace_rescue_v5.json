@@ -33,7 +33,7 @@
       "probe_budget"
     ]
   },
-  "total_runtime_sec": 225.832,
+  "total_runtime_sec": 119.264,
   "acceptance_verdicts": {
     "c1_strictly_enforced_all_runs": true,
     "c2_clipped_ipw_and_pure_coobs_ablation_included": true,
@@ -338,7 +338,7 @@
           }
         }
       },
-      "runtime_sec": 96.748
+      "runtime_sec": 63.976
     },
     "obs_10pct": {
       "target_obs_frac": 0.1,
@@ -526,7 +526,7 @@
           }
         }
       },
-      "runtime_sec": 99.023
+      "runtime_sec": 38.291
     },
     "obs_20pct": {
       "target_obs_frac": 0.2,
@@ -609,7 +609,7 @@
         "baseline_overlap": 0.0261,
         "route_a_overlap": 0.0058
       },
-      "runtime_sec": 26.416
+      "runtime_sec": 13.481
     }
   }
 }

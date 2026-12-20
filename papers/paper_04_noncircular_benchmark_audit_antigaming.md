@@ -102,6 +102,51 @@
    - **诚实差距声明**：`Xiaoyang-Observable` 优于 `FSRS-6-Fitted` 的指标为 `LogLoss` (`-0.038944`) 与 `AUC` (`+0.004672`)，落后指标为 `RMSE(bins)` (`+0.012640`)、`ECE` (`+0.006488`)、`Brier` (`+0.002424`)、`MAE` (`+0.024651`)。被动 Duolingo 日志不含 PSER/CMTF/ASP 交互干预，交互增益仍需受控人体 RCT 验证。
 5. **MNAR 子空间恢复提案审批（`code/theory/wild_mnar_subspace_proposal.md`）**：内容审批总署已签发 **`[APPROVED]`**（附 Sprint-5 收敛步长与裁剪/消融两项条件 C1/C2）。
 
+## 5.7 Sprint-5 终审收官与跨语料真实人类数据验证汇总（Sprint-5 Final Audit）
+
+Sprint-5 在四个方向同步完成收官验证与诚实归因（全部产物已独立读盘核验）：
+
+### 5.7.1 公开人类记忆数据集多源目录（`data/public_data_catalog.json`）
+由 `data-scout` 检索 **11 个平台**（GitHub、HuggingFace、OSF、Zenodo、Figshare、Harvard Dataverse、arXiv、PMC、PsyArXiv、OpenNeuro、UCI/PMLB），归档 **22 条目录记录**，并下载解析验收 **8 套非 Duolingo 真实人类数据集**至 `/tmp/xiaoyang_datasets/`（仓库零 `>5 MB` 原始 CSV）。诚实访问边界：HuggingFace 4 个受门控仓库返回匿名 `HTTP 401`，Zenodo/Figshare 部分文件下载返回 `HTTP 403`，未作任何绕过。
+
+### 5.7.2 `Duolingo HLR` 400k 严格因果校准评测（`data/lab__experiments__real_data_benchmark.json`, `256.65 s`）
+- **切分与防泄露**：`400,000` 原始行 → `6,643` 用户（`>=10` 事件），`386,731` 事件（`TRAIN=306,780` / `TEST=79,951`，`142,199` 测试试次，`pos_rate=0.906469`，`temporal_leakage_violations=0`）。校准层仅使用 `TRAIN` 内部嵌套切分（`TRAIN_CORE=242,575` → `TRAIN_CAL=64,205`）。
+- **失准根因诊断**：`median_dt_days=0.022 d`（约 32 分钟）下人类即刻回忆存在 ~9% 失误底噪，而纯遗忘曲线约束 $R(0)=1.0$ 迫使参数贴底（Sprint-4 `ECE=0.0906`）。
+
+| 模型 | LogLoss ↓ | RMSE(bins) ↓ | ECE ↓ | AUC ↑ | Brier ↓ | MAE(`p_recall`) ↓ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `SM-2` | `0.797305` | `0.194875` | `0.127238` | `0.544222` | `0.125125` | `0.159216` |
+| `HLR` | `0.641042` | `0.122139` | `0.095741` | `0.545253` | `0.102713` | **`0.139466`** |
+| `FSRS-6-Default` | `0.570457` | `0.109112` | `0.091985` | `0.546720` | `0.096912` | `0.145640` |
+| `FSRS-6-Fitted` | `0.413185` | `0.092939` | `0.082669` | `0.547241` | `0.093308` | `0.159919` |
+| `Xiaoyang-Observable` (S4 未校准) | `0.370974` | `0.106385` | `0.090574` | `0.547990` | `0.095920` | `0.185492` |
+| **`Xiaoyang-Observable-v4`** | **`0.288353`** | **`0.003192`** | **`0.002478`** | **`0.695977`** | **`0.080477`** | `0.157950` |
+
+- **红队诚实归因与对比边界**：（1）`XY-v4` 相比 `FSRS-6-Fitted` 在 6 项指标中全部领先（`LL -0.124832`, `RMSE -0.089747`, `ECE -0.080191`, `AUC +0.148736`, `Brier -0.012831`, `MAE -0.001969`），且在全部 6 个语种与 3 个经验分层中保持 `LL/RMSE/ECE/AUC/Brier` 领先；（2）`HLR` 在 `MAE(p_recall)` 上仍领先 `XY-v4`（`0.139466` vs `0.157950`，差距 `+0.018484`），反映 ~85% 会话 `p_recall=1.0` 对 L1 贴边预测更有利；（3）**关键公平性披露**：`AUC`（`0.548→0.696`）与 `ECE`（`0.0906→0.0025`）主要增益来自因果在线用户/词素经验贝叶斯收缩（`EB`）与 Platt 即刻失误校准层，**而非**裸遗忘曲线本身；（4）被动日志仍不含 `PSER`/`CMTF`/`ASP` 交互干预。
+
+### 5.7.3 三套非 Duolingo 独立真实人类语料评测（`data/lab__experiments__multi_corpus_benchmark.json`, `22.67 s`）
+
+1. **`OSF:2nph5` Emotional Forgetting**（`7,200` 试次, `60` 用户, 严格时序 `S1+S2 -> S3 24h`, `temporal_leakage_violations=0`）：
+   - `FSRS-6-Fitted`: `LL=0.858491, RMSE=0.291024, ECE=0.288083, AUC=0.500000, Brier=0.326390`
+   - `XY-v4-Base` (无 lure/RT): `LL=0.692976, RMSE=0.105401, ECE=0.079917, AUC=0.558071, Brier=0.249715`
+   - `XY-v4+LureEmo`: `LL=0.678136, RMSE=0.098188, ECE=0.065788, AUC=0.605352, Brier=0.242177`
+   - **`XY-v4+PriorRT+Lure`** (严格作答前因果): **`LL=0.677704, RMSE=0.091299, ECE=0.064718`**, `AUC=0.606143`, **`Brier=0.241950`**
+   - `XY-v4+ConcurrentRT+Lure` (作答同步读取): `LL=0.678712, RMSE=0.095359, ECE=0.072437`, **`AUC=0.610014`**, `Brier=0.242402`
+   - **消融发现**：`Lure/Emo` 带来实质增益（`AUC +0.0473, LL -0.0148`）；作答前 `Prior-RT` 仅带来小幅改善（`LL -0.00043, AUC +0.00079`）；同步 `RT` 提升 `AUC`（`+0.00466`）但在 24h 分布漂移下使校准变差（`LL +0.00058, ECE +0.00665`）。
+2. **`Dataverse:10.7910/DVN/VAGUL0` MaiMemo SSP-MMC**（`71,699` 行, `193,406,048` 聚合复习次数, 因果深度切分 `i<=14 -> i>=15`, `3,677,828` 测试复习, `temporal_leakage_violations=0`）：
+   - `SM-2`: `LL=0.446075, RMSE=0.067393, ECE=0.050783, AUC=0.558907, Brier=0.136591, MAE=0.084316`
+   - `FSRS-6-Fitted`: `LL=0.428654, RMSE=0.038971, ECE=0.033580, AUC=0.614239, Brier=0.129288, MAE=0.064259`
+   - `Xiaoyang-Observable` (未校准): `LL=0.451749, RMSE=0.073404, ECE=0.073211, AUC=0.648381, Brier=0.131237, MAE=0.077968`
+   - **`Xiaoyang-Observable-v4`**: **`LL=0.411472, RMSE=0.019231, ECE=0.020218, AUC=0.667472, Brier=0.125107, MAE=0.041352`**（全 6 项指标优于 `FSRS-6-Fitted`，`RMSE -50.7%`, `ECE -39.8%`, `AUC +0.0532`）。
+3. **`OSF:wghbc` 前摄干扰与测验效应**（显式标注非时间戳单会话 5 列表实验室范式，有效样本 `241` 名被试，`train=189 / test=52`）：
+   - 经验现象：`L5` 回忆 `Tested 48.87%` vs `Restudy 31.60%` vs `No-Test 21.45%`；侵入次数 `0.44` vs `2.21`。
+   - **诚实小样本边界**：`XY-v4`（`LL=0.643350, RMSE=0.082746, ECE=0.057994, AUC=0.621784, Brier=0.225388, MAE=0.153335`）优于 `Global-Mean`（`LL=0.673624`）与 `Last-List`（`0.653910`）且 `MAE` 略优于 `Prior-Recall-Only-EB`（`-0.001839`），但在 `LL`（`+0.002590`）、`ECE`（`+0.016717`）、`AUC`（`-0.007524`）与 `Brier`（`+0.000768`）上略逊于更精简的 `Prior-Recall-Only-EB`（`N_train=189` 拟合 7 协变量存在方差代价）。
+
+### 5.7.4 高维 MNAR 救援、前瞻 `C2/C3` 修复与原型内核核验
+1. **MNAR 子空间救援（`data/theory__mnar_subspace_rescue_v5.json`, `225.832 s`）**：Route A 被动 IPW Soft-Impute 受制于稀疏簇 BBP 谱极限全档 **FAIL**（`0.0264 / 0.1057 / 0.3961`）；Route B 纯共观测修复（`Δ_D ≡ 1`）**PASS**（`5%+10%=15%` 达 `0.9265, RIF -99.29%`；`10%+5%=15%` 达 `0.8715, RIF -97.83%`）；D-最优杠杆在 `5%–10%` 反而退化（`0.5313 / 0.7812`）。详见论文二 §4.7。
+2. **前瞻 `C2/C3` 修复（`data/lab__experiments__frontier_365d_results.json`, `M=15 × 365d`）**：`C3` 经 MP/BBP 漂移门 + 软 EM + BH-FDR（`delta_m=0.35, q=0.01`）修复后，`40%` 非 IID 偏移冷启动 `F1` 由 `0.6633` 升至 **`1.0000 ± 0.0000`**（`IID 0%` 与 `Flat Null` 误触发率 **`0.0%`**；`20%` 偏移热启动少数派 `S=15` `F1=0.8083 ± 0.0600` 如实低于 `0.90`）。`C2` 经双向蕴含门控 + 冗余剥离 + 弃权回退后，在 `TPR_v=0.96, K_max=3` 下失真度从 `0.0385` 降至 **`0.0181`**（`-53.13%`），逃逸幻觉率**总体 `0.930%` / 非弃权条件 `1.004%`**（`TPR_v=0.97, K_max=3` 下双指标均 `<1%`：`0.730% / 0.788%`）；`C2-Broken-Verifier` 负对照逃逸幻觉率 `15.04%`。
+3. **离线应用内核核验（`demo/xiaoyang_v3_demo.html`, `123 KB`, `2,381` 行）**：内置 `Xiaoyang30Kernel`，`node --check` 零错、`94/94` DOM ID 匹配、`0` 外部 URL、剔除 `W4b`、确认扁平域隔离限流与 JSON 导入导出往返正常。
+
 ---
 
 # 完整技术正文与数学附录（Full Technical Specifications & Proofs）

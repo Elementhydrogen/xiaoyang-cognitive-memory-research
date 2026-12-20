@@ -10,8 +10,8 @@ echo "[1/4] 运行非循环神经认知仿真器单元测试 (neuro_sim)..."
 PYTHONPATH="$ROOT/code" python3 "$ROOT/code/neuro_sim/test_neuro_sim.py"
 PYTHONPATH="$ROOT/code" python3 "$ROOT/code/neuro_sim/test_vib_schema_discovery.py"
 
-echo "[2/4] 运行神经认知动力学理论组 8 套独立数值验算..."
-for f in verify_cls_stc.py verify_reconsolidation.py verify_unified_pser_cmtf_asp.py verify_stability_plasticity.py verify_flat_branch_nmph.py verify_v3_master_theory.py verify_flat_facts_sensitivity.py verify_highdim_coupled_v4.py; do
+echo "[2/4] 运行神经认知动力学理论组 9 套独立数值验算..."
+for f in verify_cls_stc.py verify_reconsolidation.py verify_unified_pser_cmtf_asp.py verify_stability_plasticity.py verify_flat_branch_nmph.py verify_v3_master_theory.py verify_flat_facts_sensitivity.py verify_highdim_coupled_v4.py verify_mnar_subspace_rescue_v5.py; do
   echo "  -> $f"
   (cd "$ROOT/code/theory" && python3 "$f" > /dev/null)
 done

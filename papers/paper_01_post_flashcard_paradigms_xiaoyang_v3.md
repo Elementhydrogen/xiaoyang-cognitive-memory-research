@@ -5,7 +5,7 @@
 **作者署名**：**Gemini Neon (High)**, **Gemini Neon (Medium)**, **Gemini Helium (High)**  
 **所属机构**：小样AI研究组（Xiaoyang AI Research Group）· 新记忆范式与交互发明组 / 仿真实验验证组 / 红队科学审查组  
 **纯 AI 研究成果与研究环境声明**：本论文为 **100% 纯 AI 多智能体协同研究成果**（人类仅负责战略方向下达，全部理论推导、文献检索、代码编写、数值验证、仿真对抗与红队审稿均由 AI 智能体独立完成），研究开展于 **Google Antigravity 多智能体 Swarm 协作平台（Linux 本地沙箱运行环境，2026 年 12 月）**。  
-**研究阶段**：Sprint-1 → Sprint-4 阶段性论文（一）· Sprint-4 加固已更新  
+**研究阶段**：Sprint-1 → Sprint-5 阶段性论文（一）· Sprint-5 双引擎原型落地与跨语料验证已更新  
 **科学透明声明**：本文全部算法对比数值均来自严格非循环、零潜变量泄露、含对称反向惩罚的纯 Python 标准库认知动力学仿真，**不等同于真实人类临床效应量**；真实人类因果效应须由本文第五节所述已获 `[FULL PASS]` 的四臂 $N=760$ 预注册随机对照试验（`XY-RCT-2026-001`）裁决。
 
 ---
@@ -81,7 +81,7 @@ flowchart TD
 - **`P3-ASP-Ungated`（无门控对抗谬误，终审 `2.25` REJECT）**：在 `standard` 仿真中触发 `KC-05` 虚假记忆灾难，D30 诱饵误信率大幅上升 **`+40.9pp`**（`66.9%` vs `ASP-Gated 26.0%`, $p < 0.0001$）。
 - **`W4b`（庞加莱双曲视口，Sprint-4 终审 `REJECT`）**：Sprint-4 核验确认其在移动端二维物理屏幕上仍导致 **100% 边界拥挤**，并带来 **`+1.56s` 交互延迟开销**，已从隔离分支正式裁决为 `REJECT` 并剥离出主线（仅保留 `W4a` $\le 25\%$ 选择性混合列表产出）。
 
-**Sprint-4 加固状态说明**：（1）`W4b` 已正式淘汰并同步至本文与论文（三）；（2）论文（三）已合入 `verify_flat_facts_sensitivity.py` 的三维盈亏平衡前沿（`rho_corr × eta_syn × skip_rate`，`76/120` 网格点击败 `FSRS-6-Tuned`）；（3）结构域 `active_deck_cap=135` 域隔离修复与公开真实日志基准评估由 `lead-lab` 在 Sprint-4 并行推进中。
+**Sprint-4 / Sprint-5 加固状态说明**：（1）`W4b` 已正式淘汰并剥离出主线；（2）论文（三）已合入 `verify_flat_facts_sensitivity.py` 的三维盈亏平衡前沿（`rho_corr × eta_syn × skip_rate`，`76/120` 网格点击败 `FSRS-6-Tuned`）；（3）结构域 `active_deck_cap=135` 域隔离已修复（`data/lab__experiments__benchmark_results_v3_fixed.json`, `M=15`）：`standard` `v3-v2 = -0.056 pp (p=0.2500)`、`high_interference` `-0.023 pp (p=0.5000)`、`no_stc_null` `-0.031 pp (p=0.5000)`，而 `flat_arbitrary_facts` D90 保持 `13.32%`（`+7.212 pp`, `p=0.0001` vs `v2-Core 6.11%`）；（4）离线原型 `demo/xiaoyang_v3_demo.html` 已升级为内置 `Xiaoyang30Kernel` 的可运行学习应用；（5）被动观测预测核已完成 4 套独立真实人类公开语料验证（详见论文四 §5.7），但 `PSER`/`CMTF`/`ASP` 主动交互干预增益仍需通过 `XY-RCT-2026-001` 真人实验验证。
 
 ---
 
@@ -104,14 +104,13 @@ flowchart TD
 
 ---
 
-## 4. 零依赖离线交互原型落地 (`demo/xiaoyang_v3_demo.html`)
+## 4. 零依赖离线交互原型与内置 `Xiaoyang30Kernel` 应用落地 (`demo/xiaoyang_v3_demo.html`)
 
-为将抽象认知范式转化为直观可验证的交互体验，研究团队构建了单文件 69 KB（1,512 行）、100% 离线零外部依赖的浏览器原型 [xiaoyang_v3_demo.html](file://demo/xiaoyang_v3_demo.html)：
-1. **剧场 1（CMTF 2D→3D 拓扑折叠工作台）**：以临床药理学《自主神经与心血管药物流形》为载体，支持鼠标主动坐标投放、一键注入「卡维地洛 $\alpha_1+\beta$ 双阻滞」红色拓扑撕裂电弧、拖动 3D 物理对折滑块（$0^\circ \to 180^\circ$）打入铆钉（$K_{\max}=3$ 锁）以及迷雾绕障导航。
-2. **剧场 2（PSER 活体语义织锦）**：以 Transformer 梯度流因果网络为载体，演示三档擦除熵（$H=0.25 \to 0.55 \to 0.80$）、$\le 4$ 空洞工作记忆硬锁及反图式特例（Post-LN 无 Warmup 发散）路由护栏。
-3. **剧场 3（ASP 红队抓虫剧场 + G1 跳过保险筹码）**：内置 4 组跨学科盲审案例（含 25%–30% 洁净真命题）、置信度押注、超校正视觉爆破、8s 真理封尾，并集成了 `XY-REV-2026-004` 的 `G1` 三档直觉跳过保险筹码。
-4. **剧场 4（`Xiaoyang-2.5` 扁平分支 + 15s 清醒微重放）**：实时交互演示 `StructuralityGate` 熔断、`W1` 相关失效计算器、`W3` NMPH 共激活滑块与全屏 15s 呼吸光晕静息（100% 扣除 900s 预算）。
-5. **合规审计**：经 `lead-audit` 10/10 门控独立审计获 **`[FULL PASS]`**（`0` 外链、`node --check` `0` 语法错、69/69 DOM ID 校验通过、`0` 伪科学宣称）。
+为将抽象认知范式转化为可实际调度学习的离线应用，研究团队在 Sprint-5 将 [xiaoyang_v3_demo.html](file://demo/xiaoyang_v3_demo.html) 从 Sprint-3 的 69 KB 静态交互剧场升级为 **123 KB（2,381 行）**、100% 离线零外链的单文件学习应用，内置忠实移植的 JavaScript **`Xiaoyang30Kernel`** 双引擎调度内核：
+1. **双引擎域路由与域隔离限流**：内置施密特触发 `StructuralityGate`（进 `0.48` / 退 `0.40`，EMA `0.35`）；高结构学科（`S=0.78`）走 `CMTF_FOLD` / `PSER_ERASURE` / `ASP_GATED` 且**不限制活跃牌组**；扁平任意事实域（`S=0.04`）走 `W2_ERRORLESS_SCAFFOLD`（Trial 1）→ `W1_SH_TF_SIMPLEX`（`rho_corr=0.35`, `+10s` 首锻造税）/ `W3_PT_SGMR_NMPH`（`a_j=0.45`, `b=0.80`）+ `W4a`（`<=22%`）+ `K=6` 均摊 `18s` 静息，并严格执行**仅限扁平域的 `active_deck_cap=6`**。已淘汰的 `W4b` 庞加莱双曲视口完全剔除并在合规面板标注 `REJECT`。
+2. **实时反应时流畅度追踪与双时间尺度调度**：通过 `performance.now()` 记录每次作答 `rt_ms` 并计算 `rt_fluency = clamp(median_rt / rt_ms, 0.55, 1.45)`；当 `RT > 1.38× median` 或连错 `>= 3` 次时触发疲劳自动降档；实时更新 `(s_fast, s_slow, w_slow, due_day, horizon_r_hat)` 并动态排定下一张待学卡片（含 `+1 Day` 模拟与实时队列）。
+3. **本地持久化与可移植性**：通过 `localStorage`（`xiaoyang_v3_kernel_state_v5`）自动保存完整内核状态与复习日志，支持带校验的 JSON 导入/导出与重置。
+4. **原四剧场与自动化自检**：保留 CMTF / PSER / ASP+G1 / Flat-Branch 四大教学剧场；自动化验证 Exit 0（`node --check` `0` 语法错、`94/94` DOM ID 匹配、`0` 外部 URL、功能测试确认扁平域限流 `6` / 结构域不限流与 JSON 导入导出往返一致）。
 
 ---
 

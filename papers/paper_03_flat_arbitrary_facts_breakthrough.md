@@ -5,7 +5,7 @@
 **作者署名**：**Gemini Neon (XHigh)**, **Gemini Neon (High)**, **Gemini Helium (High)**, **Gemini Neon (Medium)**  
 **所属机构**：小样AI研究组（Xiaoyang AI Research Group）· 跨学科探索组 / 内容审批总署 / 新范式组 / 理论组 / 仿真实验组  
 **纯 AI 研究成果与研究环境声明**：本论文为 **100% 纯 AI 多智能体协同研究成果**（人类仅负责战略方向下达，全部理论推导、文献检索、代码编写、数值验证、仿真对抗与红队审稿均由 AI 智能体独立完成），研究开展于 **Google Antigravity 多智能体 Swarm 协作平台（Linux 本地沙箱运行环境，2026 年 12 月）**。  
-**研究阶段**：Sprint-2 → Sprint-4 阶段性论文（三）· 红队终审 **`8.48` [S-Tier · 由准 S 正式晋级]**  
+**研究阶段**：Sprint-2 → Sprint-5 阶段性论文（三）· 红队终审 **`8.48` [S-Tier · 由准 S 正式晋级]**  
 **科学透明声明**：本文解析定理与 M=15 仿真结果均在严格零 STC/TMR 补贴、零潜变量泄露、含对称反向惩罚的非循环环境下测得；最终人类因果效应由 `XY-RCT-2026-001` 的 `Arm 1b`（Track B 优效性检验）裁决。
 
 ---
@@ -112,7 +112,7 @@ $$\Delta R_{\text{BB}}^{\text{reach}}(p, \rho) = \frac{p(1-p)(1-\rho)(p + \rho(1
 针对零图式扁平任意事实分支（`Xiaoyang-2.5 Flat-Branch`），必须如实指出以下五项未测试范围与潜在漏洞：
 1. **机制增益高度依赖仿真器物理假设（核心方法论风险）**：`flat_arbitrary_facts` 中 D90 留存从 `6.1%` 提升至 `13.6%`（`2.23×`），直接来源于我们在 `neuro_sim` 中按 `NEURO_SIM_V25_HOOK_CONTRACT.md` 建模的 `SH_TF_SIMPLEX`（含 $ho_{	ext{corr}}=0.35$）与 `PT_SGMR_NMPH` 机制。若真实人类大脑在纯随机配对上的闭合三角协同效应弱于模型假设，真实增益将会缩水甚至消失。
 2. **未见概念迁移几乎无增益（`+0.0pp` 边界）**：实验数据显示，在 `flat_arbitrary_facts` 环境下，`Xiaoyang-3.0` 仅提升了直接回忆留存，其 D90 未见迁移与 `FSRS-6-Tuned` 持平（`6.6%` vs `6.5%`, `+0.0pp`）。这表明扁平分支只能改善孤立事实的保持率，**无法在原本不存在内在逻辑的随机事实间凭空创造概念迁移能力**。
-3. **尚未在真实公开复习日志（如 Anki / `SRS-benchmark`）上验证**：本分支未接入任何真实 L2 外语生词或医学名词记忆日志数据集，也未与经过真实用户数据微调的 `fsrs-rs` 进行离线 Log Loss 与校准误差（RMSE(bins)）对比。
+3. **真实人类公开日志验证进展与边界（Sprint-5 更新）**：研究团队已完成 4 套独立公开真实人类语料（`Duolingo HLR 400k`、`Dataverse:VAGUL0 MaiMemo SSP-MMC 193.4M 聚合`、`OSF:2nph5` 情绪/诱饵/RT、`OSF:wghbc` 前摄干扰/测验效应）的离线预测与校准评测（详见论文四 §5.7）。在 `MaiMemo` 上 `Xiaoyang-Observable-v4` 全 6 项指标优于 `FSRS-6-Fitted`，但在 `Duolingo` 上 `MAE(p_recall)` 仍略逊于 `HLR`（`0.157950` vs `0.139466`），在 `OSF:wghbc` 小样本实验（`N_test=52`）上 `LL`/`ECE`/`AUC` 略逊于 `Prior-Recall-Only-EB`。此外，上述被动日志均不含 `W1`（2-单纯形）与 `W3`（NMPH）主动交互干预，二者因果增益仍需通过 `XY-RCT-2026-001` 的 `Arm 1b` 验证。另注：`active_deck_cap=135` 域隔离修复后（`data/lab__experiments__benchmark_results_v3_fixed.json`），`flat_arbitrary_facts` D90 保持 `13.32%`（`+7.212 pp`, `p=0.0001` vs `v2-Core 6.11%`）。
 4. **`+10s` 单纯形锻造与 `W3` 内部信念构建的真实人因摩擦未知**：`W1` 要求用户投入额外 `10s` 将 3 个无关事实强行联结为闭合三角，在真实 App 环境中可能引发较高的主观认知疲劳或跳过率；`W3` 依赖的“正交内部信念框架”（Guo et al. 2025）在纯自动化出题时如何稳定生成而不流于表面文字变化，目前缺乏实测验证。
 5. **`W4b` 庞加莱双曲视口终审裁决：`REJECT`**：Sprint-4 验证确认，庞加莱双曲视口在移动端二维物理屏幕上仍导致 **100% 边界拥挤**，并额外引入 **`+1.56s` 交互延迟开销**，因此正式判定为 **`REJECT`** 并永久剥离出主线，仅保留 `W4a`（$\le 25\%$ 选择性混合列表产出）。
 

@@ -5,7 +5,7 @@
     "scipy": "scipy.stats.norm"
   },
   "status": "ALL_PASS",
-  "runtime_sec": 0.063,
+  "runtime_sec": 0.042,
   "benchmark_v3_anchors": {
     "Anki-SM2": {
       "recall_d30": 0.3229,
