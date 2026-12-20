@@ -826,6 +826,495 @@ def run_c2_bidirectional_gate_rd_fix(n_items: int = 10000) -> dict[str, Any]:
     }
 
 
+def _c3_bh_fdr_from_se(
+    mu_vec: list[float],
+    se_val: float,
+    pairs: list[tuple[int, int]],
+    q_fdr: float = 0.01,
+) -> set[tuple[int, int]]:
+    """One-sided Benjamini-Hochberg FDR edge selector using a supplied standard error."""
+    m = len(mu_vec)
+    pvals: list[tuple[float, int]] = []
+    for e in range(m):
+        z = mu_vec[e] / max(1e-12, se_val)
+        p = 0.5 * math.erfc(z / math.sqrt(2.0))
+        pvals.append((p, e))
+    pvals.sort(key=lambda x: x[0])
+
+    k_star = 0
+    for rank_idx, (pv, _) in enumerate(pvals, start=1):
+        if pv <= (rank_idx / m) * q_fdr:
+            k_star = rank_idx
+    if k_star == 0:
+        return set()
+    p_cut = pvals[k_star - 1][0]
+    return {pairs[e] for pv, e in pvals if pv <= p_cut}
+
+
+def _c3_spiked_wigner_eb(
+    mu_vec: list[float],
+    s_entry: float,
+    n_items: int,
+    pairs: list[tuple[int, int]],
+    delta_w: float = 0.15,
+    r_max: int = 6,
+) -> tuple[list[float], float, float, float, bool]:
+    """
+    Spiked-Wigner Empirical-Bayes Spectral Shrinkage (Benaych-Georges & Nadakuditi 2011;
+    Gavish & Donoho 2017). Strictly DP post-processing, zero oracle access.
+
+    Condition C1 (content-reviewer #56): shift M = S_hat + B*I_n to PSD via Gershgorin bound B,
+    deflate M by the SHIFTED eigenvalue lam_shift (M -= lam_shift * u u^T, sending the mode to 0,
+    NOT B), and apply gating + optimal shrinkage using the UNSHIFTED lam = lam_shift - B.
+
+    Returns: (denoised_vec, s_eb, se_safe, r_eff, floor_active)
+    """
+    s_mat = [[0.0] * n_items for _ in range(n_items)]
+    for idx, (i, j) in enumerate(pairs):
+        val = mu_vec[idx]
+        s_mat[i][j] = val
+        s_mat[j][i] = val
+
+    tau_w = math.sqrt(max(1, n_items - 1)) * max(1e-12, s_entry)
+    thresh = (1.0 + delta_w) * 2.0 * tau_w
+
+    b_shift = max(sum(abs(s_mat[i][j]) for j in range(n_items)) for i in range(n_items)) + 1e-12
+    m_mat = [[s_mat[i][j] + (b_shift if i == j else 0.0) for j in range(n_items)] for i in range(n_items)]
+
+    kept_eigs: list[tuple[float, float, list[float]]] = []  # (lam_unshifted, eta_star, u)
+    for k in range(r_max):
+        # Deterministic orthogonal-like initialization varying by mode k
+        u = [math.cos(2.0 * math.pi * (k + 1) * (i + 0.5) / n_items) for i in range(n_items)]
+        # Orthogonalize against previous eigenvectors
+        for _, _, prev_u in kept_eigs:
+            dot = sum(u[i] * prev_u[i] for i in range(n_items))
+            u = [u[i] - dot * prev_u[i] for i in range(n_items)]
+        un = math.sqrt(sum(x * x for x in u))
+        if un < 1e-12:
+            break
+        u = [x / un for x in u]
+
+        for _ in range(45):
+            nu = [sum(m_mat[i][j] * u[j] for j in range(n_items)) for i in range(n_items)]
+            for _, _, prev_u in kept_eigs:
+                dot = sum(nu[i] * prev_u[i] for i in range(n_items))
+                nu = [nu[i] - dot * prev_u[i] for i in range(n_items)]
+            nn = math.sqrt(sum(x * x for x in nu))
+            if nn < 1e-12:
+                break
+            u = [x / nn for x in nu]
+
+        lam_shift = sum(u[i] * sum(m_mat[i][j] * u[j] for j in range(n_items)) for i in range(n_items))
+        lam_unshifted = lam_shift - b_shift
+        if lam_unshifted <= thresh:
+            break
+        eta_star = math.sqrt(max(0.0, lam_unshifted * lam_unshifted - 4.0 * tau_w * tau_w))
+        kept_eigs.append((lam_unshifted, eta_star, u))
+        # Condition C1: deflate by SHIFTED lam_shift so mode goes to 0 (not B)
+        for i in range(n_items):
+            ui = lam_shift * u[i]
+            row = m_mat[i]
+            for j in range(n_items):
+                row[j] -= ui * u[j]
+
+    if not kept_eigs:
+        return [0.0] * len(mu_vec), 0.0, s_entry, 0.0, False
+
+    r_eff = sum((eta / lam) ** 2 for lam, eta, _ in kept_eigs)
+    eb_factor = math.sqrt(max(0.0, r_eff * (2.0 * n_items - r_eff)) / max(1.0, n_items * (n_items - 1)))
+    s_eb = s_entry * eb_factor
+    floor_active = eb_factor < 0.50
+    se_safe = s_entry * max(0.50, eb_factor)
+
+    denoised = [0.0] * len(mu_vec)
+    for idx, (i, j) in enumerate(pairs):
+        val = 0.0
+        for _, eta, u in kept_eigs:
+            val += eta * u[i] * u[j]
+        denoised[idx] = val
+    return denoised, s_eb, se_safe, r_eff, floor_active
+
+
+def run_c3_s6_wigner_fusion(seeds: list[int]) -> dict[str, Any]:
+    """
+    Sprint-6 C3 Fix (wild_frontier_s6_minority_and_c2.md, approved #56 with C1-C3):
+      - Pooled across-cohort noise variance (eliminates small-N_eff variance jitter)
+      - Spiked-Wigner Empirical-Bayes spectral shrinkage (exact DP post-processing)
+      - Denoised online posterior routing + inverse-variance local+federated fusion
+      - Conservative SE_safe floor >= 0.50 * s_post into one-sided BH-FDR (q=0.01)
+      - Mandatory stress check (shift_10pct) + C3-Flat-Null & C3-Hybrid-Partial controls
+    """
+    n_items = 24
+    n_u = 100
+    s_client = 35
+    dp_sigma = 0.08
+    delta_m = 0.35
+    delta_w = 0.15
+    q_fdr = 0.01
+    pairs = [(i, j) for i in range(n_items) for j in range(i + 1, n_items)]
+    m = len(pairs)
+    pop0 = [i // 8 for i in range(n_items)]
+    pop1 = [(i + 4) // 8 % 3 for i in range(n_items)]
+    true_edges_0 = {(i, j) for i, j in pairs if pop0[i] == pop0[j]}
+    true_edges_1 = {(i, j) for i, j in pairs if pop1[i] == pop1[j]}
+    hybrid_true_edges = {(i, j) for i, j in pairs if i < 8 and j < 8}
+    hybrid_flat_pairs = {(i, j) for i, j in pairs if i >= 8 and j >= 8}
+
+    def gen_client_vec(rng: random.Random, mode: str, n_sess: int, add_dp: bool) -> list[float]:
+        errs: list[list[float]] = []
+        for _ in range(n_sess):
+            fat = rng.gauss(0.0, 0.75)
+            if mode == "flat":
+                row = [1.0 if (fat + 0.85 * rng.gauss(0.0, 1.0)) > 0.0 else 0.0 for _ in range(n_items)]
+            elif mode == "hybrid":
+                c0 = rng.gauss(0.0, 1.0)
+                row = [
+                    1.0 if (fat + (0.90 * c0 + 0.50 * rng.gauss(0.0, 1.0) if i < 8 else 0.85 * rng.gauss(0.0, 1.0))) > 0.0 else 0.0
+                    for i in range(n_items)
+                ]
+            else:
+                pop = pop1 if mode == "pop1" else pop0
+                cz = [rng.gauss(0.0, 1.0) for _ in range(3)]
+                row = [1.0 if (fat + 0.90 * cz[pop[i]] + 0.50 * rng.gauss(0.0, 1.0)) > 0.0 else 0.0 for i in range(n_items)]
+            mu = sum(row) / n_items
+            errs.append([x - mu for x in row])
+        means = [sum(errs[s][i] for s in range(n_sess)) / n_sess for i in range(n_items)]
+        vec = [0.0] * m
+        for idx, (i, j) in enumerate(pairs):
+            c = sum((errs[s][i] - means[i]) * (errs[s][j] - means[j]) for s in range(n_sess)) / n_sess
+            vec[idx] = c + (rng.gauss(0.0, dp_sigma) if add_dp else 0.0)
+        return vec
+
+    def eval_regime(mismatch_frac: float | None, regime: str = "standard", s_target_warm: int = 15) -> dict[str, Any]:
+        cold_f1s, cold_fprs = [], []
+        warm_f1s, warm_fprs = [], []
+        hybrid_flat_fprs = []
+        r_effs_cold, floor_rates_cold = [], []
+        r_effs_warm, floor_rates_warm = [], []
+        drift_triggers = 0
+
+        for sd in seeds:
+            tag = 999 if regime == "flat" else (888 if regime == "hybrid" else int((mismatch_frac or 0.0) * 1000))
+            rng = random.Random(sd + 9000 + tag)
+            vecs: list[list[float]] = []
+            for u in range(n_u):
+                if regime in ("flat", "hybrid"):
+                    vecs.append(gen_client_vec(rng, regime, s_client, add_dp=True))
+                else:
+                    shifted = (u / n_u) < (mismatch_frac or 0.0)
+                    vecs.append(gen_client_vec(rng, "pop1" if shifted else "pop0", s_client, add_dp=True))
+
+            mean_v = [sum(vecs[u][e] for u in range(n_u)) / n_u for e in range(m)]
+            vc = [[vecs[u][e] - mean_v[e] for e in range(m)] for u in range(n_u)]
+            gram = [[0.0] * n_u for _ in range(n_u)]
+            for u in range(n_u):
+                ru = vc[u]
+                for w in range(u, n_u):
+                    rw = vc[w]
+                    val = sum(ru[e] * rw[e] for e in range(m)) / n_u
+                    gram[u][w] = val
+                    gram[w][u] = val
+            lam1, q1 = _c3_power_iter_top_eig(gram, n_iters=30)
+            tr_g = sum(gram[u][u] for u in range(n_u))
+            sigma_bulk2 = max(1e-9, (tr_g - lam1) / (m * (n_u - 2) / n_u))
+            lam_plus = sigma_bulk2 * (1.0 + math.sqrt(m / n_u)) ** 2
+            ratio = lam1 / max(1e-12, lam_plus)
+
+            if regime == "standard" and ratio > (1.0 + delta_m):
+                drift_triggers += 1
+                idx0 = [u for u in range(n_u) if q1[u] >= 0.0]
+                idx1 = [u for u in range(n_u) if q1[u] < 0.0]
+                if not idx0 or not idx1:
+                    idx0 = list(range(n_u // 2))
+                    idx1 = list(range(n_u // 2, n_u))
+                mu_em = [
+                    [sum(vecs[u][e] for u in idx0) / len(idx0) for e in range(m)],
+                    [sum(vecs[u][e] for u in idx1) / len(idx1) for e in range(m)],
+                ]
+                pi_em = [len(idx0) / n_u, len(idx1) / n_u]
+                r_em = [[1.0 if (u in idx0) else 0.0, 1.0 if (u in idx1) else 0.0] for u in range(n_u)]
+                for _ in range(10):
+                    rss_tot = 0.0
+                    for u in range(n_u):
+                        vu = vecs[u]
+                        for c in range(2):
+                            mc = mu_em[c]
+                            rss_tot += r_em[u][c] * sum((vu[e] - mc[e]) ** 2 for e in range(m))
+                    sigma_t2 = max(1e-6, rss_tot / (n_u * m))
+                    for u in range(n_u):
+                        vu = vecs[u]
+                        l0 = math.log(max(1e-9, pi_em[0])) - sum((vu[e] - mu_em[0][e]) ** 2 for e in range(m)) / (2.0 * sigma_t2)
+                        l1 = math.log(max(1e-9, pi_em[1])) - sum((vu[e] - mu_em[1][e]) ** 2 for e in range(m)) / (2.0 * sigma_t2)
+                        lm = max(l0, l1)
+                        e0, e1 = math.exp(l0 - lm), math.exp(l1 - lm)
+                        r_em[u][0] = e0 / (e0 + e1)
+                        r_em[u][1] = e1 / (e0 + e1)
+                    for c in range(2):
+                        rc_sum = max(1e-9, sum(r_em[u][c] for u in range(n_u)))
+                        pi_em[c] = rc_sum / n_u
+                        mu_em[c] = [sum(r_em[u][c] * vecs[u][e] for u in range(n_u)) / rc_sum for e in range(m)]
+                k_comp = 2
+            else:
+                if ratio > (1.0 + delta_m):
+                    drift_triggers += 1
+                mu_em = [mean_v]
+                pi_em = [1.0]
+                r_em = [[1.0] for _ in range(n_u)]
+                k_comp = 1
+
+            # Step 1: Pooled across-cohort noise variance
+            rss_pool = 0.0
+            for u in range(n_u):
+                vu = vecs[u]
+                for c in range(k_comp):
+                    mc = mu_em[c]
+                    rss_pool += r_em[u][c] * sum((vu[e] - mc[e]) ** 2 for e in range(m))
+            sigma_pooled2 = max(1e-8, rss_pool / (m * max(1, n_u - k_comp)))
+            s_fed2_list = []
+            wigner_list = []
+            for c in range(k_comp):
+                rc_s = max(1e-9, sum(r_em[u][c] for u in range(n_u)))
+                wc = [r_em[u][c] / rc_s for u in range(n_u)]
+                n_eff_c = 1.0 / max(1e-12, sum(ww * ww for ww in wc))
+                s_fed2 = sigma_pooled2 / n_eff_c
+                s_fed2_list.append(s_fed2)
+                wigner_list.append(_c3_spiked_wigner_eb(mu_em[c], math.sqrt(s_fed2), n_items, pairs, delta_w=delta_w))
+
+            # Cold-start majority (or single) component
+            c_maj = 0 if k_comp == 1 else (0 if pi_em[0] >= pi_em[1] else 1)
+            mu_eb_c, _, se_safe_c, r_eff_c, fl_c = wigner_list[c_maj]
+            r_effs_cold.append(r_eff_c)
+            floor_rates_cold.append(1.0 if fl_c else 0.0)
+            # Condition C2: safe abstention when r_eff == 0
+            pred_cold = set() if r_eff_c == 0.0 else _c3_bh_fdr_from_se(mu_eb_c, se_safe_c, pairs, q_fdr=q_fdr)
+            true_c = set() if regime == "flat" else (hybrid_true_edges if regime == "hybrid" else true_edges_0)
+            cf1, cfpr = _score_edge_f1(pred_cold, true_c, m)
+            cold_f1s.append(cf1)
+            cold_fprs.append(cfpr)
+            if regime == "hybrid":
+                fp_flat = len(pred_cold & hybrid_flat_pairs)
+                hybrid_flat_fprs.append(fp_flat / max(1, len(hybrid_flat_pairs)))
+
+            # Warm-start minority learner (S_target=15): denoised routing + precision-weighted fusion
+            if regime == "standard" and (mismatch_frac or 0.0) > 0.0 and k_comp == 2:
+                v_tgt = gen_client_vec(rng, "pop1", s_target_warm, add_dp=False)
+                # Component-invariant target variance estimate
+                base_var = max(
+                    1e-4,
+                    min(sum((v_tgt[e] - wigner_list[c][0][e]) ** 2 for e in range(m)) / m for c in range(2)),
+                )
+                scores = []
+                for c in range(2):
+                    mu_tilde, s_eb_c, _, _, _ = wigner_list[c]
+                    tot_var = base_var + s_eb_c * s_eb_c
+                    d2 = sum((v_tgt[e] - mu_tilde[e]) ** 2 for e in range(m))
+                    scores.append(math.log(max(1e-9, pi_em[c])) - 0.5 * m * math.log(tot_var) - d2 / (2.0 * tot_var))
+                c_star = 0 if scores[0] >= scores[1] else 1
+
+                # Inverse-variance local + federated fusion (zero oracle)
+                s_fed2_star = s_fed2_list[c_star]
+                raw_diff_var = sum((v_tgt[e] - mu_em[c_star][e]) ** 2 for e in range(m)) / m
+                sigma_tgt_noise2 = max(1e-4, raw_diff_var - s_fed2_star)
+                w_fed = 1.0 / s_fed2_star
+                w_tgt = 1.0 / sigma_tgt_noise2
+                mu_post = [(w_fed * mu_em[c_star][e] + w_tgt * v_tgt[e]) / (w_fed + w_tgt) for e in range(m)]
+                s_post = 1.0 / math.sqrt(w_fed + w_tgt)
+
+                mu_eb_w, _, se_safe_w, r_eff_w, fl_w = _c3_spiked_wigner_eb(mu_post, s_post, n_items, pairs, delta_w=delta_w)
+                r_effs_warm.append(r_eff_w)
+                floor_rates_warm.append(1.0 if fl_w else 0.0)
+                pred_warm = set() if r_eff_w == 0.0 else _c3_bh_fdr_from_se(mu_eb_w, se_safe_w, pairs, q_fdr=q_fdr)
+                wf1, wfpr = _score_edge_f1(pred_warm, true_edges_1, m)
+                warm_f1s.append(wf1)
+                warm_fprs.append(wfpr)
+
+        out: dict[str, Any] = {
+            "cold_f1_mean": round(statistics.mean(cold_f1s), 4),
+            "cold_f1_std": round(statistics.stdev(cold_f1s), 4) if len(cold_f1s) > 1 else 0.0,
+            "cold_fpr_mean": round(statistics.mean(cold_fprs), 4),
+            "drift_trigger_rate": round(drift_triggers / len(seeds), 4),
+            "cold_mean_r_eff": round(statistics.mean(r_effs_cold), 4),
+            "cold_se_safe_floor_active_rate": round(statistics.mean(floor_rates_cold), 4),
+        }
+        if warm_f1s:
+            out["warm_minority_s15_f1_mean"] = round(statistics.mean(warm_f1s), 4)
+            out["warm_minority_s15_f1_std"] = round(statistics.stdev(warm_f1s), 4) if len(warm_f1s) > 1 else 0.0
+            out["warm_minority_s15_fpr_mean"] = round(statistics.mean(warm_fprs), 4)
+            out["warm_mean_r_eff"] = round(statistics.mean(r_effs_warm), 4)
+            out["warm_se_safe_floor_active_rate"] = round(statistics.mean(floor_rates_warm), 4)
+        if hybrid_flat_fprs:
+            out["flat_16_items_fpr_mean"] = round(statistics.mean(hybrid_flat_fprs), 4)
+            out["flat_16_items_fpr_max"] = round(max(hybrid_flat_fprs), 4)
+        return out
+
+    return {
+        "delta_m_margin": delta_m,
+        "delta_w_wigner": delta_w,
+        "bh_fdr_q": q_fdr,
+        "m_seeds": len(seeds),
+        "iid_0pct": eval_regime(0.0),
+        "shift_10pct_stress": eval_regime(0.10),
+        "shift_20pct": eval_regime(0.20),
+        "shift_40pct": eval_regime(0.40),
+        "shift_48pct": eval_regime(0.48),
+        "flat_null_control": eval_regime(None, regime="flat"),
+        "hybrid_partial_control": eval_regime(None, regime="hybrid"),
+    }
+
+
+def run_c2_s6_dual_verifier_cascade(n_items: int = 10000) -> dict[str, Any]:
+    """
+    Sprint-6 C2 Fix (wild_frontier_s6_minority_and_c2.md, approved #56 with C4):
+      - Exact Sprint-4/5 raw generator (red ~ U(0.3, 0.9), p_hal=0.15, hal_sev=0.04)
+      - Cascaded decorrelated dual verifier modeled with bivariate Gaussian copula (rho_tet):
+          V1: bidirectional NLI (TPR_1=0.96, FPR_1=0.10)
+          V2: lightweight prompt-perturbation / symbolic check (TPR_2=0.85, FPR_2=0.06)
+      - Condition C4: V2 invoked STRICTLY when v1_pass and red_ok; compute cost computed directly
+        from counted calls: effective_cost_units = gen + 0.25*v1 + 0.15*v2.
+      - Includes full rho_tet sweep {0.0, 0.35, 0.50, 0.70, 0.90, 1.0} (1.0 = duplicate negative ctrl)
+        and high-entropy stress check hv, hp ~ U(2.5, 4.5).
+    """
+    norm = statistics.NormalDist()
+    tpr1, fpr1 = 0.96, 0.10
+    tpr2, fpr2 = 0.85, 0.06
+    t1 = norm.inv_cdf(tpr1)
+    t2 = norm.inv_cdf(tpr2)
+    s1 = norm.inv_cdf(1.0 - fpr1)
+    s2 = norm.inv_cdf(1.0 - fpr2)
+
+    c_vis, c_phon = 4.0, 4.0
+    p_hal_base = 0.15
+    hal_sev = 0.04
+    p_omit = 0.03
+    omit_sev = 0.025
+    tau_red = 0.20
+    tau_red_max = 0.35
+    r_min = 0.08
+    sigma_mi = 0.08
+    rho_retry = 0.25
+    k_max = 3
+
+    def sim_cascade(seed: int, rho_tet: float, h_low: float = 2.0, h_high: float = 3.6) -> dict[str, float]:
+        rng = random.Random(seed)
+        orth_scale = math.sqrt(max(0.0, 1.0 - rho_tet * rho_tet))
+        distortions: list[float] = []
+        raw_distortions: list[float] = []
+        hal_escaped = 0
+        omit_escaped = 0
+        abstained = 0
+        gen_calls = 0
+        v1_calls = 0
+        v2_calls = 0
+
+        for _ in range(n_items):
+            hv = rng.uniform(h_low, h_high)
+            hp = rng.uniform(h_low, h_high)
+            ht = hv + hp
+            d_info = max(0.0, 1.0 - (min(hv, c_vis) + min(hp, c_phon)) / ht)
+            d_fallback = max(0.0, 1.0 - min(ht, c_phon + 1.2) / ht)
+
+            r_raw0 = rng.uniform(0.3, 0.9)
+            h_raw0 = rng.random() < p_hal_base
+            raw_distortions.append(d_info + 0.30 * r_raw0 / ht + (hal_sev if h_raw0 else 0.0))
+
+            accepted = False
+            prev_hal = False
+            chosen_d = d_fallback
+            chosen_hal = False
+            chosen_omit = False
+
+            for k in range(k_max):
+                gen_calls += 1
+                p_h = p_hal_base if k == 0 else (rho_retry + (1.0 - rho_retry) * p_hal_base if prev_hal else p_hal_base)
+                is_hal = rng.random() < p_h
+                prev_hal = is_hal
+
+                r_true = rng.uniform(0.3, 0.9)
+                r_hat = max(0.0, r_true + rng.gauss(0.0, sigma_mi))
+                is_omit = False
+                if r_hat > tau_red:
+                    eta_s = rng.uniform(0.60, 0.75)
+                    r_post = r_min + (1.0 - eta_s) * max(0.0, r_true - r_min)
+                    is_omit = rng.random() < p_omit
+                else:
+                    r_post = r_true
+
+                r_hat_post = max(0.0, r_post + rng.gauss(0.0, sigma_mi))
+                red_ok = r_hat_post <= tau_red_max
+                has_defect = is_hal or is_omit
+
+                # Primary verifier V1 via Gaussian copula
+                v1_calls += 1
+                z1 = rng.gauss(0.0, 1.0)
+                z2 = rho_tet * z1 + orth_scale * rng.gauss(0.0, 1.0)
+                v1_pass = (z1 > t1) if has_defect else (z1 <= s1)
+
+                # Condition C4: invoke V2 STRICTLY when v1_pass and red_ok
+                if v1_pass and red_ok:
+                    v2_calls += 1
+                    v2_pass = (z2 > t2) if has_defect else (z2 <= s2)
+                    if v2_pass:
+                        accepted = True
+                        chosen_hal = is_hal
+                        chosen_omit = is_omit
+                        chosen_d = d_info + 0.30 * r_post / ht + (hal_sev if is_hal else 0.0) + (omit_sev if is_omit else 0.0)
+                        break
+
+            if not accepted:
+                abstained += 1
+                chosen_d = d_fallback
+                chosen_hal = False
+                chosen_omit = False
+
+            if chosen_hal:
+                hal_escaped += 1
+            if chosen_omit:
+                omit_escaped += 1
+            distortions.append(chosen_d)
+
+        n_non_abs = max(1, n_items - abstained)
+        mean_d = statistics.mean(distortions)
+        mean_raw = statistics.mean(raw_distortions)
+        m_gen = gen_calls / n_items
+        m_v1 = v1_calls / n_items
+        m_v2 = v2_calls / n_items
+        eff_cost = m_gen + 0.25 * m_v1 + 0.15 * m_v2
+        return {
+            "mean_distortion": round(mean_d, 4),
+            "raw_baseline_distortion": round(mean_raw, 4),
+            "distortion_reduction_pct": round((1.0 - mean_d / max(1e-9, mean_raw)) * 100.0, 2),
+            "escaped_hal_overall_pct": round((hal_escaped / n_items) * 100.0, 3),
+            "escaped_hal_conditional_pct": round((hal_escaped / n_non_abs) * 100.0, 3),
+            "escaped_omit_overall_pct": round((omit_escaped / n_items) * 100.0, 3),
+            "abstention_rate_pct": round((abstained / n_items) * 100.0, 3),
+            "mean_gen_calls_per_item": round(m_gen, 3),
+            "mean_v1_calls_per_item": round(m_v1, 3),
+            "mean_v2_calls_per_item": round(m_v2, 3),
+            "effective_cost_units": round(eff_cost, 3),
+        }
+
+    sweep = {
+        f"rho_{int(r * 100):03d}": sim_cascade(30600 + int(r * 100), rho_tet=r)
+        for r in (0.0, 0.35, 0.50, 0.70, 0.90, 1.0)
+    }
+    high_ent = sim_cascade(30699, rho_tet=0.35, h_low=2.5, h_high=4.5)
+
+    return {
+        "n_items_per_setting": n_items,
+        "operating_params": {
+            "tpr1": tpr1, "fpr1": fpr1,
+            "tpr2": tpr2, "fpr2": fpr2,
+            "k_max": k_max, "rho_retry": rho_retry,
+            "r_min_bits": r_min, "sigma_mi_bits": sigma_mi,
+            "cost_weights": {"gen": 1.0, "v1": 0.25, "v2": 0.15},
+        },
+        "primary_rho_035": sweep["rho_035"],
+        "rho_tet_sweep": sweep,
+        "duplicate_verifier_negative_control_rho_100": sweep["rho_100"],
+        "high_entropy_stress_u25_45_rho_035": high_ent,
+    }
+
+
 def run_red_team_ablations(seeds: list[int]) -> dict[str, Any]:
     # 1. C1 oracle vs noisy observable
     oracle_runs = [simulate_one_seed(s, "xiaoyang_c1_c4", "normal_users", use_oracle_s=True) for s in seeds]
@@ -895,6 +1384,10 @@ def run_red_team_ablations(seeds: list[int]) -> dict[str, Any]:
     c3_s5 = run_c3_spectral_em_bh_fix(seeds)
     c2_s5 = run_c2_bidirectional_gate_rd_fix(n_items=10000)
 
+    # 6. Sprint-6 approved C3 minority Wigner-EB fusion & C2 decorrelated dual verifier (#56)
+    c3_s6 = run_c3_s6_wigner_fusion(seeds)
+    c2_s6 = run_c2_s6_dual_verifier_cascade(n_items=10000)
+
     return {
         "c1_oracle_vs_noisy": {
             "oracle_d365_r_mean": round(oracle_r, 4),
@@ -922,6 +1415,10 @@ def run_red_team_ablations(seeds: list[int]) -> dict[str, Any]:
             "c3_spectral_em_bh": c3_s5,
             "c2_bidirectional_gate_rd": c2_s5,
         },
+        "sprint6_c2_c3_fixes": {
+            "c3_wigner_eb_fusion": c3_s6,
+            "c2_dual_verifier_cascade": c2_s6,
+        },
     }
 
 
@@ -942,7 +1439,7 @@ def main() -> None:
 
     results = {
         "meta": {
-            "experiment": "frontier_c1_c4_365d_m15_audit_s5",
+            "experiment": "frontier_c1_c4_365d_m15_audit_s6",
             "m_seeds": M_SEEDS,
             "horizon_days": HORIZON_DAYS,
             "n_items": N_ITEMS,
@@ -950,6 +1447,7 @@ def main() -> None:
             "n_exceptions": N_EXCEP,
             "vacation_gap_days": f"{VACATION_START}-{VACATION_END}",
             "sprint5_fixes": "C3 MP/BBP spectral-EM + BH-FDR (delta_m=0.35, q=0.01); C2 bidirectional entailment gate + redundancy stripping + abstention fallback",
+            "sprint6_fixes": "C3 pooled-variance Spiked-Wigner EB fusion (delta_w=0.15, SE_safe>=0.50*s); C2 cascaded decorrelated dual-verifier Gaussian copula (TPR1=0.96, TPR2=0.85, K_max=3)",
             "disclaimer": "Synthetic longitudinal simulation bounds only; NOT empirical human RCT effect sizes.",
         },
         "normal_users": normal_res,
