@@ -1,0 +1,381 @@
+{
+  "protocol": "Sprint-5 Multi-Corpus Non-Duolingo Real Human Memory Validation (strictly causal, zero future leakage)",
+  "corpora": {
+    "osf_2nph5_emotional_forgetting": {
+      "corpus": "OSF:2nph5 Emotional Forgetting",
+      "source_path": "/tmp/xiaoyang_datasets/emotional_forgetting_2nph5/extracted/exp1_data/processed_data/exp1_memory_data_formatted.csv",
+      "split_protocol": "Strictly causal temporal session split: TRAIN = S1+S2 (4,800 trials) -> TEST = S3 24h delayed (2,400 trials); zero future leakage",
+      "stats": {
+        "total_trials": 7200,
+        "users": 60,
+        "train_trials": 4800,
+        "test_trials": 2400,
+        "train_acc": 0.72083,
+        "test_acc_24h": 0.58125,
+        "test_target_acc_24h": 0.50917,
+        "test_lure_acc_24h": 0.65333,
+        "temporal_leakage_violations": 0
+      },
+      "models": {
+        "SM-2": {
+          "metrics_test": {
+            "logloss": 1.025448,
+            "rmse_bins": 0.32141,
+            "ece": 0.31875,
+            "auc": 0.5,
+            "brier": 0.345,
+            "mae": 0.435
+          },
+          "fitted_on_train": false
+        },
+        "FSRS-6-Default": {
+          "metrics_test": {
+            "logloss": 1.260606,
+            "rmse_bins": 0.367919,
+            "ece": 0.365597,
+            "auc": 0.5,
+            "brier": 0.37706,
+            "mae": 0.427387
+          },
+          "fitted_on_train": false
+        },
+        "FSRS-6-Fitted": {
+          "metrics_test": {
+            "logloss": 0.858491,
+            "rmse_bins": 0.291024,
+            "ece": 0.288083,
+            "auc": 0.5,
+            "brier": 0.32639,
+            "mae": 0.53361
+          },
+          "fitted_on_train": true,
+          "params": {
+            "s0": 0.01832,
+            "decay_w20": 0.44789
+          }
+        },
+        "Xiaoyang-Observable-v4-Base": {
+          "metrics_test": {
+            "logloss": 0.692976,
+            "rmse_bins": 0.105401,
+            "ece": 0.079917,
+            "auc": 0.558071,
+            "brier": 0.249715,
+            "mae": 0.480734
+          },
+          "fitted_on_train": true,
+          "note": "Pre-trial causal: forgetting + online user EB + S1 item EB (no lure/emo, no RT)",
+          "params": {
+            "intercept": 0.41699,
+            "logit_r_raw": 0.2892,
+            "log1p_dt": -0.01071,
+            "eb_user": 0.50728,
+            "eb_item": 1.00098
+          }
+        },
+        "Xiaoyang-Observable-v4+LureEmo": {
+          "metrics_test": {
+            "logloss": 0.678136,
+            "rmse_bins": 0.098188,
+            "ece": 0.065788,
+            "auc": 0.605352,
+            "brier": 0.242177,
+            "mae": 0.468844
+          },
+          "fitted_on_train": true,
+          "note": "Pre-trial causal: adds lure/target & emotional interference context",
+          "params": {
+            "intercept": 0.0244,
+            "logit_r_raw": 0.29396,
+            "log1p_dt": -0.01289,
+            "eb_user": 0.5136,
+            "eb_item": 1.00166,
+            "is_lure": 0.73609,
+            "is_emo": 0.28329,
+            "lure_x_emo": -0.43251
+          }
+        },
+        "Xiaoyang-Observable-v4+PriorRT+Lure": {
+          "metrics_test": {
+            "logloss": 0.677704,
+            "rmse_bins": 0.091299,
+            "ece": 0.064718,
+            "auc": 0.606143,
+            "brier": 0.24195,
+            "mae": 0.468475
+          },
+          "fitted_on_train": true,
+          "note": "Strictly pre-trial causal: adds user prior-session median log-RT",
+          "params": {
+            "intercept": 0.02933,
+            "logit_r_raw": 0.29216,
+            "log1p_dt": -0.01245,
+            "eb_user": 0.50129,
+            "eb_item": 1.00146,
+            "is_lure": 0.73626,
+            "is_emo": 0.28338,
+            "lure_x_emo": -0.43263,
+            "prior_user_log_rt": 0.21268
+          }
+        },
+        "Xiaoyang-Observable-v4+ConcurrentRT+Lure": {
+          "metrics_test": {
+            "logloss": 0.678712,
+            "rmse_bins": 0.095359,
+            "ece": 0.072437,
+            "auc": 0.610014,
+            "brier": 0.242402,
+            "mae": 0.468667
+          },
+          "fitted_on_train": true,
+          "note": "Concurrent response-time fluency readout (observed at trial response; used post-trial for scheduling, NOT pre-trial prediction)",
+          "params": {
+            "intercept": 0.03087,
+            "logit_r_raw": 0.30175,
+            "log1p_dt": -0.01274,
+            "eb_user": 0.5054,
+            "eb_item": 0.97988,
+            "is_lure": 0.74816,
+            "is_emo": 0.29171,
+            "lure_x_emo": -0.42685,
+            "concurrent_rt_fluency": 0.35953
+          }
+        }
+      },
+      "ablations": {
+        "v4_lure_minus_fsrs6_fitted": {
+          "logloss": -0.180355,
+          "rmse_bins": -0.192836,
+          "ece": -0.222295,
+          "auc": 0.105352,
+          "brier": -0.084213
+        },
+        "lure_emo_gain_over_base": {
+          "logloss": -0.01484,
+          "rmse_bins": -0.007213,
+          "ece": -0.014129,
+          "auc": 0.047281,
+          "brier": -0.007538
+        },
+        "prior_rt_gain_over_lure": {
+          "logloss": -0.000432,
+          "rmse_bins": -0.006889,
+          "ece": -0.00107,
+          "auc": 0.000791,
+          "brier": -0.000227
+        },
+        "concurrent_rt_gain_over_lure": {
+          "logloss": 0.000576,
+          "rmse_bins": -0.002829,
+          "ece": 0.006649,
+          "auc": 0.004662,
+          "brier": 0.000225
+        }
+      }
+    },
+    "dataverse_vagul0_maimemo_sspmmc": {
+      "corpus": "Dataverse:10.7910/DVN/VAGUL0 MaiMemo SSP-MMC",
+      "source_path": "/tmp/xiaoyang_datasets/maimemo_dv/extracted/opensource_dataset_forgetting_curve.tsv",
+      "split_protocol": "Strictly causal longitudinal review-depth split: TRAIN = i <= 14 (nested CORE i<=12, CAL i in {13,14}) -> TEST = i >= 15 (zero sequence overlap)",
+      "stats": {
+        "total_rows": 71699,
+        "total_reviews_sum": 193406048,
+        "train_rows": 57065,
+        "train_reviews": 189728220,
+        "test_rows": 14634,
+        "test_reviews": 3677828,
+        "test_pos_rate": 0.84165,
+        "temporal_leakage_violations": 0
+      },
+      "models": {
+        "SM-2": {
+          "metrics_test": {
+            "logloss": 0.446075,
+            "rmse_bins": 0.067393,
+            "ece": 0.050783,
+            "auc": 0.558907,
+            "brier": 0.136591,
+            "mae": 0.084316
+          },
+          "fitted_on_train": false
+        },
+        "FSRS-6-Default": {
+          "metrics_test": {
+            "logloss": 0.459445,
+            "rmse_bins": 0.082272,
+            "ece": 0.078169,
+            "auc": 0.604194,
+            "brier": 0.135155,
+            "mae": 0.085395
+          },
+          "fitted_on_train": false
+        },
+        "FSRS-6-Fitted": {
+          "metrics_test": {
+            "logloss": 0.428654,
+            "rmse_bins": 0.038971,
+            "ece": 0.03358,
+            "auc": 0.614239,
+            "brier": 0.129288,
+            "mae": 0.064259
+          },
+          "fitted_on_train": true,
+          "params": {
+            "init_s_scale": 0.56495,
+            "growth_scale": 0.78128,
+            "fail_scale": 1.01343,
+            "decay_w20": 0.31312,
+            "d_scale": 1.15884
+          }
+        },
+        "Xiaoyang-Observable": {
+          "metrics_test": {
+            "logloss": 0.451749,
+            "rmse_bins": 0.073404,
+            "ece": 0.073211,
+            "auc": 0.648381,
+            "brier": 0.131237,
+            "mae": 0.077968
+          },
+          "fitted_on_train": true,
+          "params": {
+            "log_s0": -1.82397,
+            "w_pass": 1.41887,
+            "w_fail": 1.1236,
+            "w_slow_space": 0.93882,
+            "w_d": 0.20474,
+            "w_streak": 2.0,
+            "w_decay": 0.75
+          }
+        },
+        "Xiaoyang-Observable-v4": {
+          "metrics_test": {
+            "logloss": 0.411472,
+            "rmse_bins": 0.019231,
+            "ece": 0.020218,
+            "auc": 0.667472,
+            "brier": 0.125107,
+            "mae": 0.041352
+          },
+          "fitted_on_train": true,
+          "params": {
+            "platt_train_cal": {
+              "intercept_b": -0.79091,
+              "platt_slope_a": 0.84936,
+              "w_eb_d": -0.70787,
+              "w_log1p_dt": 0.12142,
+              "w_log1p_last_t": 0.06372,
+              "w_last_r": 1.1011,
+              "w_log1p_streak": -0.82895
+            }
+          }
+        }
+      },
+      "comparison": {
+        "v4_minus_fsrs6_fitted": {
+          "logloss": -0.017182,
+          "rmse_bins": -0.01974,
+          "ece": -0.013362,
+          "auc": 0.053233,
+          "brier": -0.004181,
+          "mae": -0.022907
+        },
+        "v4_minus_v3_uncal": {
+          "logloss": -0.040277,
+          "rmse_bins": -0.054173,
+          "ece": -0.052993,
+          "auc": 0.019091,
+          "brier": -0.00613,
+          "mae": -0.036616
+        }
+      }
+    },
+    "osf_wghbc_proactive_interference": {
+      "corpus": "OSF:wghbc Proactive Interference & Testing Effect",
+      "source_path": "/tmp/xiaoyang_datasets/pi_testing_wghbc/OSF_E1_E4_Data.csv",
+      "non_temporal_boundary_note": "Within-session 5-list sequential laboratory task (L1->L5) without multi-day unix timestamps. Split is stratified 80/20 across subjects predicting critical final-list L5_RclP strictly from prior lists L1..L4 and prior intrusions Int_L2..Int_L4.",
+      "stats": {
+        "total_subjects": 241,
+        "train_subjects": 189,
+        "test_subjects": 52,
+        "test_L5_mean_recall": 0.39808
+      },
+      "empirical_human_effects": {
+        "L5_recall_low_PI": 0.3701,
+        "L5_recall_high_PI": 0.4026,
+        "L5_recall_tested_T": 0.4887,
+        "L5_recall_restudy_RS": 0.316,
+        "L5_recall_notest_NT": 0.2145,
+        "Int_L5_mean_tested_T": 0.4355,
+        "Int_L5_mean_non_tested": 2.2137
+      },
+      "models": {
+        "Global-Mean-Baseline": {
+          "metrics_test": {
+            "logloss": 0.673624,
+            "rmse_bins": 0.120062,
+            "ece": 0.025696,
+            "auc": 0.5,
+            "brier": 0.240272,
+            "mae": 0.191447
+          },
+          "fitted_on_train": true
+        },
+        "Last-List-Persistence": {
+          "metrics_test": {
+            "logloss": 0.65391,
+            "rmse_bins": 0.121349,
+            "ece": 0.101145,
+            "auc": 0.637766,
+            "brier": 0.23107,
+            "mae": 0.178782
+          },
+          "fitted_on_train": false
+        },
+        "Prior-Recall-Only-EB": {
+          "metrics_test": {
+            "logloss": 0.64076,
+            "rmse_bins": 0.074714,
+            "ece": 0.041277,
+            "auc": 0.629308,
+            "brier": 0.22462,
+            "mae": 0.155174
+          },
+          "fitted_on_train": true
+        },
+        "Xiaoyang-Observable-v4": {
+          "metrics_test": {
+            "logloss": 0.64335,
+            "rmse_bins": 0.082746,
+            "ece": 0.057994,
+            "auc": 0.621784,
+            "brier": 0.225388,
+            "mae": 0.153335
+          },
+          "fitted_on_train": true,
+          "params": {
+            "intercept": -1.17676,
+            "eb_user_l14": 0.81521,
+            "prior_slope": 0.16763,
+            "log1p_prior_int": -0.04717,
+            "high_pi": 0.06811,
+            "is_tested": 0.37968,
+            "is_restudy": 0.29289
+          }
+        }
+      },
+      "comparison": {
+        "v4_minus_prior_recall_only": {
+          "logloss": 0.00259,
+          "rmse_bins": 0.008032,
+          "ece": 0.016717,
+          "auc": -0.007524,
+          "brier": 0.000768,
+          "mae": -0.001839
+        }
+      }
+    }
+  },
+  "scientific_honesty_note": "All three corpora are observational/lab human memory datasets independent of Duolingo HLR. OSF:2nph5 explicitly separates strictly pre-trial prior-session RT from concurrent response-time fluency. MaiMemo SSP-MMC tests longitudinal review-depth extrapolation (i<=14 -> i>=15) over 193.4M aggregated human reviews. OSF:wghbc is explicitly flagged as a non-timestamped within-session 5-list lab paradigm. Interactive Xiaoyang-3.0 paradigms (PSER/CMTF/ASP/W1/W3) still require prospective interventional human RCTs.",
+  "runtime_sec": 22.67
+}
