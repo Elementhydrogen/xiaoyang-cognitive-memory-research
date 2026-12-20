@@ -16,9 +16,9 @@ import re
 from pathlib import Path
 from typing import Any
 
-ROOT = Path("/home/cyrus/.gemini/antigravity/brain/a62e0c9d-3bcc-4d93-a597-9c19f611d331/scratch/xiaoyang_institute")
-AUDIT_DIR = ROOT / "audit"
-SCAN_DIRS = ["paradigm", "theory", "lab", "reviewed", "demo"]
+ROOT = Path(__file__).resolve().parents[2]
+AUDIT_DIR = ROOT / "code" / "audit"
+SCAN_DIRS = ["code/paradigm", "code/theory", "code/neuro_sim", "code/experiments", "demo"]
 SCAN_SUFFIXES = {".py", ".md", ".json", ".html", ".js", ".css"}
 
 LEGACY_PATTERNS = [

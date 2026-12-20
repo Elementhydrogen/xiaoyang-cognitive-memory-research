@@ -5,7 +5,7 @@
     "scipy": "scipy.sparse"
   },
   "status": "ALL_PASS",
-  "total_runtime_sec": 30.129,
+  "total_runtime_sec": 29.116,
   "stage0_real_lexicon_stats": {
     "source_dataset": "MaiMemo open-source difficulty TSV (Harvard Dataverse / MaiMemo 36.6M reviews)",
     "total_raw_words": 17080,
@@ -95,7 +95,7 @@
       "real_total_cnt_max": 13249,
       "real_total_cnt_ratio_max_over_min": 132.5
     },
-    "runtime_sec": 0.542
+    "runtime_sec": 0.604
   },
   "T1_real_lexicon_sheaf": {
     "community_sizes": [
@@ -121,7 +121,7 @@
     "surgery_local_metric_distortion": 0.0,
     "max_zero_shot_transfer_error": 1.8741450428247495e-16,
     "negative_control_bad_merge_h1": 7.5112,
-    "runtime_sec": 0.721
+    "runtime_sec": 0.71
   },
   "T2_real_lexicon_mnar_and_rescue": {
     "n_sessions": 1500,
@@ -354,7 +354,7 @@
         }
       }
     },
-    "runtime_sec": 28.202
+    "runtime_sec": 27.193
   },
   "T3_real_lexicon_optimal_steps": {
     "mean_cross_word_dist_r768": 1.4037,
@@ -446,7 +446,7 @@
         "sim_total_cost": 15.995
       }
     ],
-    "runtime_sec": 0.177
+    "runtime_sec": 0.186
   },
   "T4_real_lexicon_escape_valve": {
     "d": 768,
@@ -458,7 +458,7 @@
     "phase2_escape_valve_err": 0.00953,
     "phase3_promoted_to_ir": true,
     "phase3_escape_valve_err": 0.00598,
-    "runtime_sec": 0.463
+    "runtime_sec": 0.397
   },
   "synthetic_v4v5_vs_real_lexicon_v6": {
     "passive_5pct_grassmann": {

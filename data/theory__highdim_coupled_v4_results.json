@@ -5,7 +5,7 @@
     "scipy": "scipy.sparse"
   },
   "status": "ALL_PASS",
-  "total_runtime_sec": 9.574,
+  "total_runtime_sec": 10.964,
   "T1_highdim_shared_handle": {
     "d": 768,
     "n_nodes": 1200,
@@ -27,7 +27,7 @@
     "max_zero_shot_transfer_error": 7.915110196439318e-16,
     "negative_control_bad_merge_holonomy_fro": 7.191,
     "negative_control_bad_merge_h1": 7.191,
-    "runtime_sec": 0.183
+    "runtime_sec": 0.187
   },
   "T2_highdim_layer_b_mnar_sweep": {
     "d": 768,
@@ -158,7 +158,7 @@
         "noise_control_detrended_edge_rate": 0.0008
       }
     ],
-    "runtime_sec": 9.195
+    "runtime_sec": 10.591
   },
   "T3_coupled_optimal_steps": {
     "transfer_path_L": 4.0,
@@ -260,7 +260,7 @@
         "sim_total_cost": 15.9676
       }
     ],
-    "runtime_sec": 0.189
+    "runtime_sec": 0.178
   },
   "T4_highdim_escape_valve": {
     "d": 768,

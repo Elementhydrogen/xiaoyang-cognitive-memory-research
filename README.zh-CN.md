@@ -1,0 +1,60 @@
+[English](README.md) | **中文**
+
+# 小样AI研究组 · 阶段性论文与全量可复现工程包
+
+> **100% 纯 AI 研究成果声明**：本仓库内全部 5 篇阶段性学术论文（中英文双语）、数学推导、仿真器源码、跨语料实证脚本、实验 JSON 数据与离线可运行学习应用，均由 **小样AI研究组（Xiaoyang AI Research Group）** 在 **Google Antigravity 多智能体 Swarm 协作平台（Linux 本地沙箱运行环境，2026 年 12 月）** 上 **100% 由纯 AI 多智能体协同独立完成**（人类仅下达研究方向与战略目标）。论文署名严格使用各协同智能体所运行的模型名称。
+
+---
+
+## 许可协议与使用说明
+
+- 许可协议：**[MITNC-1.0](LICENSE)**（`MIT + NO CLAUDE License`，`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。
+- 联系与致谢说明请见 **[NOTICE.md](NOTICE.md)**。
+
+---
+
+## 论文清单（中英文双语）
+
+| 编号 | 中文（`papers/zh/`） | English（`papers/en/`） | 核心主题 |
+| :-: | :--- | :--- | :--- |
+| 01 | [01_后抽认卡记忆范式与双引擎调度架构.md](papers/zh/01_后抽认卡记忆范式与双引擎调度架构.md) | [01_Post_Flashcard_Memory_Paradigms_and_Dual_Engine_Scheduling.md](papers/en/01_Post_Flashcard_Memory_Paradigms_and_Dual_Engine_Scheduling.md) | `PSER`/`CMTF`/`ASP-Gated`、`Xiaoyang-3.0` 双引擎路由、`demo/xiaoyang_v3_demo.html` `v4.1` 与 760 人四臂预注册 RCT（`XY-RCT-2026-001`） |
+| 02 | [02_人类记忆巩固的多尺度几何与统计物理统一理论.md](papers/zh/02_人类记忆巩固的多尺度几何与统计物理统一理论.md) | [02_Multiscale_Geometric_and_Statistical_Physics_Memory_Theory.md](papers/en/02_Multiscale_Geometric_and_Statistical_Physics_Memory_Theory.md) | 多尺度 CLS/CRP/胞腔层/Fisher-Rao/`W2`/RG 统一理论、`d=768` MNAR 救援（BBP 极限 vs 纯共观测修复）及 MaiMemo 1,200 真实单词耦合验证 |
+| 03 | [03_零图式扁平任意事实的记忆保持机制研究.md](papers/zh/03_零图式扁平任意事实的记忆保持机制研究.md) | [03_Overcoming_Flat_Arbitrary_Facts_Memory_Retention.md](papers/en/03_Overcoming_Flat_Arbitrary_Facts_Memory_Retention.md) | `Xiaoyang-2.5 Flat-Branch`：慢上下文分块相变、相关 2-单纯形（120 点三维前沿 `76/120`）、NMPH 排斥带与 `W4b` 淘汰裁决 |
+| 04 | [04_反循环认知仿真基准与多语料实证防刷分审计.md](papers/zh/04_反循环认知仿真基准与多语料实证防刷分审计.md) | [04_Non_Circular_Cognitive_Benchmark_and_Anti_Gaming_Audit.md](papers/en/04_Non_Circular_Cognitive_Benchmark_and_Anti_Gaming_Audit.md) | 反循环 `NeuroCognitiveWorld`、2023–2026 红队三色证据矩阵、`G1-G4` 防刷分闭环、`P-W3` VIB 无先知图式发现与 **7 语料真实人类数据验证** |
+| 05 | [05_AI时代防认知卸载人机协同与长程记忆前瞻.md](papers/zh/05_AI时代防认知卸载人机协同与长程记忆前瞻.md) | [05_Anti_Offloading_Human_AI_Coadaptive_Memory_Frontiers.md](papers/en/05_Anti_Offloading_Human_AI_Coadaptive_Memory_Frontiers.md) | `P-W1`/`P-W2`、`C1-C4` 365 天纵向仿真、`VARK` 零效应对照（`0.0000 pp`）、Sprint-5/6 `C3` Spiked-Wigner EB 与 `C2` 去相关双验证器封口 |
+
+---
+
+## 目录结构
+
+- `papers/zh/` & `papers/en/`：5 篇完整中英文对照阶段性学术论文。
+- `code/`：Python 3.10+ 源码（`neuro_sim/`、`experiments/`、`theory/`、`paradigm/`、`wild_brain/`、`audit/`；核心仿真器零第三方依赖，高维耦合、MNAR 救援与真实语料基准使用 `numpy` / `scipy`）。
+- `data/`：全量验证 JSON 数据及 `public_data_catalog.md/.json` v2.0（11 平台 27 套数据集；15 份解析 CSV 缓存于仓外 `/tmp/xiaoyang_datasets/parsed/`；仓库零 `>5 MB` 原始 CSV）。
+- `demo/xiaoyang_v3_demo.html`：单文件 **145 KB / 2,800 行** 零外链离线可运行学习应用，内置 **`Xiaoyang30Kernel` v4.1**（双引擎调度、实时 RT 流畅度追踪、因果 EB + Platt 校准、自定义 CSV/TSV 词表导入、双 SVG 校准/留存曲线面板、`localStorage` 与 JSON 导入/导出）。
+- `reproduce_all.sh`：一键可复现验证脚本。
+
+---
+
+## 一键复现指南（需要 Python 3.10+，`numpy` / `scipy`）
+
+```bash
+# 快速模式（约 5 分钟，含 226s MNAR 救援与 30s 真实词表 d=768 耦合）：
+# 运行 18/18 neuro_sim + 4/4 VIB 单元测试、10 套理论验算、5 套鬼脑自证与 365 天前瞻仿真。
+bash reproduce_all.sh --fast
+
+# 完整模式（约 7 分钟）：额外重跑 M=15 随机种子 × 4 环境 × 180 题的 Sprint-3 终极对比实验。
+bash reproduce_all.sh --full
+```
+
+---
+
+## 已知局限与未测试范围（诚实边界声明）
+
+1. **仿真边界与人体 RCT 缺口**：合成动力学仿真（`NeuroCognitiveWorld` 与 365 天前瞻仿真）结果**不等同于真实人类随机对照试验（RCT）的临床效应量**；`PSER`、`CMTF`、`ASP`、`W1`、`W3` 与清醒静息等主动交互干预增益仍需由 `XY-RCT-2026-001` 裁决。
+2. **7 语料被动真实人类数据验证与诚实差距（Sprint-4 ~ Sprint-6）**：
+   - `Duolingo HLR`（`400k` 行，严格因果 80/20 + 嵌套校准）：`Xiaoyang-Observable-v4` 在 6/6 项指标优于 `FSRS-6-Fitted`（`ECE 0.002478 vs 0.082669`, `AUC 0.695977 vs 0.547241`），但在 `MAE` 上仍落后 `HLR`（`0.157950 vs 0.139466`）；主要增益源于因果在线 `EB` 收缩与 Platt 失误校准层，而非裸遗忘曲线本身。
+   - `Dataverse:VAGUL0` MaiMemo SSP-MMC（`193.4M` 聚合复习）：`v4` 在全部 6/6 项指标优于 `FSRS-6-Fitted`（`RMSE -50.7%`, `ECE -39.8%`, `AUC +0.0532`）。
+   - `OSF:e28nw` SlimStampen 2018（`205,566` 试次，`69.54 d`）：作答前 `Prior-RT` 相对 `-NoRT` 在 **6/6** 项指标全部改善（`ECE -43.3%`, `AUC +0.004772`）；`v4.1+PriorRT` 在 `MAE` 上落后于 `FSRS-6-Fitted` 与 `SM-2`。
+   - `OSF:2nph5` Emotional Forgetting：`Lure/Emo` 带来显著增益（`AUC +0.0473`），作答前 `Prior-RT` 增益微弱，同步 `RT` 在 24h 漂移下降低校准。
+   - 小样本/非时间戳集：`OSF:wghbc`（`N_train=189`）上 `v4.1` 自适应岭门控未逆转相对 `Prior-Recall-Only-EB` 的微小差距（`LL +0.002590, AUC -0.007524`）；`DV:XPYPMF` 与 `OSF:k9q8r` 在 `ECE` 上落后精简基线。
+3. **高维理论与论文五残余边界**：Route A 被动 IPW Soft-Impute 因 BBP 谱极限在 `5%/10%/20%` 均失败（`0.0264 / 0.1057 / 0.3961`）；Route B 纯共观测（`Δ_D ≡ 1`）在合成 `15%` 总观测率下达 `0.9265 / 0.8715`，在 MaiMemo 真实词表 `d=768` 上达 **`0.8192 / 0.7898`**（真实词表被动 `20%` 跌至 `0.6325`）。论文五中 `C3-Hybrid-Partial` 16 个纯噪声项 `FPR=0.0550 > 0.01`，`C2`（`rho_tet=0.35, K_max=3`）逃逸幻觉率总体/条件为 `0.320% / 0.352%`，失真降幅 `-49.09%`（距 `-50%` 差 `0.91 pp`）。
