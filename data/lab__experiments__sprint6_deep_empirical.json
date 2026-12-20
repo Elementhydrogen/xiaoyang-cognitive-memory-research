@@ -1,0 +1,378 @@
+{
+  "protocol": "Sprint-6 Deep Empirical Validation (Xiaoyang-Observable-v4.1 Adaptive Small-Sample EB Ridge Gate + 3 Additional Real Human Corpora)",
+  "evaluations": {
+    "osf_wghbc_v41_ridge_gate": {
+      "corpus": "OSF:wghbc Proactive Interference (N=356, Sprint-6 v4.1 Small-Sample Ridge Gate)",
+      "stats": {
+        "total_subjects": 241,
+        "train_subjects": 189,
+        "test_subjects": 52
+      },
+      "models": {
+        "Prior-Recall-Only-EB": {
+          "metrics_test": {
+            "logloss": 0.64076,
+            "rmse_bins": 0.074714,
+            "ece": 0.041277,
+            "auc": 0.629308,
+            "brier": 0.22462,
+            "mae": 0.155174
+          }
+        },
+        "Xiaoyang-Observable-v4 (S5 un-gated)": {
+          "metrics_test": {
+            "logloss": 0.64335,
+            "rmse_bins": 0.082746,
+            "ece": 0.057994,
+            "auc": 0.621784,
+            "brier": 0.225388,
+            "mae": 0.153335
+          }
+        },
+        "Xiaoyang-Observable-v4.1 (S6 EB-Ridge-Gated)": {
+          "metrics_test": {
+            "logloss": 0.64335,
+            "rmse_bins": 0.082746,
+            "ece": 0.057994,
+            "auc": 0.621784,
+            "brier": 0.225388,
+            "mae": 0.153335
+          },
+          "gate_info": {
+            "gate_active": true,
+            "n_train": 189,
+            "selected_gamma": 0.0,
+            "lambda_aux": 0.01,
+            "best_inner_cv_logloss": 0.609308,
+            "inner_cv_grid": {
+              "0.0": 0.609308,
+              "1.0": 0.611031,
+              "5.0": 0.612298,
+              "20.0": 0.612781,
+              "100.0": 0.61294,
+              "500.0": 0.612973,
+              "5000.0": 0.612978
+            }
+          },
+          "params": {
+            "intercept": -1.17676,
+            "eb_user_l14": 0.81521,
+            "prior_slope": 0.16763,
+            "log1p_prior_int": -0.04717,
+            "high_pi": 0.06811,
+            "is_tested": 0.37968,
+            "is_restudy": 0.29289
+          }
+        }
+      },
+      "comparison": {
+        "v41_minus_prior_only": {
+          "logloss": 0.00259,
+          "rmse_bins": 0.008032,
+          "ece": 0.016717,
+          "auc": -0.007524,
+          "brier": 0.000768,
+          "mae": -0.001839
+        },
+        "v41_minus_v4_s5": {
+          "logloss": 0.0,
+          "rmse_bins": 0.0,
+          "ece": 0.0,
+          "auc": 0.0,
+          "brier": 0.0,
+          "mae": 0.0
+        }
+      }
+    },
+    "dv_xpypmf_pretesting_rct": {
+      "corpus": "DV:XPYPMF Pre-testing RCT (285 university statistics students x 52 items)",
+      "source_path": "/tmp/xiaoyang_datasets/pretesting_dv/data_stats_exams.csv",
+      "non_temporal_boundary_note": "Single-session final exam matrix (no multi-day unix timestamps). Evaluated with strict dual holdout: TRAIN students (228) fit item difficulty EB & model weights; TEST students (57) are evaluated on held-out items q42..q52 (627 binary responses) using strictly prior items q1..q41 for causal student EB.",
+      "stats": {
+        "total_students": 285,
+        "train_students": 228,
+        "test_students": 57,
+        "test_binary_responses": 627,
+        "test_pos_rate": 0.39553
+      },
+      "rct_arm_effects": {
+        "Reading-quiz": {
+          "n_students": 95,
+          "trained_pct": 66.15,
+          "untrained_pct": 42.76,
+          "general_pct": 41.68,
+          "total_pct": 55.7
+        },
+        "Quiz-reading": {
+          "n_students": 95,
+          "trained_pct": 59.51,
+          "untrained_pct": 37.14,
+          "general_pct": 37.16,
+          "total_pct": 49.52
+        },
+        "Reading-reading": {
+          "n_students": 95,
+          "trained_pct": 52.87,
+          "untrained_pct": 37.29,
+          "general_pct": 35.37,
+          "total_pct": 45.91
+        }
+      },
+      "models": {
+        "Global-Mean-Baseline": {
+          "metrics_test": {
+            "logloss": 0.719463,
+            "rmse_bins": 0.174106,
+            "ece": 0.154989,
+            "auc": 0.5,
+            "brier": 0.263108,
+            "mae": 0.510556
+          }
+        },
+        "Item-Difficulty-Only": {
+          "metrics_test": {
+            "logloss": 0.595186,
+            "rmse_bins": 0.081555,
+            "ece": 0.028554,
+            "auc": 0.703762,
+            "brier": 0.204586,
+            "mae": 0.402703
+          }
+        },
+        "Student-Ability-Only": {
+          "metrics_test": {
+            "logloss": 0.618767,
+            "rmse_bins": 0.082433,
+            "ece": 0.041461,
+            "auc": 0.679292,
+            "brier": 0.21424,
+            "mae": 0.433765
+          }
+        },
+        "Xiaoyang-Observable-v4.1": {
+          "metrics_test": {
+            "logloss": 0.534722,
+            "rmse_bins": 0.06054,
+            "ece": 0.047005,
+            "auc": 0.78736,
+            "brier": 0.177945,
+            "mae": 0.355126
+          },
+          "gate_info": {
+            "gate_active": false,
+            "n_train": 2508,
+            "selected_gamma": 0.0,
+            "lambda_aux": 0.001
+          },
+          "params": {
+            "intercept": 0.04874,
+            "eb_student": 1.4588,
+            "eb_item": 1.21761,
+            "cond_reading_quiz": -0.1368,
+            "cond_quiz_reading": -0.0343
+          }
+        }
+      }
+    },
+    "osf_k9q8r_flashcards_jol_rp": {
+      "corpus": "OSF:k9q8r Flashcards JOL vs Retrieval Practice (50 subjects, 200 criterial cells)",
+      "source_path": "/tmp/xiaoyang_datasets/parsed/flashcards_k9q8r_exp3a_criterial_test.csv",
+      "non_temporal_boundary_note": "Small-N laboratory flashcard study (50 subjects, no multi-day unix timestamps); 80/20 subject split (160 train -> 40 test cells).",
+      "stats": {
+        "total_subjects": 50,
+        "train_cells": 160,
+        "test_cells": 40,
+        "mean_jol": 0.7075,
+        "mean_actual_score": 0.6253,
+        "jol_overconfidence_bias": 0.0822
+      },
+      "models": {
+        "Global-Mean-Baseline": {
+          "metrics_test": {
+            "logloss": 0.659031,
+            "rmse_bins": 0.076389,
+            "ece": 0.005937,
+            "auc": 0.5,
+            "brier": 0.233135,
+            "mae": 0.227406
+          }
+        },
+        "Raw-JOL-Self-Prediction": {
+          "metrics_test": {
+            "logloss": 1.070503,
+            "rmse_bins": 0.287272,
+            "ece": 0.2275,
+            "auc": 0.511261,
+            "brier": 0.313375,
+            "mae": 0.3175
+          }
+        },
+        "Repetition-Only-Baseline": {
+          "metrics_test": {
+            "logloss": 0.665428,
+            "rmse_bins": 0.106406,
+            "ece": 0.056556,
+            "auc": 0.473187,
+            "brier": 0.236155,
+            "mae": 0.232582
+          }
+        },
+        "Xiaoyang-Observable-v4 (un-gated)": {
+          "metrics_test": {
+            "logloss": 0.651037,
+            "rmse_bins": 0.109164,
+            "ece": 0.039718,
+            "auc": 0.58151,
+            "brier": 0.229556,
+            "mae": 0.21944
+          }
+        },
+        "Xiaoyang-Observable-v4.1 (EB-Ridge-Gated)": {
+          "metrics_test": {
+            "logloss": 0.651037,
+            "rmse_bins": 0.109164,
+            "ece": 0.039718,
+            "auc": 0.58151,
+            "brier": 0.229556,
+            "mae": 0.21944
+          },
+          "gate_info": {
+            "gate_active": true,
+            "n_train": 160,
+            "selected_gamma": 0.0,
+            "lambda_aux": 0.01,
+            "best_inner_cv_logloss": 0.637679,
+            "inner_cv_grid": {
+              "0.0": 0.637679,
+              "1.0": 0.647108,
+              "5.0": 0.657234,
+              "20.0": 0.661373,
+              "100.0": 0.662735,
+              "500.0": 0.663021,
+              "5000.0": 0.663082
+            }
+          }
+        }
+      }
+    },
+    "osf_e28nw_slimstampen_2018": {
+      "corpus": "OSF:e28nw SlimStampen 2018 University Course (205,639 trials, 129 students, 69.54d, RT)",
+      "source_path": "/tmp/xiaoyang_datasets/parsed/slimstampen_2018_data.csv",
+      "split_protocol": "Strictly causal chronological 80/20 per user (nested CORE -> CAL -> TEST), evaluated on review trials (prior_seen >= 1); zero temporal leakage",
+      "stats": {
+        "total_trials_loaded": 205566,
+        "users_kept": 122,
+        "train_review_trials": 144244,
+        "test_review_trials": 38232,
+        "test_review_pos_rate": 0.83624,
+        "median_dt_days_test_reviews": 0.00191,
+        "temporal_leakage_violations": 0
+      },
+      "models": {
+        "SM-2": {
+          "metrics_test": {
+            "logloss": 1.26577,
+            "rmse_bins": 0.170112,
+            "ece": 0.15255,
+            "auc": 0.700466,
+            "brier": 0.156527,
+            "mae": 0.165003
+          }
+        },
+        "FSRS-6-Default": {
+          "metrics_test": {
+            "logloss": 0.889494,
+            "rmse_bins": 0.127383,
+            "ece": 0.121164,
+            "auc": 0.663854,
+            "brier": 0.142858,
+            "mae": 0.174167
+          }
+        },
+        "FSRS-6-Fitted": {
+          "metrics_test": {
+            "logloss": 0.563139,
+            "rmse_bins": 0.100928,
+            "ece": 0.088485,
+            "auc": 0.654771,
+            "brier": 0.137657,
+            "mae": 0.199234
+          }
+        },
+        "Xiaoyang-Observable (S4 uncal)": {
+          "metrics_test": {
+            "logloss": 0.521094,
+            "rmse_bins": 0.087876,
+            "ece": 0.07896,
+            "auc": 0.618498,
+            "brier": 0.138774,
+            "mae": 0.217521
+          }
+        },
+        "Xiaoyang-Observable-v4.1-NoRT": {
+          "metrics_test": {
+            "logloss": 0.395266,
+            "rmse_bins": 0.011721,
+            "ece": 0.007957,
+            "auc": 0.730954,
+            "brier": 0.122471,
+            "mae": 0.246001
+          },
+          "gate_info": {
+            "gate_active": false,
+            "n_train": 29508,
+            "selected_gamma": 0.0,
+            "lambda_aux": 0.0001
+          }
+        },
+        "Xiaoyang-Observable-v4.1+PriorRT": {
+          "metrics_test": {
+            "logloss": 0.393277,
+            "rmse_bins": 0.010902,
+            "ece": 0.004515,
+            "auc": 0.735726,
+            "brier": 0.121766,
+            "mae": 0.24496
+          },
+          "gate_info": {
+            "gate_active": false,
+            "n_train": 29508,
+            "selected_gamma": 0.0,
+            "lambda_aux": 0.0001
+          },
+          "params": {
+            "intercept": 1.86092,
+            "platt_slope": -0.02455,
+            "eb_user": 0.44771,
+            "eb_fact": 0.80227,
+            "eb_chap": 0.21024,
+            "eb_item": 0.34014,
+            "log1p_dt": -0.72153,
+            "log1p_interf": 0.09709,
+            "prior_rt_fluency": -0.26881,
+            "prior_log_rt": -0.34564
+          }
+        }
+      },
+      "comparison": {
+        "v41_prior_rt_minus_fsrs6_fitted": {
+          "logloss": -0.169862,
+          "rmse_bins": -0.090026,
+          "ece": -0.08397,
+          "auc": 0.080955,
+          "brier": -0.015891,
+          "mae": 0.045726
+        },
+        "prior_rt_gain_over_nort": {
+          "logloss": -0.001989,
+          "rmse_bins": -0.000819,
+          "ece": -0.003442,
+          "auc": 0.004772,
+          "brier": -0.000705,
+          "mae": -0.001041
+        }
+      }
+    }
+  },
+  "runtime_sec": 76.98
+}
