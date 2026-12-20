@@ -1,0 +1,503 @@
+{
+  "suite": "verify_real_lexicon_coupled_v6.py",
+  "dependencies": {
+    "numpy": "1.21.5",
+    "scipy": "scipy.sparse"
+  },
+  "status": "ALL_PASS",
+  "total_runtime_sec": 30.129,
+  "stage0_real_lexicon_stats": {
+    "source_dataset": "MaiMemo open-source difficulty TSV (Harvard Dataverse / MaiMemo 36.6M reviews)",
+    "total_raw_words": 17080,
+    "total_raw_reviews": 36622844,
+    "sampled_n_nodes": 1200,
+    "embedding_dim_d": 768,
+    "char_ngram_vocab_size": 3325,
+    "svd_variance_explained_at_d768": 0.9521,
+    "morphological_families": [
+      "tion",
+      "able",
+      "ment",
+      "ious",
+      "ical",
+      "ance",
+      "ness",
+      "sion"
+    ],
+    "family_size": 25,
+    "sample_words_per_family": {
+      "tion": [
+        "modernization",
+        "reconstruction",
+        "creation",
+        "inattention"
+      ],
+      "able": [
+        "fashionable",
+        "pronounceable",
+        "renewable",
+        "unreliable"
+      ],
+      "ment": [
+        "payment",
+        "impoverishment",
+        "excitement",
+        "department"
+      ],
+      "ious": [
+        "mysterious",
+        "multifarious",
+        "infectious",
+        "cautious"
+      ],
+      "ical": [
+        "geological",
+        "musical",
+        "autobiographical",
+        "economical"
+      ],
+      "ance": [
+        "france",
+        "importance",
+        "dance",
+        "ignorance"
+      ],
+      "ness": [
+        "ineffectiveness",
+        "coldness",
+        "thinness",
+        "kindness"
+      ],
+      "sion": [
+        "impression",
+        "misapprehension",
+        "inclusion",
+        "vision"
+      ]
+    },
+    "real_vs_synthetic_topology": {
+      "intra_family_cosine_mean": 0.2843,
+      "intra_family_cosine_std": 0.0976,
+      "family_to_bg_cosine_mean": 0.0174,
+      "family_to_bg_cosine_p95": 0.0808,
+      "bg_to_bg_cosine_mean": 0.0168,
+      "inter_family_centroid_cos_mean": 0.072,
+      "inter_family_centroid_cos_max": 0.4808,
+      "bg_morphological_leakage_energy_frac": 0.1413,
+      "synthetic_v4_bg_leakage_energy_frac": 0.0,
+      "real_p_recall_min": 0.2756,
+      "real_p_recall_mean": 0.6449,
+      "real_p_recall_std": 0.1504,
+      "real_p_recall_max": 0.9663,
+      "real_bernoulli_var_ratio_max_over_min": 7.68,
+      "real_total_cnt_min": 100,
+      "real_total_cnt_median": 660,
+      "real_total_cnt_max": 13249,
+      "real_total_cnt_ratio_max_over_min": 132.5
+    },
+    "runtime_sec": 0.542
+  },
+  "T1_real_lexicon_sheaf": {
+    "community_sizes": [
+      600,
+      600
+    ],
+    "n_intra_edges": 2910,
+    "bridge_words": [
+      "predominant",
+      "predominantly"
+    ],
+    "bridge_cosine": 0.8827,
+    "centroid_dist_r768": 0.1314,
+    "mean_cross_word_dist_r768": 1.4037,
+    "n_tear_edges": 18,
+    "n_handles_naive": 18,
+    "n_handles_compressed": 2,
+    "handle_reduction_pct": 88.89,
+    "wm_cap_satisfied": true,
+    "h1_obstruction_before": 5.866,
+    "h1_obstruction_after": 0.0,
+    "naive_local_metric_distortion": 4.5639,
+    "surgery_local_metric_distortion": 0.0,
+    "max_zero_shot_transfer_error": 1.8741450428247495e-16,
+    "negative_control_bad_merge_h1": 7.5112,
+    "runtime_sec": 0.721
+  },
+  "T2_real_lexicon_mnar_and_rescue": {
+    "n_sessions": 1500,
+    "k_stiff": 8,
+    "zero_oracle_signature": [
+      "obs_errors",
+      "obs_mask",
+      "k_rank"
+    ],
+    "passive_mnar_sweep": [
+      {
+        "target_obs_frac": 0.05,
+        "actual_obs_frac": 0.0499,
+        "mean_pairwise_obs": 4.98,
+        "min_pairwise_obs": 0,
+        "frac_pairs_lt5": 0.6672,
+        "grassmann_overlap_node_space": 0.0732,
+        "chordal_dist_node_space": 2.723,
+        "mean_principal_angle_deg": 77.83,
+        "grassmann_overlap_d768": 0.2924,
+        "rif_reduction_pct": 28.25,
+        "plasticity_retention_pct": 96.2,
+        "pos_edge_rate": 0.0197,
+        "fatigue_ctrl_edge_rate": 0.0202,
+        "iid_ctrl_overlap": 0.0275
+      },
+      {
+        "target_obs_frac": 0.1,
+        "actual_obs_frac": 0.1001,
+        "mean_pairwise_obs": 18.93,
+        "min_pairwise_obs": 0,
+        "frac_pairs_lt5": 0.2227,
+        "grassmann_overlap_node_space": 0.2047,
+        "chordal_dist_node_space": 2.5224,
+        "mean_principal_angle_deg": 65.28,
+        "grassmann_overlap_d768": 0.5804,
+        "rif_reduction_pct": 60.59,
+        "plasticity_retention_pct": 90.86,
+        "pos_edge_rate": 0.0163,
+        "fatigue_ctrl_edge_rate": 0.0165,
+        "iid_ctrl_overlap": 0.04
+      },
+      {
+        "target_obs_frac": 0.2,
+        "actual_obs_frac": 0.2,
+        "mean_pairwise_obs": 70.69,
+        "min_pairwise_obs": 0,
+        "frac_pairs_lt5": 0.005,
+        "grassmann_overlap_node_space": 0.6325,
+        "chordal_dist_node_space": 1.7147,
+        "mean_principal_angle_deg": 37.55,
+        "grassmann_overlap_d768": 0.8701,
+        "rif_reduction_pct": 85.57,
+        "plasticity_retention_pct": 85.36,
+        "pos_edge_rate": 0.0138,
+        "fatigue_ctrl_edge_rate": 0.0122,
+        "iid_ctrl_overlap": 0.0479
+      },
+      {
+        "target_obs_frac": 0.5,
+        "actual_obs_frac": 0.5002,
+        "mean_pairwise_obs": 398.33,
+        "min_pairwise_obs": 42,
+        "frac_pairs_lt5": 0.0,
+        "grassmann_overlap_node_space": 0.9518,
+        "chordal_dist_node_space": 0.6208,
+        "mean_principal_angle_deg": 12.43,
+        "grassmann_overlap_d768": 0.9922,
+        "rif_reduction_pct": 99.5,
+        "plasticity_retention_pct": 81.55,
+        "pos_edge_rate": 0.0186,
+        "fatigue_ctrl_edge_rate": 0.0116,
+        "iid_ctrl_overlap": 0.0476
+      },
+      {
+        "target_obs_frac": 1.0,
+        "actual_obs_frac": 1.0,
+        "mean_pairwise_obs": 1500.0,
+        "min_pairwise_obs": 1500,
+        "frac_pairs_lt5": 0.0,
+        "grassmann_overlap_node_space": 0.9756,
+        "chordal_dist_node_space": 0.4416,
+        "mean_principal_angle_deg": 8.8,
+        "grassmann_overlap_d768": 0.9958,
+        "rif_reduction_pct": 99.82,
+        "plasticity_retention_pct": 80.8,
+        "pos_edge_rate": 0.03,
+        "fatigue_ctrl_edge_rate": 0.019,
+        "iid_ctrl_overlap": 0.0393
+      }
+    ],
+    "route_b_mnar_rescue": {
+      "obs_5pct": {
+        "plus_5pct_total_10pct": {
+          "random_probe_control": {
+            "coobs_stats": {
+              "actual_obs_frac": 0.0999,
+              "mean_pairwise_obs": 16.07,
+              "min_pairwise_obs": 0,
+              "frac_pairs_lt5": 0.0409
+            },
+            "grassmann_overlap_node_space": 0.1914,
+            "chordal_dist_node_space": 2.5434,
+            "mean_principal_angle_deg": 67.58,
+            "grassmann_overlap_d768": 0.507,
+            "rif_reduction_pct": 54.94,
+            "plasticity_retention_pct": 92.92
+          },
+          "route_b_pure_coobs_deltaD_eq_1": {
+            "coobs_stats": {
+              "actual_obs_frac": 0.0999,
+              "mean_pairwise_obs": 26.58,
+              "min_pairwise_obs": 6,
+              "frac_pairs_lt5": 0.0
+            },
+            "grassmann_overlap_node_space": 0.514,
+            "chordal_dist_node_space": 1.9717,
+            "mean_principal_angle_deg": 45.76,
+            "grassmann_overlap_d768": 0.7957,
+            "rif_reduction_pct": 82.94,
+            "plasticity_retention_pct": 86.56
+          },
+          "route_b_d_optimal_c2": {
+            "coobs_stats": {
+              "actual_obs_frac": 0.0999,
+              "mean_pairwise_obs": 25.11,
+              "min_pairwise_obs": 0,
+              "frac_pairs_lt5": 0.166
+            },
+            "grassmann_overlap_node_space": 0.197,
+            "chordal_dist_node_space": 2.5345,
+            "mean_principal_angle_deg": 67.19,
+            "grassmann_overlap_d768": 0.5289,
+            "rif_reduction_pct": 53.63,
+            "plasticity_retention_pct": 92.26
+          },
+          "iid_noise_ctrl_overlap": 0.0392
+        },
+        "plus_10pct_total_15pct": {
+          "random_probe_control": {
+            "coobs_stats": {
+              "actual_obs_frac": 0.1499,
+              "mean_pairwise_obs": 34.69,
+              "min_pairwise_obs": 5,
+              "frac_pairs_lt5": 0.0
+            },
+            "grassmann_overlap_node_space": 0.7177,
+            "chordal_dist_node_space": 1.5029,
+            "mean_principal_angle_deg": 31.7,
+            "grassmann_overlap_d768": 0.94,
+            "rif_reduction_pct": 90.39,
+            "plasticity_retention_pct": 85.18
+          },
+          "route_b_pure_coobs_deltaD_eq_1": {
+            "coobs_stats": {
+              "actual_obs_frac": 0.1499,
+              "mean_pairwise_obs": 48.79,
+              "min_pairwise_obs": 12,
+              "frac_pairs_lt5": 0.0
+            },
+            "grassmann_overlap_node_space": 0.8192,
+            "chordal_dist_node_space": 1.2026,
+            "mean_principal_angle_deg": 24.96,
+            "grassmann_overlap_d768": 0.9713,
+            "rif_reduction_pct": 98.08,
+            "plasticity_retention_pct": 82.1
+          },
+          "route_b_d_optimal_c2": {
+            "coobs_stats": {
+              "actual_obs_frac": 0.1499,
+              "mean_pairwise_obs": 46.76,
+              "min_pairwise_obs": 0,
+              "frac_pairs_lt5": 0.123
+            },
+            "grassmann_overlap_node_space": 0.2926,
+            "chordal_dist_node_space": 2.3788,
+            "mean_principal_angle_deg": 60.11,
+            "grassmann_overlap_d768": 0.6167,
+            "rif_reduction_pct": 62.48,
+            "plasticity_retention_pct": 91.04
+          },
+          "iid_noise_ctrl_overlap": 0.0425
+        }
+      },
+      "obs_10pct": {
+        "plus_5pct_total_15pct": {
+          "random_probe_control": {
+            "coobs_stats": {
+              "actual_obs_frac": 0.1501,
+              "mean_pairwise_obs": 37.26,
+              "min_pairwise_obs": 1,
+              "frac_pairs_lt5": 0.0014
+            },
+            "grassmann_overlap_node_space": 0.5613,
+            "chordal_dist_node_space": 1.8734,
+            "mean_principal_angle_deg": 42.39,
+            "grassmann_overlap_d768": 0.8288,
+            "rif_reduction_pct": 85.1,
+            "plasticity_retention_pct": 86.68
+          },
+          "route_b_pure_coobs_deltaD_eq_1": {
+            "coobs_stats": {
+              "actual_obs_frac": 0.1501,
+              "mean_pairwise_obs": 44.8,
+              "min_pairwise_obs": 7,
+              "frac_pairs_lt5": 0.0
+            },
+            "grassmann_overlap_node_space": 0.7898,
+            "chordal_dist_node_space": 1.2968,
+            "mean_principal_angle_deg": 27.17,
+            "grassmann_overlap_d768": 0.9676,
+            "rif_reduction_pct": 96.24,
+            "plasticity_retention_pct": 82.95
+          },
+          "route_b_d_optimal_c2": {
+            "coobs_stats": {
+              "actual_obs_frac": 0.1501,
+              "mean_pairwise_obs": 43.03,
+              "min_pairwise_obs": 0,
+              "frac_pairs_lt5": 0.0084
+            },
+            "grassmann_overlap_node_space": 0.5024,
+            "chordal_dist_node_space": 1.9951,
+            "mean_principal_angle_deg": 47.15,
+            "grassmann_overlap_d768": 0.7309,
+            "rif_reduction_pct": 81.48,
+            "plasticity_retention_pct": 87.15
+          },
+          "iid_noise_ctrl_overlap": 0.0396
+        }
+      }
+    },
+    "runtime_sec": 28.202
+  },
+  "T3_real_lexicon_optimal_steps": {
+    "mean_cross_word_dist_r768": 1.4037,
+    "centroid_dist_r768": 0.1314,
+    "L_proportional": 4.0146,
+    "n_opt_analytical": 4,
+    "n_opt_sim_cost": 4,
+    "n_opt_sim_lure_safe_efficiency": 3,
+    "t_switch_sweep": {
+      "t_switch_1.5s": {
+        "n_continuous_opt": 4.6357,
+        "n_discrete_opt": 5,
+        "j_opt": 6.9734
+      },
+      "t_switch_2.0s": {
+        "n_continuous_opt": 4.0146,
+        "n_discrete_opt": 4,
+        "j_opt": 8.0293
+      },
+      "t_switch_2.5s": {
+        "n_continuous_opt": 3.5908,
+        "n_discrete_opt": 4,
+        "j_opt": 9.0293
+      }
+    },
+    "sde_results": [
+      {
+        "N": 1,
+        "mean_w_diss": 11.2767,
+        "target_acc": 0.792,
+        "lure_rate": 0.208,
+        "lure_safe_efficiency": 0.024126,
+        "sim_total_cost": 11.9967
+      },
+      {
+        "N": 2,
+        "mean_w_diss": 5.635,
+        "target_acc": 0.859,
+        "lure_rate": 0.141,
+        "lure_safe_efficiency": 0.026353,
+        "sim_total_cost": 7.075
+      },
+      {
+        "N": 3,
+        "mean_w_diss": 3.8259,
+        "target_acc": 0.928,
+        "lure_rate": 0.072,
+        "lure_safe_efficiency": 0.028706,
+        "sim_total_cost": 5.9859
+      },
+      {
+        "N": 4,
+        "mean_w_diss": 2.9314,
+        "target_acc": 0.956,
+        "lure_rate": 0.044,
+        "lure_safe_efficiency": 0.02856,
+        "sim_total_cost": 5.8114
+      },
+      {
+        "N": 5,
+        "mean_w_diss": 2.4809,
+        "target_acc": 0.972,
+        "lure_rate": 0.028,
+        "lure_safe_efficiency": 0.027788,
+        "sim_total_cost": 6.0809
+      },
+      {
+        "N": 8,
+        "mean_w_diss": 1.9238,
+        "target_acc": 0.989,
+        "lure_rate": 0.01,
+        "lure_safe_efficiency": 0.024478,
+        "sim_total_cost": 7.6838
+      },
+      {
+        "N": 12,
+        "mean_w_diss": 1.6992,
+        "target_acc": 0.99,
+        "lure_rate": 0.01,
+        "lure_safe_efficiency": 0.020419,
+        "sim_total_cost": 10.3392
+      },
+      {
+        "N": 20,
+        "mean_w_diss": 1.595,
+        "target_acc": 0.997,
+        "lure_rate": 0.003,
+        "lure_safe_efficiency": 0.015531,
+        "sim_total_cost": 15.995
+      }
+    ],
+    "runtime_sec": 0.177
+  },
+  "T4_real_lexicon_escape_valve": {
+    "d": 768,
+    "phase1_false_triggers": 0,
+    "phase1_5_low_conf_false_triggers": 0,
+    "phase1_ir_protection_pct": 98.924,
+    "phase2_trigger_episode": 3,
+    "phase2_std_rg_frozen_err": 1.34504,
+    "phase2_escape_valve_err": 0.00953,
+    "phase3_promoted_to_ir": true,
+    "phase3_escape_valve_err": 0.00598,
+    "runtime_sec": 0.463
+  },
+  "synthetic_v4v5_vs_real_lexicon_v6": {
+    "passive_5pct_grassmann": {
+      "synthetic_v4": 0.0704,
+      "real_lexicon_v6": 0.0732
+    },
+    "passive_10pct_grassmann": {
+      "synthetic_v4": 0.2847,
+      "real_lexicon_v6": 0.2047
+    },
+    "passive_20pct_grassmann": {
+      "synthetic_v4": 0.8126,
+      "real_lexicon_v6": 0.6325
+    },
+    "passive_50pct_grassmann": {
+      "synthetic_v4": 0.9935,
+      "real_lexicon_v6": 0.9518
+    },
+    "passive_100pct_grassmann": {
+      "synthetic_v4": 0.9992,
+      "real_lexicon_v6": 0.9756
+    },
+    "rescue_5pct_plus_10pct_coobs_grassmann": {
+      "synthetic_v5": 0.9265,
+      "real_lexicon_v6": 0.8192
+    },
+    "rescue_10pct_plus_5pct_coobs_grassmann": {
+      "synthetic_v5": 0.8715,
+      "real_lexicon_v6": 0.7898
+    }
+  },
+  "coupled_checks": {
+    "t1_handles_within_wm_cap": true,
+    "t1_h1_annihilated": true,
+    "t1_transfer_exact": true,
+    "t2_zero_oracle_signature": true,
+    "t2_coobs_beats_random_at_5pct_plus_10pct": true,
+    "t2_iid_negative_control_safe": true,
+    "t3_finite_optimal_n_star": true,
+    "t4_escape_valve_verified": true
+  }
+}
