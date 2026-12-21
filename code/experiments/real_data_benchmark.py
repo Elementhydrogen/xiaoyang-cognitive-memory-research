@@ -344,6 +344,20 @@ def load_and_split_causal(
     is_cal_arr = np.asarray(is_train_cal_list, dtype=bool)
     sess_seen_arr = np.asarray(sess_seen_list, dtype=np.float64)
     sess_corr_arr = np.asarray(sess_correct_list, dtype=np.float64)
+    u_idx_arr = np.asarray(user_idx_list, dtype=np.int32)
+    u_pt_arr = np.asarray(user_prior_trials_list, dtype=np.float64)
+    u_pc_arr = np.asarray(user_prior_correct_list, dtype=np.float64)
+
+    # Explicit runtime assertion: online per-user EB is strictly predict-then-update
+    # (row i sees ONLY trials/correct from strictly earlier events < i of the same user).
+    _seen_chk: dict[int, float] = defaultdict(float)
+    _corr_chk: dict[int, float] = defaultdict(float)
+    for _i in range(global_idx):
+        _u = int(u_idx_arr[_i])
+        assert u_pt_arr[_i] == _seen_chk[_u], f"Online EB trial leakage at row {_i}!"
+        assert u_pc_arr[_i] == _corr_chk[_u], f"Online EB correct leakage at row {_i}!"
+        _seen_chk[_u] += float(sess_seen_arr[_i])
+        _corr_chk[_u] += float(sess_corr_arr[_i])
 
     # TRAIN-only (strictly ~is_test) Empirical Bayes statistics for lexeme & language
     # Also compute TRAIN_CORE-only stats for fitting the calibration layer without leakage.
@@ -363,6 +377,10 @@ def load_and_split_causal(
             lex_corr_core[lexeme_list[i]] += sess_corr_arr[i]
             lang_trials_core[lang_list[i]] += sess_seen_arr[i]
             lang_corr_core[lang_list[i]] += sess_corr_arr[i]
+
+    # Assert TRAIN_CORE-only counts never include TEST or TRAIN_CAL trials
+    assert abs(sum(lang_trials_core.values()) - float(sess_seen_arr[train_core_mask].sum())) < 1e-6
+    assert abs(sum(lex_trials_core.values()) - float(sess_seen_arr[train_core_mask].sum())) < 1e-6
 
     # Map every row to frozen TRAIN_CORE-only counts (zero leakage into TRAIN_CAL or TEST!)
     lex_tr_n = np.asarray([lex_trials_core.get(lx, 0.0) for lx in lexeme_list], dtype=np.float64)
@@ -394,6 +412,7 @@ def load_and_split_causal(
         "p0_train": p0_train,
         "p0_core": p0_core,
         "lang": np.asarray(lang_list, dtype=object),
+        "lexeme": np.asarray(lexeme_list, dtype=object),
         "prev_event_idx": np.asarray(prev_event_idx_list, dtype=np.int32),
         "prev_rating": np.asarray(prev_rating_list, dtype=np.int32),
         "row_rating": np.asarray(row_rating_list, dtype=np.int32),
@@ -568,9 +587,12 @@ def predict_sm2(data: dict[str, Any]) -> np.ndarray:
     return _clip_prob(p_hat)
 
 
-def fit_and_predict_hlr(data: dict[str, Any]) -> tuple[np.ndarray, dict[str, float]]:
-    """Duolingo Half-Life Regression (Settles & Meeder, ACL 2016) fitted on TRAIN."""
-    train = ~data["is_test"]
+def fit_and_predict_hlr(
+    data: dict[str, Any],
+    fit_mask: np.ndarray | None = None,
+) -> tuple[np.ndarray, dict[str, float]]:
+    """Duolingo Half-Life Regression (Settles & Meeder, ACL 2016) fitted on fit_mask (default TRAIN)."""
+    train = (~data["is_test"]) if fit_mask is None else fit_mask
     X = np.column_stack(
         [
             np.ones(len(data["dt_days"]), dtype=np.float64),
@@ -680,9 +702,10 @@ def _run_fsrs6_sequence(
 
 def fit_and_predict_fsrs6_fitted(
     data: dict[str, Any],
+    fit_mask: np.ndarray | None = None,
 ) -> tuple[np.ndarray, dict[str, float]]:
-    """Split-fit compact FSRS-6 DSR parameters strictly on TRAIN split."""
-    train = ~data["is_test"]
+    """Split-fit compact FSRS-6 DSR parameters strictly on fit_mask (default TRAIN)."""
+    train = (~data["is_test"]) if fit_mask is None else fit_mask
     seen_tr = data["sess_seen"][train]
     corr_tr = data["sess_correct"][train]
 
@@ -775,75 +798,51 @@ def fit_and_predict_xiaoyang_observable(
     return p_all, {k: round(float(v), 5) for k, v in zip(names, res.x)}, res.x
 
 
-def fit_and_predict_xiaoyang_observable_v4(
+def fit_equal_eb_platt(
     data: dict[str, Any],
+    p_raw: np.ndarray | None,
+    include_context: bool = True,
+    eb_m: tuple[float, float, float, float] = (20.0, 30.0, 100.0, 6.0),
 ) -> tuple[np.ndarray, dict[str, Any]]:
-    """Sprint-5 calibrated Xiaoyang-Observable-v4 (strictly zero future leakage).
+    """Shared strictly causal EB+Platt calibration layer applied identically across ALL models.
 
-    Stage 1 (TRAIN_CORE only):
-      Fit the dual-timescale observable forgetting core `R_raw(dt, S_eff)`.
-
-    Stage 2 (TRAIN_CAL only — nested chronological holdout inside TRAIN):
-      Construct strictly causal Empirical Bayes (EB) shrinkage features:
-        - Online per-user Beta-Binomial EB logit (using strictly prior trials of that user)
-        - Frozen TRAIN_CORE-only lexeme EB logit (zero leakage into TRAIN_CAL or TEST)
-        - Frozen TRAIN_CORE-only language EB logit (zero leakage into TRAIN_CAL or TEST)
-        - Prior item-level EB accuracy logit from Duolingo observable `hist_seen`/`hist_correct`
-      Fit a Platt / temperature-scaling calibration layer on TRAIN_CAL minimizing
-      exact trial-level LogLoss:
-        `logit(p_cal) = a * logit(R_raw) + b + c_u * eb_user + c_l * eb_lex
-                        + c_g * eb_lang + c_i * eb_item + c_dt * log1p(dt)`
-      Because `b` and `a` decouple the immediate slip floor `p(dt -> 0) < 1` from
-      the forgetting exponent, this eliminates the boundary-crushing miscalibration
-      diagnosed in Sprint-4 while preserving strict out-of-sample causality.
+    Uses TRAIN_CORE-only lexeme/language counts and strictly predict-then-update online
+    per-user counts; fits Platt logistic weights strictly on TRAIN_CAL (zero TEST leakage).
     """
-    core_mask = data["is_train_core"]
     cal_mask = data["is_train_cal"]
-
-    # Stage 1: Fit forgetting core strictly on TRAIN_CORE
-    p_raw, core_params, _ = fit_and_predict_xiaoyang_observable(data, fit_mask=core_mask)
-    logit_raw = _logit(p_raw)
-
     p0 = float(data["p0_core"])
     logit_p0 = math.log(p0 / (1.0 - p0))
+    m_user, m_lex, m_lang, m_item = eb_m
 
-    # Prior strengths for Beta-Binomial Empirical Bayes shrinkage
-    m_user = 20.0
-    m_lex = 30.0
-    m_lang = 100.0
-    m_item = 6.0
-
-    # Strictly causal online per-user EB shrinkage (updated AFTER each event)
     eb_user_p = (data["user_prior_correct"] + m_user * p0) / (data["user_prior_trials"] + m_user)
     eb_user_logit = _logit(eb_user_p) - logit_p0
-
-    # Frozen TRAIN_CORE-only lexeme & language EB shrinkage (zero leakage into CAL or TEST)
     eb_lex_p = (data["lex_tr_c"] + m_lex * p0) / (data["lex_tr_n"] + m_lex)
     eb_lex_logit = _logit(eb_lex_p) - logit_p0
-
     eb_lang_p = (data["lang_tr_c"] + m_lang * p0) / (data["lang_tr_n"] + m_lang)
     eb_lang_logit = _logit(eb_lang_p) - logit_p0
-
-    # Strictly prior per-(user, item) observable EB shrinkage
     eb_item_p = (data["hist_correct"] + m_item * p0) / (data["hist_seen"] + m_item)
     eb_item_logit = _logit(eb_item_p) - logit_p0
 
-    log_dt = np.log1p(np.maximum(0.0, data["dt_days"]))
-    log_interf = np.log1p(data["interf_count"])
+    cols: list[np.ndarray] = [np.ones(len(eb_user_logit), dtype=np.float64)]
+    names: list[str] = ["platt_intercept_b"]
+    w0_list: list[float] = [logit_p0]
 
-    Z = np.column_stack(
-        [
-            np.ones(len(logit_raw), dtype=np.float64),
-            logit_raw,
-            eb_user_logit,
-            eb_lex_logit,
-            eb_lang_logit,
-            eb_item_logit,
-            log_dt,
-            log_interf,
-        ]
-    )
+    if p_raw is not None:
+        cols.append(_logit(p_raw))
+        names.append("platt_slope_a")
+        w0_list.append(0.2)
 
+    cols.extend([eb_user_logit, eb_lex_logit, eb_lang_logit, eb_item_logit])
+    names.extend(["w_eb_user", "w_eb_lexeme", "w_eb_lang", "w_eb_item"])
+    w0_list.extend([0.5, 0.3, 0.2, 0.2])
+
+    if include_context:
+        cols.append(np.log1p(np.maximum(0.0, data["dt_days"])))
+        cols.append(np.log1p(data["interf_count"]))
+        names.extend(["w_log1p_dt", "w_log1p_interf"])
+        w0_list.extend([-0.05, -0.01])
+
+    Z = np.column_stack(cols)
     Z_cal = Z[cal_mask]
     seen_cal = data["sess_seen"][cal_mask]
     corr_cal = data["sess_correct"][cal_mask]
@@ -856,23 +855,10 @@ def fit_and_predict_xiaoyang_observable_v4(
         nll = -(corr_cal * np.log(p_c) + neg_cal * np.log(1.0 - p_c)).sum() / max(1.0, w_cal)
         return float(nll + l2_reg * float(np.dot(w[1:], w[1:])))
 
-    w0 = np.array([logit_p0, 0.2, 0.5, 0.3, 0.2, 0.2, -0.05, -0.01])
-    res = minimize(cal_obj, x0=w0, method="L-BFGS-B", options={"maxiter": 150})
+    res = minimize(cal_obj, x0=np.asarray(w0_list, dtype=np.float64), method="L-BFGS-B", options={"maxiter": 150})
     w_hat = res.x
     p_cal_all = _clip_prob(_sigmoid(Z @ w_hat))
-
-    cal_names = [
-        "platt_intercept_b",
-        "platt_slope_a",
-        "w_eb_user",
-        "w_eb_lexeme",
-        "w_eb_lang",
-        "w_eb_item",
-        "w_log1p_dt",
-        "w_log1p_interf",
-    ]
-    params_out = {
-        "core_params_train_core": core_params,
+    return p_cal_all, {
         "eb_prior_strengths": {
             "m_user_online": m_user,
             "m_lexeme_train_core": m_lex,
@@ -880,9 +866,180 @@ def fit_and_predict_xiaoyang_observable_v4(
             "m_item_prior": m_item,
             "p0_core": round(p0, 6),
         },
-        "platt_calibration_train_cal": {k: round(float(v), 5) for k, v in zip(cal_names, w_hat)},
+        "platt_calibration_train_cal": {k: round(float(v), 5) for k, v in zip(names, w_hat)},
     }
-    return p_cal_all, params_out
+
+
+def build_user_disjoint_view(data: dict[str, Any], seed: int = 20261221) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Build a strictly user-disjoint 80/20 split (assert zero user overlap).
+
+    80% of users -> TRAIN (split 80/20 internally into TRAIN_CORE / TRAIN_CAL).
+    20% of completely unseen users -> TEST_USER_DISJOINT (online per-user EB still
+    starts strictly at 0 trials for every unseen user via predict-then-update).
+    """
+    rng = np.random.default_rng(seed)
+    u_arr = data["user_idx"]
+    uniq_u = np.unique(u_arr)
+    perm = rng.permutation(uniq_u)
+    n_test_u = max(1, int(round(0.20 * len(uniq_u))))
+    test_u_set = set(int(x) for x in perm[:n_test_u])
+    train_u_list = [int(x) for x in perm[n_test_u:]]
+    assert len(test_u_set.intersection(train_u_list)) == 0, "User-disjoint leakage detected!"
+
+    n_cal_u = max(1, int(round(0.20 * len(train_u_list))))
+    cal_u_set = set(train_u_list[:n_cal_u])
+
+    is_test = np.asarray([int(u) in test_u_set for u in u_arr], dtype=bool)
+    is_cal = np.asarray([int(u) in cal_u_set for u in u_arr], dtype=bool)
+    is_core = (~is_test) & (~is_cal)
+    train_mask = ~is_test
+
+    seen = data["sess_seen"]
+    corr = data["sess_correct"]
+    p0_train = float(corr[train_mask].sum() / max(1.0, seen[train_mask].sum()))
+    p0_core = float(corr[is_core].sum() / max(1.0, seen[is_core].sum()))
+
+    lex_t: dict[str, float] = defaultdict(float)
+    lex_c: dict[str, float] = defaultdict(float)
+    lang_t: dict[str, float] = defaultdict(float)
+    lang_c: dict[str, float] = defaultdict(float)
+    lex_arr = data["lexeme"]
+    lang_arr = data["lang"]
+    for i in range(len(seen)):
+        if is_core[i]:
+            lex_t[lex_arr[i]] += seen[i]
+            lex_c[lex_arr[i]] += corr[i]
+            lang_t[lang_arr[i]] += seen[i]
+            lang_c[lang_arr[i]] += corr[i]
+
+    view = dict(data)
+    view["is_test"] = is_test
+    view["is_train_cal"] = is_cal
+    view["is_train_core"] = is_core
+    view["p0_train"] = p0_train
+    view["p0_core"] = p0_core
+    view["lex_tr_n"] = np.asarray([lex_t.get(lx, 0.0) for lx in lex_arr], dtype=np.float64)
+    view["lex_tr_c"] = np.asarray([lex_c.get(lx, 0.0) for lx in lex_arr], dtype=np.float64)
+    view["lang_tr_n"] = np.asarray([lang_t.get(lg, 0.0) for lg in lang_arr], dtype=np.float64)
+    view["lang_tr_c"] = np.asarray([lang_c.get(lg, 0.0) for lg in lang_arr], dtype=np.float64)
+
+    stats = {
+        "train_users": len(train_u_list),
+        "test_users": len(test_u_set),
+        "user_overlap": 0,
+        "train_core_events": int(is_core.sum()),
+        "train_cal_events": int(is_cal.sum()),
+        "test_events": int(is_test.sum()),
+        "test_trials": int(seen[is_test].sum()),
+        "test_pos_rate": round(float(corr[is_test].sum() / max(1.0, seen[is_test].sum())), 6),
+    }
+    return view, stats
+
+
+def user_clustered_bootstrap_ci(
+    preds_by_model: dict[str, np.ndarray],
+    data: dict[str, Any],
+    ref_models: tuple[str, ...] = ("FSRS-6-Fitted+EB+Platt", "EB-Only"),
+    target_model: str = "Xiaoyang-Observable-v4",
+    n_boot: int = 500,
+    seed: int = 20261221,
+) -> dict[str, Any]:
+    """Fast vectorized user-clustered bootstrap 95% CIs (B=500, fixed seed)."""
+    mask = data["is_test"]
+    u_te = data["user_idx"][mask]
+    seen_te = data["sess_seen"][mask]
+    corr_te = data["sess_correct"][mask]
+    neg_te = seen_te - corr_te
+
+    uniq_u, inv_u = np.unique(u_te, return_inverse=True)
+    n_u = len(uniq_u)
+    w_u = np.bincount(inv_u, weights=seen_te)
+
+    # Pre-aggregate per-user LogLoss & Brier numerators (exact weighted sums)
+    ll_u: dict[str, np.ndarray] = {}
+    br_u: dict[str, np.ndarray] = {}
+    for mname, p_all in preds_by_model.items():
+        p = _clip_prob(p_all[mask])
+        nll_i = -(corr_te * np.log(p) + neg_te * np.log(1.0 - p))
+        br_i = corr_te * (1.0 - p) ** 2 + neg_te * (p ** 2)
+        ll_u[mname] = np.bincount(inv_u, weights=nll_i)
+        br_u[mname] = np.bincount(inv_u, weights=br_i)
+
+    rng = np.random.default_rng(seed)
+    idx_mat = rng.integers(0, n_u, size=(n_boot, n_u))
+    # Count frequencies per bootstrap draw via sparse-style bincount
+    counts = np.zeros((n_boot, n_u), dtype=np.float64)
+    for b in range(n_boot):
+        counts[b] = np.bincount(idx_mat[b], minlength=n_u)
+    denom = np.maximum(1.0, counts @ w_u)
+
+    def _ci(arr: np.ndarray) -> list[float]:
+        lo, hi = np.percentile(arr, [2.5, 97.5])
+        return [round(float(lo), 6), round(float(hi), 6)]
+
+    # Fast approximate user-clustered AUC via resampling users in 100 draws (exact rank)
+    rng_auc = np.random.default_rng(seed + 17)
+    n_auc_boot = min(150, n_boot)
+    auc_users: list[np.ndarray] = [rng_auc.integers(0, n_u, size=n_u) for _ in range(n_auc_boot)]
+    p_te_map = {m: _clip_prob(preds_by_model[m][mask]) for m in preds_by_model}
+
+    per_model: dict[str, Any] = {}
+    ll_boot_map: dict[str, np.ndarray] = {}
+    for mname in preds_by_model:
+        ll_b = (counts @ ll_u[mname]) / denom
+        br_b = (counts @ br_u[mname]) / denom
+        ll_boot_map[mname] = ll_b
+        # Exact trial-level AUC on user-resampled weights
+        aucs = np.empty(n_auc_boot, dtype=np.float64)
+        pm = p_te_map[mname]
+        _, p_inv = np.unique(pm, return_inverse=True)
+        n_uniq_p = int(p_inv.max()) + 1
+        for bi, usamp in enumerate(auc_users):
+            uc = np.bincount(usamp, minlength=n_u).astype(np.float64)
+            wt = uc[inv_u]
+            pos_a = np.bincount(p_inv, weights=corr_te * wt, minlength=n_uniq_p)
+            neg_a = np.bincount(p_inv, weights=neg_te * wt, minlength=n_uniq_p)
+            pt, nt = float(pos_a.sum()), float(neg_a.sum())
+            if pt <= 0.0 or nt <= 0.0:
+                aucs[bi] = 0.5
+            else:
+                cum_neg = np.cumsum(neg_a) - neg_a
+                aucs[bi] = float((pos_a * (cum_neg + 0.5 * neg_a)).sum()) / (pt * nt)
+        per_model[mname] = {
+            "logloss_ci95": _ci(ll_b),
+            "brier_ci95": _ci(br_b),
+            "auc_ci95": _ci(aucs),
+        }
+
+    paired_deltas: dict[str, Any] = {}
+    if target_model in ll_boot_map:
+        for rm in ref_models:
+            if rm in ll_boot_map:
+                d_ll = ll_boot_map[target_model] - ll_boot_map[rm]
+                paired_deltas[f"{target_model}_minus_{rm}_logloss"] = {
+                    "mean_diff": round(float(d_ll.mean()), 6),
+                    "ci95": _ci(d_ll),
+                }
+
+    return {
+        "n_boot_ll_brier": n_boot,
+        "n_boot_auc": n_auc_boot,
+        "n_test_users": n_u,
+        "seed": seed,
+        "per_model_ci95": per_model,
+        "paired_delta_logloss_ci95": paired_deltas,
+    }
+
+
+def fit_and_predict_xiaoyang_observable_v4(
+    data: dict[str, Any],
+) -> tuple[np.ndarray, dict[str, Any]]:
+    """Sprint-5/Audit calibrated Xiaoyang-Observable-v4 (strictly zero future leakage)."""
+    core_mask = data["is_train_core"]
+    p_raw, core_params, _ = fit_and_predict_xiaoyang_observable(data, fit_mask=core_mask)
+    p_cal_all, cal_meta = fit_equal_eb_platt(data, p_raw, include_context=True)
+    cal_meta["core_params_train_core"] = core_params
+    return p_cal_all, cal_meta
 
 
 def evaluate_stratified_slices(
@@ -1053,6 +1210,120 @@ def main() -> None:
         flush=True,
     )
 
+    # 7. Audit Equal-Calibration Baselines (Global-Mean, EB-Only, EB-Only+Context,
+    #    SM-2+EB+Platt, HLR+EB+Platt, FSRS-6-Fitted+EB+Platt)
+    p_global = np.full(len(data["dt_days"]), float(data["p0_train"]), dtype=np.float64)
+    preds_by_model["Global-Mean"] = p_global
+    models["Global-Mean"] = {
+        "metrics_test": evaluate_predictions(p_global[is_test], p_rec_te, seen_te, corr_te),
+        "fitted_on_train": True,
+        "params": {"p0_train": round(float(data["p0_train"]), 6)},
+    }
+    print(f"  Global-Mean            : {models['Global-Mean']['metrics_test']}", flush=True)
+
+    p_eb_only, eb_only_params = fit_equal_eb_platt(data, p_raw=None, include_context=False)
+    preds_by_model["EB-Only"] = p_eb_only
+    models["EB-Only"] = {
+        "metrics_test": evaluate_predictions(p_eb_only[is_test], p_rec_te, seen_te, corr_te),
+        "fitted_on_train": True,
+        "params": eb_only_params,
+    }
+    print(f"  EB-Only                : {models['EB-Only']['metrics_test']}", flush=True)
+
+    p_eb_ctx, eb_ctx_params = fit_equal_eb_platt(data, p_raw=None, include_context=True)
+    preds_by_model["EB-Only+Context"] = p_eb_ctx
+    models["EB-Only+Context"] = {
+        "metrics_test": evaluate_predictions(p_eb_ctx[is_test], p_rec_te, seen_te, corr_te),
+        "fitted_on_train": True,
+        "params": eb_ctx_params,
+    }
+    print(f"  EB-Only+Context        : {models['EB-Only+Context']['metrics_test']}", flush=True)
+
+    p_sm2_cal, sm2_cal_params = fit_equal_eb_platt(data, p_raw=p_sm2, include_context=True)
+    preds_by_model["SM-2+EB+Platt"] = p_sm2_cal
+    models["SM-2+EB+Platt"] = {
+        "metrics_test": evaluate_predictions(p_sm2_cal[is_test], p_rec_te, seen_te, corr_te),
+        "fitted_on_train": True,
+        "params": sm2_cal_params,
+    }
+    print(f"  SM-2+EB+Platt          : {models['SM-2+EB+Platt']['metrics_test']}", flush=True)
+
+    p_hlr_core, hlr_core_params = fit_and_predict_hlr(data, fit_mask=data["is_train_core"])
+    p_hlr_cal, hlr_cal_params = fit_equal_eb_platt(data, p_raw=p_hlr_core, include_context=True)
+    hlr_cal_params["core_params_train_core"] = hlr_core_params
+    preds_by_model["HLR+EB+Platt"] = p_hlr_cal
+    models["HLR+EB+Platt"] = {
+        "metrics_test": evaluate_predictions(p_hlr_cal[is_test], p_rec_te, seen_te, corr_te),
+        "fitted_on_train": True,
+        "params": hlr_cal_params,
+    }
+    print(f"  HLR+EB+Platt           : {models['HLR+EB+Platt']['metrics_test']}", flush=True)
+
+    p_fsrs_core, fsrs_core_params = fit_and_predict_fsrs6_fitted(data, fit_mask=data["is_train_core"])
+    p_fsrs_cal, fsrs_cal_params = fit_equal_eb_platt(data, p_raw=p_fsrs_core, include_context=True)
+    fsrs_cal_params["core_params_train_core"] = fsrs_core_params
+    preds_by_model["FSRS-6-Fitted+EB+Platt"] = p_fsrs_cal
+    models["FSRS-6-Fitted+EB+Platt"] = {
+        "metrics_test": evaluate_predictions(p_fsrs_cal[is_test], p_rec_te, seen_te, corr_te),
+        "fitted_on_train": True,
+        "params": fsrs_cal_params,
+    }
+    print(f"  FSRS-6-Fitted+EB+Platt : {models['FSRS-6-Fitted+EB+Platt']['metrics_test']}", flush=True)
+
+    # User-clustered bootstrap 95% CIs (B=500, fixed seed)
+    print("[RealData Audit] Computing user-clustered bootstrap 95% CIs (B=500)...", flush=True)
+    equal_cal_names = (
+        "Global-Mean",
+        "EB-Only",
+        "EB-Only+Context",
+        "SM-2+EB+Platt",
+        "HLR+EB+Platt",
+        "FSRS-6-Fitted+EB+Platt",
+        "Xiaoyang-Observable-v4",
+    )
+    boot_ci = user_clustered_bootstrap_ci(
+        {k: preds_by_model[k] for k in equal_cal_names},
+        data,
+        ref_models=("FSRS-6-Fitted+EB+Platt", "EB-Only", "EB-Only+Context", "HLR+EB+Platt"),
+        target_model="Xiaoyang-Observable-v4",
+        n_boot=500,
+        seed=20261221,
+    )
+    print(f"  Paired delta LogLoss CI: {boot_ci['paired_delta_logloss_ci95']}", flush=True)
+
+    # User-disjoint 80/20 split control (assert 0 user overlap)
+    print("[RealData Audit] Running user-disjoint 80/20 split control...", flush=True)
+    ud_view, ud_stats = build_user_disjoint_view(data, seed=20261221)
+    ud_te = ud_view["is_test"]
+    ud_prec = ud_view["p_recall"][ud_te]
+    ud_seen = ud_view["sess_seen"][ud_te]
+    ud_corr = ud_view["sess_correct"][ud_te]
+    ud_core = ud_view["is_train_core"]
+
+    ud_preds: dict[str, np.ndarray] = {}
+    ud_models: dict[str, Any] = {}
+    ud_preds["Global-Mean"] = np.full(len(ud_view["dt_days"]), float(ud_view["p0_train"]), dtype=np.float64)
+    ud_preds["EB-Only"], _ = fit_equal_eb_platt(ud_view, p_raw=None, include_context=False)
+    ud_preds["EB-Only+Context"], _ = fit_equal_eb_platt(ud_view, p_raw=None, include_context=True)
+    ud_preds["SM-2+EB+Platt"], _ = fit_equal_eb_platt(ud_view, p_raw=p_sm2, include_context=True)
+    p_ud_hlr, _ = fit_and_predict_hlr(ud_view, fit_mask=ud_core)
+    ud_preds["HLR+EB+Platt"], _ = fit_equal_eb_platt(ud_view, p_raw=p_ud_hlr, include_context=True)
+    p_ud_fsrs, _ = fit_and_predict_fsrs6_fitted(ud_view, fit_mask=ud_core)
+    ud_preds["FSRS-6-Fitted+EB+Platt"], _ = fit_equal_eb_platt(ud_view, p_raw=p_ud_fsrs, include_context=True)
+    ud_preds["Xiaoyang-Observable-v4"], _ = fit_and_predict_xiaoyang_observable_v4(ud_view)
+
+    for mname in equal_cal_names:
+        ud_models[mname] = evaluate_predictions(ud_preds[mname][ud_te], ud_prec, ud_seen, ud_corr)
+        print(f"  [User-Disjoint] {mname:22s} : {ud_models[mname]}", flush=True)
+    ud_boot = user_clustered_bootstrap_ci(
+        ud_preds,
+        ud_view,
+        ref_models=("FSRS-6-Fitted+EB+Platt", "EB-Only", "EB-Only+Context", "HLR+EB+Platt"),
+        target_model="Xiaoyang-Observable-v4",
+        n_boot=500,
+        seed=20261222,
+    )
+
     # Stratified robustness slices
     stratified = evaluate_stratified_slices(preds_by_model, data, min_slice_events=500)
 
@@ -1067,9 +1338,19 @@ def main() -> None:
     ff_m = models["FSRS-6-Fitted"]["metrics_test"]
     fd_m = models["FSRS-6-Default"]["metrics_test"]
     hl_m = models["HLR"]["metrics_test"]
+    ff_cal_m = models["FSRS-6-Fitted+EB+Platt"]["metrics_test"]
+    hl_cal_m = models["HLR+EB+Platt"]["metrics_test"]
+    sm2_cal_m = models["SM-2+EB+Platt"]["metrics_test"]
+    eb_m = models["EB-Only"]["metrics_test"]
+    eb_ctx_m = models["EB-Only+Context"]["metrics_test"]
 
     comparison = {
         "xiaoyang_v4_minus_fsrs6_fitted": _diff(xy4_m, ff_m),
+        "xiaoyang_v4_minus_fsrs6_fitted_eb_platt": _diff(xy4_m, ff_cal_m),
+        "xiaoyang_v4_minus_hlr_eb_platt": _diff(xy4_m, hl_cal_m),
+        "xiaoyang_v4_minus_sm2_eb_platt": _diff(xy4_m, sm2_cal_m),
+        "xiaoyang_v4_minus_eb_only": _diff(xy4_m, eb_m),
+        "xiaoyang_v4_minus_eb_only_context": _diff(xy4_m, eb_ctx_m),
         "xiaoyang_v4_minus_xiaoyang_v3_uncal": _diff(xy4_m, xy3_m),
         "xiaoyang_v4_minus_fsrs6_default": _diff(xy4_m, fd_m),
         "xiaoyang_v4_minus_hlr": _diff(xy4_m, hl_m),
@@ -1087,9 +1368,9 @@ def main() -> None:
             "Pure forgetting curves R(dt, S) = (1 + F*dt/S)^(-w20) are constrained to R(0)=1.0, "
             "forcing optimizers to crush S and decay w20 onto their lower bounds and causing "
             "systematic bin-level over/under-prediction (Sprint-4 Xiaoyang-Observable ECE ~0.089, "
-            "RMSE(bins) ~0.106). Decoupling the forgetting core from a nested-TRAIN Platt/temperature "
-            "calibration layer + strictly causal online Empirical Bayes user/item shrinkage removes "
-            "this structural constraint with zero future leakage."
+            "RMSE(bins) ~0.106). Applying the EXACT same causal EB+Platt calibration layer to "
+            "SM-2, HLR, FSRS-6-Fitted, and EB-Only isolates the true incremental value of the "
+            "forgetting core vs the calibration layer."
         ),
         "scientific_honesty_note": (
             "Passive Duolingo flashcard logs lack all interactive Xiaoyang-3.0 mechanisms "
@@ -1097,8 +1378,8 @@ def main() -> None:
             "adversarial perturbation, billed waking rest, W1 SH_TF_SIMPLEX triads, and "
             "W3 PT_SGMR_NMPH contrast separation). This benchmark evaluates ONLY passive "
             "observable-trace forgetting prediction and probability calibration on strictly "
-            "causal temporal splits. Interactive intervention gains remain simulation-only "
-            "hypotheses requiring controlled human RCTs."
+            "causal temporal and user-disjoint splits. Interactive intervention gains remain "
+            "simulation-only hypotheses requiring controlled human RCTs."
         ),
     }
 
@@ -1110,12 +1391,18 @@ def main() -> None:
             "filename": "settles.acl16.learning_traces.13m.csv.gz",
             "download_meta": dl_meta,
             "split_protocol": (
-                "strictly causal chronological 80/20 per user (zero future leakage); "
-                "nested 80/20 inside TRAIN for Platt calibration (TRAIN_CORE -> TRAIN_CAL -> TEST)"
+                "strictly causal chronological 80/20 per user (zero future leakage, runtime predict-then-update asserted); "
+                "nested 80/20 inside TRAIN for equal EB+Platt calibration (TRAIN_CORE -> TRAIN_CAL -> TEST)"
             ),
             "split_stats": split_stats,
         },
         "models": models,
+        "bootstrap_ci_temporal": boot_ci,
+        "user_disjoint_control": {
+            "split_stats": ud_stats,
+            "models": ud_models,
+            "bootstrap_ci": ud_boot,
+        },
         "stratified_slices": stratified,
         "comparison": comparison,
         "runtime_sec": round(time.time() - t0, 2),

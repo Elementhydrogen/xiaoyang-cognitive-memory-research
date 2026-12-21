@@ -9,9 +9,9 @@
       "cache_path": "/tmp/duolingo_hlr_400k.csv",
       "reused_cache": false,
       "rows_loaded": 400000,
-      "download_sec": 11.78
+      "download_sec": 18.41
     },
-    "split_protocol": "strictly causal chronological 80/20 per user (zero future leakage); nested 80/20 inside TRAIN for Platt calibration (TRAIN_CORE -> TRAIN_CAL -> TEST)",
+    "split_protocol": "strictly causal chronological 80/20 per user (zero future leakage, runtime predict-then-update asserted); nested 80/20 inside TRAIN for equal EB+Platt calibration (TRAIN_CORE -> TRAIN_CAL -> TEST)",
     "split_stats": {
       "raw_rows_read": 400000,
       "total_users_raw": 9232,
@@ -447,15 +447,6 @@
       },
       "fitted_on_train": true,
       "params": {
-        "core_params_train_core": {
-          "log_s0": -0.35933,
-          "w_right": -1.0,
-          "w_wrong": -0.899,
-          "w_slow_gain": -0.19655,
-          "w_interf": 0.49542,
-          "w_same_pos": 0.28459,
-          "w_decay": 0.05
-        },
         "eb_prior_strengths": {
           "m_user_online": 20.0,
           "m_lexeme_train_core": 30.0,
@@ -472,6 +463,530 @@
           "w_eb_item": -0.61422,
           "w_log1p_dt": -0.01821,
           "w_log1p_interf": 0.01074
+        },
+        "core_params_train_core": {
+          "log_s0": -0.35933,
+          "w_right": -1.0,
+          "w_wrong": -0.899,
+          "w_slow_gain": -0.19655,
+          "w_interf": 0.49542,
+          "w_same_pos": 0.28459,
+          "w_decay": 0.05
+        }
+      }
+    },
+    "Global-Mean": {
+      "metrics_test": {
+        "logloss": 0.31078,
+        "rmse_bins": 0.010286,
+        "ece": 0.00509,
+        "auc": 0.5,
+        "brier": 0.084809,
+        "mae_p_recall": 0.169936
+      },
+      "fitted_on_train": true,
+      "params": {
+        "p0_train": 0.901379
+      }
+    },
+    "EB-Only": {
+      "metrics_test": {
+        "logloss": 0.288622,
+        "rmse_bins": 0.003406,
+        "ece": 0.0023,
+        "auc": 0.693774,
+        "brier": 0.080466,
+        "mae_p_recall": 0.158133
+      },
+      "fitted_on_train": true,
+      "params": {
+        "eb_prior_strengths": {
+          "m_user_online": 20.0,
+          "m_lexeme_train_core": 30.0,
+          "m_lang_train_core": 100.0,
+          "m_item_prior": 6.0,
+          "p0_core": 0.900127
+        },
+        "platt_calibration_train_cal": {
+          "platt_intercept_b": 2.31071,
+          "w_eb_user": 1.06731,
+          "w_eb_lexeme": 0.81686,
+          "w_eb_lang": 0.14719,
+          "w_eb_item": -0.62262
+        }
+      }
+    },
+    "EB-Only+Context": {
+      "metrics_test": {
+        "logloss": 0.288465,
+        "rmse_bins": 0.003831,
+        "ece": 0.002182,
+        "auc": 0.695272,
+        "brier": 0.080484,
+        "mae_p_recall": 0.157982
+      },
+      "fitted_on_train": true,
+      "params": {
+        "eb_prior_strengths": {
+          "m_user_online": 20.0,
+          "m_lexeme_train_core": 30.0,
+          "m_lang_train_core": 100.0,
+          "m_item_prior": 6.0,
+          "p0_core": 0.900127
+        },
+        "platt_calibration_train_cal": {
+          "platt_intercept_b": 2.35179,
+          "w_eb_user": 1.05767,
+          "w_eb_lexeme": 0.8179,
+          "w_eb_lang": 0.16802,
+          "w_eb_item": -0.61811,
+          "w_log1p_dt": -0.05991,
+          "w_log1p_interf": 0.00219
+        }
+      }
+    },
+    "SM-2+EB+Platt": {
+      "metrics_test": {
+        "logloss": 0.287642,
+        "rmse_bins": 0.003167,
+        "ece": 0.001731,
+        "auc": 0.699744,
+        "brier": 0.080386,
+        "mae_p_recall": 0.157337
+      },
+      "fitted_on_train": true,
+      "params": {
+        "eb_prior_strengths": {
+          "m_user_online": 20.0,
+          "m_lexeme_train_core": 30.0,
+          "m_lang_train_core": 100.0,
+          "m_item_prior": 6.0,
+          "p0_core": 0.900127
+        },
+        "platt_calibration_train_cal": {
+          "platt_intercept_b": 2.01647,
+          "platt_slope_a": 0.04628,
+          "w_eb_user": 1.05591,
+          "w_eb_lexeme": 0.82736,
+          "w_eb_lang": 0.1949,
+          "w_eb_item": -0.66978,
+          "w_log1p_dt": 0.09116,
+          "w_log1p_interf": -0.0196
+        }
+      }
+    },
+    "HLR+EB+Platt": {
+      "metrics_test": {
+        "logloss": 0.288329,
+        "rmse_bins": 0.003078,
+        "ece": 0.002448,
+        "auc": 0.695943,
+        "brier": 0.080465,
+        "mae_p_recall": 0.15781
+      },
+      "fitted_on_train": true,
+      "params": {
+        "eb_prior_strengths": {
+          "m_user_online": 20.0,
+          "m_lexeme_train_core": 30.0,
+          "m_lang_train_core": 100.0,
+          "m_item_prior": 6.0,
+          "p0_core": 0.900127
+        },
+        "platt_calibration_train_cal": {
+          "platt_intercept_b": 2.08758,
+          "platt_slope_a": 0.03105,
+          "w_eb_user": 1.05741,
+          "w_eb_lexeme": 0.81388,
+          "w_eb_lang": 0.19394,
+          "w_eb_item": -0.62182,
+          "w_log1p_dt": 0.02059,
+          "w_log1p_interf": 0.00366
+        },
+        "core_params_train_core": {
+          "bias": 5.98151,
+          "w_sqrt_right": -0.08734,
+          "w_sqrt_wrong": -0.18819,
+          "w_log1p_seen": -0.05704
+        }
+      }
+    },
+    "FSRS-6-Fitted+EB+Platt": {
+      "metrics_test": {
+        "logloss": 0.287611,
+        "rmse_bins": 0.003255,
+        "ece": 0.001701,
+        "auc": 0.699664,
+        "brier": 0.080365,
+        "mae_p_recall": 0.157593
+      },
+      "fitted_on_train": true,
+      "params": {
+        "eb_prior_strengths": {
+          "m_user_online": 20.0,
+          "m_lexeme_train_core": 30.0,
+          "m_lang_train_core": 100.0,
+          "m_item_prior": 6.0,
+          "p0_core": 0.900127
+        },
+        "platt_calibration_train_cal": {
+          "platt_intercept_b": 2.00597,
+          "platt_slope_a": 0.08541,
+          "w_eb_user": 1.05409,
+          "w_eb_lexeme": 0.82,
+          "w_eb_lang": 0.19481,
+          "w_eb_item": -0.6599,
+          "w_log1p_dt": 0.05231,
+          "w_log1p_interf": -0.00905
+        },
+        "core_params_train_core": {
+          "init_s_scale": 0.13534,
+          "growth_scale": 0.13534,
+          "fail_scale": 0.13534,
+          "decay_w20": 0.05,
+          "d_bias": 3.0
+        }
+      }
+    }
+  },
+  "bootstrap_ci_temporal": {
+    "n_boot_ll_brier": 500,
+    "n_boot_auc": 150,
+    "n_test_users": 6643,
+    "seed": 20261221,
+    "per_model_ci95": {
+      "Global-Mean": {
+        "logloss_ci95": [
+          0.303132,
+          0.31992
+        ],
+        "brier_ci95": [
+          0.082034,
+          0.088125
+        ],
+        "auc_ci95": [
+          0.5,
+          0.5
+        ]
+      },
+      "EB-Only": {
+        "logloss_ci95": [
+          0.282355,
+          0.294642
+        ],
+        "brier_ci95": [
+          0.078216,
+          0.082717
+        ],
+        "auc_ci95": [
+          0.684071,
+          0.703406
+        ]
+      },
+      "EB-Only+Context": {
+        "logloss_ci95": [
+          0.282153,
+          0.294557
+        ],
+        "brier_ci95": [
+          0.078202,
+          0.082749
+        ],
+        "auc_ci95": [
+          0.685552,
+          0.704714
+        ]
+      },
+      "SM-2+EB+Platt": {
+        "logloss_ci95": [
+          0.28132,
+          0.29377
+        ],
+        "brier_ci95": [
+          0.078116,
+          0.082677
+        ],
+        "auc_ci95": [
+          0.690076,
+          0.709055
+        ]
+      },
+      "HLR+EB+Platt": {
+        "logloss_ci95": [
+          0.282018,
+          0.294319
+        ],
+        "brier_ci95": [
+          0.078205,
+          0.0827
+        ],
+        "auc_ci95": [
+          0.686115,
+          0.705329
+        ]
+      },
+      "FSRS-6-Fitted+EB+Platt": {
+        "logloss_ci95": [
+          0.281269,
+          0.293776
+        ],
+        "brier_ci95": [
+          0.078102,
+          0.082647
+        ],
+        "auc_ci95": [
+          0.689533,
+          0.708998
+        ]
+      },
+      "Xiaoyang-Observable-v4": {
+        "logloss_ci95": [
+          0.282058,
+          0.294476
+        ],
+        "brier_ci95": [
+          0.078209,
+          0.082751
+        ],
+        "auc_ci95": [
+          0.686108,
+          0.705322
+        ]
+      }
+    },
+    "paired_delta_logloss_ci95": {
+      "Xiaoyang-Observable-v4_minus_FSRS-6-Fitted+EB+Platt_logloss": {
+        "mean_diff": 0.000747,
+        "ci95": [
+          0.000592,
+          0.000905
+        ]
+      },
+      "Xiaoyang-Observable-v4_minus_EB-Only_logloss": {
+        "mean_diff": -0.000273,
+        "ci95": [
+          -0.000462,
+          -4.1e-05
+        ]
+      },
+      "Xiaoyang-Observable-v4_minus_EB-Only+Context_logloss": {
+        "mean_diff": -0.000113,
+        "ci95": [
+          -0.000204,
+          -1.1e-05
+        ]
+      },
+      "Xiaoyang-Observable-v4_minus_HLR+EB+Platt_logloss": {
+        "mean_diff": 2.8e-05,
+        "ci95": [
+          -6.3e-05,
+          0.000172
+        ]
+      }
+    }
+  },
+  "user_disjoint_control": {
+    "split_stats": {
+      "train_users": 5314,
+      "test_users": 1329,
+      "user_overlap": 0,
+      "train_core_events": 245060,
+      "train_cal_events": 62418,
+      "test_events": 79253,
+      "test_trials": 137787,
+      "test_pos_rate": 0.904055
+    },
+    "models": {
+      "Global-Mean": {
+        "logloss": 0.316104,
+        "rmse_bins": 0.009668,
+        "ece": 0.002011,
+        "auc": 0.5,
+        "brier": 0.086744,
+        "mae_p_recall": 0.172038
+      },
+      "EB-Only": {
+        "logloss": 0.29608,
+        "rmse_bins": 0.003633,
+        "ece": 0.002601,
+        "auc": 0.685892,
+        "brier": 0.0829,
+        "mae_p_recall": 0.164833
+      },
+      "EB-Only+Context": {
+        "logloss": 0.295799,
+        "rmse_bins": 0.003658,
+        "ece": 0.002748,
+        "auc": 0.687429,
+        "brier": 0.082855,
+        "mae_p_recall": 0.164781
+      },
+      "SM-2+EB+Platt": {
+        "logloss": 0.29544,
+        "rmse_bins": 0.004152,
+        "ece": 0.00303,
+        "auc": 0.689435,
+        "brier": 0.082827,
+        "mae_p_recall": 0.164433
+      },
+      "HLR+EB+Platt": {
+        "logloss": 0.295784,
+        "rmse_bins": 0.003601,
+        "ece": 0.002878,
+        "auc": 0.687641,
+        "brier": 0.082863,
+        "mae_p_recall": 0.164945
+      },
+      "FSRS-6-Fitted+EB+Platt": {
+        "logloss": 0.295499,
+        "rmse_bins": 0.004475,
+        "ece": 0.003143,
+        "auc": 0.689231,
+        "brier": 0.082836,
+        "mae_p_recall": 0.164885
+      },
+      "Xiaoyang-Observable-v4": {
+        "logloss": 0.295777,
+        "rmse_bins": 0.003834,
+        "ece": 0.00293,
+        "auc": 0.687629,
+        "brier": 0.082858,
+        "mae_p_recall": 0.16505
+      }
+    },
+    "bootstrap_ci": {
+      "n_boot_ll_brier": 500,
+      "n_boot_auc": 150,
+      "n_test_users": 1329,
+      "seed": 20261222,
+      "per_model_ci95": {
+        "Global-Mean": {
+          "logloss_ci95": [
+            0.305944,
+            0.325683
+          ],
+          "brier_ci95": [
+            0.083064,
+            0.090213
+          ],
+          "auc_ci95": [
+            0.5,
+            0.5
+          ]
+        },
+        "EB-Only": {
+          "logloss_ci95": [
+            0.286639,
+            0.304898
+          ],
+          "brier_ci95": [
+            0.079451,
+            0.086088
+          ],
+          "auc_ci95": [
+            0.676721,
+            0.694223
+          ]
+        },
+        "EB-Only+Context": {
+          "logloss_ci95": [
+            0.286277,
+            0.304686
+          ],
+          "brier_ci95": [
+            0.079398,
+            0.086049
+          ],
+          "auc_ci95": [
+            0.678606,
+            0.695369
+          ]
+        },
+        "SM-2+EB+Platt": {
+          "logloss_ci95": [
+            0.285938,
+            0.304347
+          ],
+          "brier_ci95": [
+            0.079362,
+            0.086052
+          ],
+          "auc_ci95": [
+            0.680575,
+            0.696727
+          ]
+        },
+        "HLR+EB+Platt": {
+          "logloss_ci95": [
+            0.286255,
+            0.304616
+          ],
+          "brier_ci95": [
+            0.079404,
+            0.086054
+          ],
+          "auc_ci95": [
+            0.678797,
+            0.695473
+          ]
+        },
+        "FSRS-6-Fitted+EB+Platt": {
+          "logloss_ci95": [
+            0.285937,
+            0.304275
+          ],
+          "brier_ci95": [
+            0.079366,
+            0.086041
+          ],
+          "auc_ci95": [
+            0.680332,
+            0.696708
+          ]
+        },
+        "Xiaoyang-Observable-v4": {
+          "logloss_ci95": [
+            0.286244,
+            0.304617
+          ],
+          "brier_ci95": [
+            0.0794,
+            0.086053
+          ],
+          "auc_ci95": [
+            0.678906,
+            0.695374
+          ]
+        }
+      },
+      "paired_delta_logloss_ci95": {
+        "Xiaoyang-Observable-v4_minus_FSRS-6-Fitted+EB+Platt_logloss": {
+          "mean_diff": 0.000274,
+          "ci95": [
+            9.6e-05,
+            0.000457
+          ]
+        },
+        "Xiaoyang-Observable-v4_minus_EB-Only_logloss": {
+          "mean_diff": -0.000309,
+          "ci95": [
+            -0.000478,
+            -0.000109
+          ]
+        },
+        "Xiaoyang-Observable-v4_minus_EB-Only+Context_logloss": {
+          "mean_diff": -2e-05,
+          "ci95": [
+            -0.000102,
+            6.2e-05
+          ]
+        },
+        "Xiaoyang-Observable-v4_minus_HLR+EB+Platt_logloss": {
+          "mean_diff": -6e-06,
+          "ci95": [
+            -4.1e-05,
+            3.7e-05
+          ]
         }
       }
     }
@@ -530,6 +1045,54 @@
             "auc": 0.686408,
             "brier": 0.084837,
             "mae_p_recall": 0.169925
+          },
+          "Global-Mean": {
+            "logloss": 0.32232,
+            "rmse_bins": 0.016478,
+            "ece": 0.000125,
+            "auc": 0.5,
+            "brier": 0.088996,
+            "mae_p_recall": 0.181013
+          },
+          "EB-Only": {
+            "logloss": 0.302645,
+            "rmse_bins": 0.014825,
+            "ece": 0.009932,
+            "auc": 0.683421,
+            "brier": 0.084924,
+            "mae_p_recall": 0.169642
+          },
+          "EB-Only+Context": {
+            "logloss": 0.30224,
+            "rmse_bins": 0.01411,
+            "ece": 0.009094,
+            "auc": 0.684776,
+            "brier": 0.084841,
+            "mae_p_recall": 0.169912
+          },
+          "SM-2+EB+Platt": {
+            "logloss": 0.301482,
+            "rmse_bins": 0.012238,
+            "ece": 0.006889,
+            "auc": 0.68856,
+            "brier": 0.084808,
+            "mae_p_recall": 0.170395
+          },
+          "HLR+EB+Platt": {
+            "logloss": 0.302096,
+            "rmse_bins": 0.011892,
+            "ece": 0.009365,
+            "auc": 0.686352,
+            "brier": 0.08486,
+            "mae_p_recall": 0.169861
+          },
+          "FSRS-6-Fitted+EB+Platt": {
+            "logloss": 0.301144,
+            "rmse_bins": 0.009679,
+            "ece": 0.008503,
+            "auc": 0.690628,
+            "brier": 0.084738,
+            "mae_p_recall": 0.170214
           }
         }
       },
@@ -585,6 +1148,54 @@
             "auc": 0.706908,
             "brier": 0.077502,
             "mae_p_recall": 0.152559
+          },
+          "Global-Mean": {
+            "logloss": 0.303942,
+            "rmse_bins": 0.017815,
+            "ece": 0.008181,
+            "auc": 0.5,
+            "brier": 0.082328,
+            "mae_p_recall": 0.167122
+          },
+          "EB-Only": {
+            "logloss": 0.279061,
+            "rmse_bins": 0.004556,
+            "ece": 0.002317,
+            "auc": 0.705338,
+            "brier": 0.077474,
+            "mae_p_recall": 0.153151
+          },
+          "EB-Only+Context": {
+            "logloss": 0.278915,
+            "rmse_bins": 0.003883,
+            "ece": 0.001531,
+            "auc": 0.706673,
+            "brier": 0.077486,
+            "mae_p_recall": 0.152631
+          },
+          "SM-2+EB+Platt": {
+            "logloss": 0.27845,
+            "rmse_bins": 0.004395,
+            "ece": 0.001666,
+            "auc": 0.70933,
+            "brier": 0.077435,
+            "mae_p_recall": 0.151409
+          },
+          "HLR+EB+Platt": {
+            "logloss": 0.278813,
+            "rmse_bins": 0.003524,
+            "ece": 0.001336,
+            "auc": 0.70692,
+            "brier": 0.077459,
+            "mae_p_recall": 0.152354
+          },
+          "FSRS-6-Fitted+EB+Platt": {
+            "logloss": 0.278388,
+            "rmse_bins": 0.00653,
+            "ece": 0.001737,
+            "auc": 0.709444,
+            "brier": 0.077419,
+            "mae_p_recall": 0.151792
           }
         }
       },
@@ -640,6 +1251,54 @@
             "auc": 0.689774,
             "brier": 0.082475,
             "mae_p_recall": 0.160705
+          },
+          "Global-Mean": {
+            "logloss": 0.314378,
+            "rmse_bins": 0.00927,
+            "ece": 0.003464,
+            "auc": 0.5,
+            "brier": 0.086114,
+            "mae_p_recall": 0.170758
+          },
+          "EB-Only": {
+            "logloss": 0.294736,
+            "rmse_bins": 0.009214,
+            "ece": 0.006395,
+            "auc": 0.687618,
+            "brier": 0.082483,
+            "mae_p_recall": 0.160306
+          },
+          "EB-Only+Context": {
+            "logloss": 0.294685,
+            "rmse_bins": 0.010699,
+            "ece": 0.006598,
+            "auc": 0.688742,
+            "brier": 0.082545,
+            "mae_p_recall": 0.16066
+          },
+          "SM-2+EB+Platt": {
+            "logloss": 0.293411,
+            "rmse_bins": 0.011093,
+            "ece": 0.005355,
+            "auc": 0.694442,
+            "brier": 0.082357,
+            "mae_p_recall": 0.160458
+          },
+          "HLR+EB+Platt": {
+            "logloss": 0.294368,
+            "rmse_bins": 0.010136,
+            "ece": 0.006757,
+            "auc": 0.689758,
+            "brier": 0.082473,
+            "mae_p_recall": 0.160599
+          },
+          "FSRS-6-Fitted+EB+Platt": {
+            "logloss": 0.293359,
+            "rmse_bins": 0.009022,
+            "ece": 0.004959,
+            "auc": 0.693784,
+            "brier": 0.082294,
+            "mae_p_recall": 0.160723
           }
         }
       },
@@ -695,6 +1354,54 @@
             "auc": 0.689204,
             "brier": 0.086189,
             "mae_p_recall": 0.167444
+          },
+          "Global-Mean": {
+            "logloss": 0.328103,
+            "rmse_bins": 0.017025,
+            "ece": 0.002739,
+            "auc": 0.5,
+            "brier": 0.091094,
+            "mae_p_recall": 0.17534
+          },
+          "EB-Only": {
+            "logloss": 0.30571,
+            "rmse_bins": 0.008422,
+            "ece": 0.006131,
+            "auc": 0.686341,
+            "brier": 0.086164,
+            "mae_p_recall": 0.167644
+          },
+          "EB-Only+Context": {
+            "logloss": 0.305391,
+            "rmse_bins": 0.007986,
+            "ece": 0.004888,
+            "auc": 0.688669,
+            "brier": 0.086157,
+            "mae_p_recall": 0.167498
+          },
+          "SM-2+EB+Platt": {
+            "logloss": 0.304451,
+            "rmse_bins": 0.008005,
+            "ece": 0.002454,
+            "auc": 0.694186,
+            "brier": 0.086064,
+            "mae_p_recall": 0.166962
+          },
+          "HLR+EB+Platt": {
+            "logloss": 0.30547,
+            "rmse_bins": 0.007338,
+            "ece": 0.003517,
+            "auc": 0.688983,
+            "brier": 0.086219,
+            "mae_p_recall": 0.167439
+          },
+          "FSRS-6-Fitted+EB+Platt": {
+            "logloss": 0.304677,
+            "rmse_bins": 0.009262,
+            "ece": 0.002191,
+            "auc": 0.693372,
+            "brier": 0.086108,
+            "mae_p_recall": 0.167105
           }
         }
       },
@@ -750,6 +1457,54 @@
             "auc": 0.664762,
             "brier": 0.079949,
             "mae_p_recall": 0.154094
+          },
+          "Global-Mean": {
+            "logloss": 0.304669,
+            "rmse_bins": 0.025524,
+            "ece": 0.007852,
+            "auc": 0.5,
+            "brier": 0.082592,
+            "mae_p_recall": 0.164791
+          },
+          "EB-Only": {
+            "logloss": 0.289529,
+            "rmse_bins": 0.010283,
+            "ece": 0.00677,
+            "auc": 0.663555,
+            "brier": 0.079849,
+            "mae_p_recall": 0.15441
+          },
+          "EB-Only+Context": {
+            "logloss": 0.289833,
+            "rmse_bins": 0.014918,
+            "ece": 0.007296,
+            "auc": 0.663301,
+            "brier": 0.079981,
+            "mae_p_recall": 0.154046
+          },
+          "SM-2+EB+Platt": {
+            "logloss": 0.288023,
+            "rmse_bins": 0.015323,
+            "ece": 0.007492,
+            "auc": 0.673241,
+            "brier": 0.07972,
+            "mae_p_recall": 0.153744
+          },
+          "HLR+EB+Platt": {
+            "logloss": 0.289579,
+            "rmse_bins": 0.015101,
+            "ece": 0.007766,
+            "auc": 0.664603,
+            "brier": 0.079958,
+            "mae_p_recall": 0.153842
+          },
+          "FSRS-6-Fitted+EB+Platt": {
+            "logloss": 0.28814,
+            "rmse_bins": 0.014882,
+            "ece": 0.008661,
+            "auc": 0.672168,
+            "brier": 0.079727,
+            "mae_p_recall": 0.154073
           }
         }
       },
@@ -805,6 +1560,54 @@
             "auc": 0.693666,
             "brier": 0.05954,
             "mae_p_recall": 0.129871
+          },
+          "Global-Mean": {
+            "logloss": 0.248,
+            "rmse_bins": 0.042231,
+            "ece": 0.033463,
+            "auc": 0.5,
+            "brier": 0.062032,
+            "mae_p_recall": 0.146152
+          },
+          "EB-Only": {
+            "logloss": 0.228397,
+            "rmse_bins": 0.028409,
+            "ece": 0.019427,
+            "auc": 0.690691,
+            "brier": 0.059514,
+            "mae_p_recall": 0.130142
+          },
+          "EB-Only+Context": {
+            "logloss": 0.228016,
+            "rmse_bins": 0.029435,
+            "ece": 0.019586,
+            "auc": 0.694581,
+            "brier": 0.059503,
+            "mae_p_recall": 0.130207
+          },
+          "SM-2+EB+Platt": {
+            "logloss": 0.227731,
+            "rmse_bins": 0.029042,
+            "ece": 0.019585,
+            "auc": 0.696321,
+            "brier": 0.059528,
+            "mae_p_recall": 0.129646
+          },
+          "HLR+EB+Platt": {
+            "logloss": 0.228047,
+            "rmse_bins": 0.03071,
+            "ece": 0.018968,
+            "auc": 0.693583,
+            "brier": 0.059541,
+            "mae_p_recall": 0.129699
+          },
+          "FSRS-6-Fitted+EB+Platt": {
+            "logloss": 0.227827,
+            "rmse_bins": 0.029669,
+            "ece": 0.019269,
+            "auc": 0.696045,
+            "brier": 0.059564,
+            "mae_p_recall": 0.129731
           }
         }
       }
@@ -862,6 +1665,54 @@
             "auc": 0.660248,
             "brier": 0.083717,
             "mae_p_recall": 0.1527
+          },
+          "Global-Mean": {
+            "logloss": 0.314788,
+            "rmse_bins": 0.008342,
+            "ece": 0.003279,
+            "auc": 0.5,
+            "brier": 0.086263,
+            "mae_p_recall": 0.165637
+          },
+          "EB-Only": {
+            "logloss": 0.301658,
+            "rmse_bins": 0.015182,
+            "ece": 0.01374,
+            "auc": 0.658326,
+            "brier": 0.083749,
+            "mae_p_recall": 0.151355
+          },
+          "EB-Only+Context": {
+            "logloss": 0.301379,
+            "rmse_bins": 0.015256,
+            "ece": 0.013725,
+            "auc": 0.659522,
+            "brier": 0.083749,
+            "mae_p_recall": 0.152418
+          },
+          "SM-2+EB+Platt": {
+            "logloss": 0.30076,
+            "rmse_bins": 0.014755,
+            "ece": 0.010661,
+            "auc": 0.660154,
+            "brier": 0.083784,
+            "mae_p_recall": 0.156013
+          },
+          "HLR+EB+Platt": {
+            "logloss": 0.301127,
+            "rmse_bins": 0.014681,
+            "ece": 0.012973,
+            "auc": 0.660243,
+            "brier": 0.083707,
+            "mae_p_recall": 0.152533
+          },
+          "FSRS-6-Fitted+EB+Platt": {
+            "logloss": 0.30054,
+            "rmse_bins": 0.013635,
+            "ece": 0.01092,
+            "auc": 0.660875,
+            "brier": 0.08366,
+            "mae_p_recall": 0.154548
           }
         }
       },
@@ -917,6 +1768,54 @@
             "auc": 0.727753,
             "brier": 0.078285,
             "mae_p_recall": 0.158231
+          },
+          "Global-Mean": {
+            "logloss": 0.308563,
+            "rmse_bins": 0.008661,
+            "ece": 0.006092,
+            "auc": 0.5,
+            "brier": 0.084004,
+            "mae_p_recall": 0.172137
+          },
+          "EB-Only": {
+            "logloss": 0.279368,
+            "rmse_bins": 0.010306,
+            "ece": 0.006151,
+            "auc": 0.725931,
+            "brier": 0.07831,
+            "mae_p_recall": 0.158737
+          },
+          "EB-Only+Context": {
+            "logloss": 0.279232,
+            "rmse_bins": 0.010141,
+            "ece": 0.006233,
+            "auc": 0.726928,
+            "brier": 0.078326,
+            "mae_p_recall": 0.158376
+          },
+          "SM-2+EB+Platt": {
+            "logloss": 0.277937,
+            "rmse_bins": 0.011591,
+            "ece": 0.006558,
+            "auc": 0.731845,
+            "brier": 0.078057,
+            "mae_p_recall": 0.157522
+          },
+          "HLR+EB+Platt": {
+            "logloss": 0.279005,
+            "rmse_bins": 0.010127,
+            "ece": 0.006393,
+            "auc": 0.727848,
+            "brier": 0.078289,
+            "mae_p_recall": 0.157848
+          },
+          "FSRS-6-Fitted+EB+Platt": {
+            "logloss": 0.277888,
+            "rmse_bins": 0.010417,
+            "ece": 0.006679,
+            "auc": 0.732099,
+            "brier": 0.078045,
+            "mae_p_recall": 0.157854
           }
         }
       },
@@ -972,6 +1871,54 @@
             "auc": 0.706465,
             "brier": 0.079205,
             "mae_p_recall": 0.162222
+          },
+          "Global-Mean": {
+            "logloss": 0.308676,
+            "rmse_bins": 0.018898,
+            "ece": 0.006041,
+            "auc": 0.5,
+            "brier": 0.084046,
+            "mae_p_recall": 0.171062
+          },
+          "EB-Only": {
+            "logloss": 0.283967,
+            "rmse_bins": 0.010688,
+            "ece": 0.008834,
+            "auc": 0.706718,
+            "brier": 0.079107,
+            "mae_p_recall": 0.163358
+          },
+          "EB-Only+Context": {
+            "logloss": 0.283924,
+            "rmse_bins": 0.009528,
+            "ece": 0.007371,
+            "auc": 0.706712,
+            "brier": 0.079146,
+            "mae_p_recall": 0.162393
+          },
+          "SM-2+EB+Platt": {
+            "logloss": 0.28338,
+            "rmse_bins": 0.004702,
+            "ece": 0.001638,
+            "auc": 0.708372,
+            "brier": 0.079084,
+            "mae_p_recall": 0.158277
+          },
+          "HLR+EB+Platt": {
+            "logloss": 0.284013,
+            "rmse_bins": 0.008689,
+            "ece": 0.007274,
+            "auc": 0.706246,
+            "brier": 0.079173,
+            "mae_p_recall": 0.1624
+          },
+          "FSRS-6-Fitted+EB+Platt": {
+            "logloss": 0.283578,
+            "rmse_bins": 0.00591,
+            "ece": 0.003183,
+            "auc": 0.708426,
+            "brier": 0.079167,
+            "mae_p_recall": 0.159952
           }
         }
       }
@@ -985,6 +1932,46 @@
       "auc": 0.148736,
       "brier": -0.012831,
       "mae_p_recall": -0.001969
+    },
+    "xiaoyang_v4_minus_fsrs6_fitted_eb_platt": {
+      "logloss": 0.000742,
+      "rmse_bins": -6.3e-05,
+      "ece": 0.000777,
+      "auc": -0.003687,
+      "brier": 0.000112,
+      "mae_p_recall": 0.000357
+    },
+    "xiaoyang_v4_minus_hlr_eb_platt": {
+      "logloss": 2.4e-05,
+      "rmse_bins": 0.000114,
+      "ece": 3e-05,
+      "auc": 3.4e-05,
+      "brier": 1.2e-05,
+      "mae_p_recall": 0.00014
+    },
+    "xiaoyang_v4_minus_sm2_eb_platt": {
+      "logloss": 0.000711,
+      "rmse_bins": 2.5e-05,
+      "ece": 0.000747,
+      "auc": -0.003767,
+      "brier": 9.1e-05,
+      "mae_p_recall": 0.000613
+    },
+    "xiaoyang_v4_minus_eb_only": {
+      "logloss": -0.000269,
+      "rmse_bins": -0.000214,
+      "ece": 0.000178,
+      "auc": 0.002203,
+      "brier": 1.1e-05,
+      "mae_p_recall": -0.000183
+    },
+    "xiaoyang_v4_minus_eb_only_context": {
+      "logloss": -0.000112,
+      "rmse_bins": -0.000639,
+      "ece": 0.000296,
+      "auc": 0.000705,
+      "brier": -7e-06,
+      "mae_p_recall": -3.2e-05
     },
     "xiaoyang_v4_minus_xiaoyang_v3_uncal": {
       "logloss": -0.082621,
@@ -1011,15 +1998,15 @@
       "mae_p_recall": 0.018484
     },
     "winner_by_metric": {
-      "logloss_lower_better": "Xiaoyang-Observable-v4",
-      "rmse_bins_lower_better": "Xiaoyang-Observable-v4",
-      "ece_lower_better": "Xiaoyang-Observable-v4",
-      "auc_higher_better": "Xiaoyang-Observable-v4",
-      "brier_lower_better": "Xiaoyang-Observable-v4",
+      "logloss_lower_better": "FSRS-6-Fitted+EB+Platt",
+      "rmse_bins_lower_better": "HLR+EB+Platt",
+      "ece_lower_better": "FSRS-6-Fitted+EB+Platt",
+      "auc_higher_better": "SM-2+EB+Platt",
+      "brier_lower_better": "FSRS-6-Fitted+EB+Platt",
       "mae_p_recall_lower_better": "HLR"
     },
-    "miscalibration_root_cause_diagnosis": "In Duolingo HLR, median inter-review interval is ~0.02 days (~30 min) yet immediate recall has a ~8-10% slip/encoding-error floor (mean recall ~0.91). Pure forgetting curves R(dt, S) = (1 + F*dt/S)^(-w20) are constrained to R(0)=1.0, forcing optimizers to crush S and decay w20 onto their lower bounds and causing systematic bin-level over/under-prediction (Sprint-4 Xiaoyang-Observable ECE ~0.089, RMSE(bins) ~0.106). Decoupling the forgetting core from a nested-TRAIN Platt/temperature calibration layer + strictly causal online Empirical Bayes user/item shrinkage removes this structural constraint with zero future leakage.",
-    "scientific_honesty_note": "Passive Duolingo flashcard logs lack all interactive Xiaoyang-3.0 mechanisms (PSER progressive erasure, CMTF cognitive-map folding, ASP maturity-gated adversarial perturbation, billed waking rest, W1 SH_TF_SIMPLEX triads, and W3 PT_SGMR_NMPH contrast separation). This benchmark evaluates ONLY passive observable-trace forgetting prediction and probability calibration on strictly causal temporal splits. Interactive intervention gains remain simulation-only hypotheses requiring controlled human RCTs."
+    "miscalibration_root_cause_diagnosis": "In Duolingo HLR, median inter-review interval is ~0.02 days (~30 min) yet immediate recall has a ~8-10% slip/encoding-error floor (mean recall ~0.91). Pure forgetting curves R(dt, S) = (1 + F*dt/S)^(-w20) are constrained to R(0)=1.0, forcing optimizers to crush S and decay w20 onto their lower bounds and causing systematic bin-level over/under-prediction (Sprint-4 Xiaoyang-Observable ECE ~0.089, RMSE(bins) ~0.106). Applying the EXACT same causal EB+Platt calibration layer to SM-2, HLR, FSRS-6-Fitted, and EB-Only isolates the true incremental value of the forgetting core vs the calibration layer.",
+    "scientific_honesty_note": "Passive Duolingo flashcard logs lack all interactive Xiaoyang-3.0 mechanisms (PSER progressive erasure, CMTF cognitive-map folding, ASP maturity-gated adversarial perturbation, billed waking rest, W1 SH_TF_SIMPLEX triads, and W3 PT_SGMR_NMPH contrast separation). This benchmark evaluates ONLY passive observable-trace forgetting prediction and probability calibration on strictly causal temporal and user-disjoint splits. Interactive intervention gains remain simulation-only hypotheses requiring controlled human RCTs."
   },
-  "runtime_sec": 256.65
+  "runtime_sec": 409.76
 }
