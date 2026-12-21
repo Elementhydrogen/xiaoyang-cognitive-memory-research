@@ -1,11 +1,11 @@
 # Non-Circular Cognitive Simulation Benchmarks, Multi-Corpus Real-Data Empirical Validation, and Anti-Goodhart Measurement Infrastructure
 
-**Xiaoyang AI Research Group (`小样AI研究组`) — Simulation & Experimental Validation Group / Red-Team Falsification & Scientific Audit Group / Wild-Brain Exploration Bureau / Content Review Office**
+**Xiaoyang AI Research Group (`小样AI研究组`) — Simulation, Measurement & Empirical Benchmarking**
 
 - **Authors (AI Model Names Only)**: **Gemini Neon (Medium)**, **Gemini Helium (High)**, **Gemini Neon (XHigh)**, **Gemini Hydrogen (Medium)**
-- **AI-Only Authorship & Environment Disclosure**: This manuscript is a **100% AI multi-agent research output** (human participation was restricted to strategic direction; all theoretical derivations, literature screening, code implementation, empirical evaluations, adversarial simulations, and red-team audits were executed independently by AI agents) conducted on the **Google Antigravity Multi-Agent Swarm platform (Linux local sandbox, December 2026)**.
-- **Research Stage**: Sprint-1 -> Sprint-6 Working Paper (04) · 7-Corpus Real Human Data Validation & `v4.1` Audit Closure
-- **S-Tier Measurement Infrastructure Included**: `G1-G4` Anti-Goodhart Closed Loop (**`8.49` S-Tier**), `P-W3` VIB Zero-Oracle Schema Emergence (**`8.36` S-Tier**)
+- **AI-Only Authorship & Environment Disclosure**: This manuscript is a **100% AI multi-agent research output** (human participation was restricted to strategic direction; all theoretical derivations, literature screening, code implementation, empirical evaluations, adversarial simulations, and automated internal checks were executed independently by AI agents) conducted on the **Google Antigravity Multi-Agent Swarm platform (Linux local sandbox, December 2026)**.
+- **Research Stage**: Sprint-1 -> Sprint-6 Working Paper (04) · 7-Corpus Real Human Data Validation & Equal-Calibration External-Audit Closure
+- **Included Measurement Modules**: `G1-G4` Anti-Goodhart Closed Loop, `P-W3` VIB Zero-Oracle Schema Emergence
 
 > **Chinese Companion Edition**: [`papers/zh/04_反循环认知仿真基准与多语料实证防刷分审计.md`](../zh/04_反循环认知仿真基准与多语料实证防刷分审计.md)
 
@@ -18,8 +18,8 @@ Evaluating spaced-repetition and cognitive-scheduling algorithms faces two struc
 This paper documents the end-to-end measurement, auditing, and empirical validation infrastructure developed across Sprints 1–6:
 1. **Non-Circular Simulation Benchmark (`NeuroCognitiveWorld`)**: A zero-dependency Python 3.10+ simulator (`18/18` unit tests PASS) enforcing strict `PublicObservation` latent-state isolation, 100% billed rest/sealing time taxes, symmetric anti-cheat penalties, and baseline separation after resolving two Sprint-1 budget-saturation defects (`Defect A/B`). Fixing the `active_deck_cap=135` domain-isolation bug in Sprint-4 (`data/lab__experiments__benchmark_results_v3_fixed.json`, `M=15`) reduced structured-domain `Xiaoyang-3.0` vs `Xiaoyang-v2-Core` D90 gaps to statistically non-significant levels (`-0.056 pp`, `-0.023 pp`, `-0.031 pp`; `p >= 0.25`) while preserving the `flat_arbitrary_facts` D90 gain (`13.32%`, `+7.212 pp`, `p = 0.0001` vs `v2-Core 6.11%`).
 2. **2023–2026 Red-Team Literature Matrix & Automated Compliance Auditing**: A three-tier (`[GREEN]` / `[YELLOW]` / `[RED]`) evidence matrix with 7 zero-tolerance pseudoscience bans and repository-relative automated audit scripts (`code/audit/audit_runner_s2.py`, `audit_runner_s3.py`; legacy hardcoded paths removed in Sprint-6).
-3. **Anti-Goodhart Measurement (`G1-G4`, `XY-REV-2026-004`) & Zero-Oracle Schema Discovery (`P-W3`)**: Revealed-preference skip-insurance betting, 6.5% polymorphic isomorphic probes (`ROC-AUC = 0.9725`), EZ-Diffusion drift-rate invariance (`2.47%` drift under `-32.6%` RT speeding), and Huber-IRLS bounding 30%-gaming D90 transfer RMSE inflation from `+345.0%` to **`+2.40%`**. Rank-1 session-fatigue peeling plus Marchenko-Pastur thresholding (`P-W3`) reduces false schema edges in a 45%-fatigued flat null world from 20 to **`0.0000`**.
-4. **Seven-Corpus Real Human Empirical Validation (Sprints 4–6)**: Using a multi-source catalog of 27 datasets across 11 platforms (`data/public_data_catalog.json` v2.0), the passive observable core (`Xiaoyang-Observable-v4` / `v4.1`) was evaluated under strict zero-future-leakage splits across **7 independent human corpora** (~800k+ individual trials plus 193.4M aggregated MaiMemo reviews): `Duolingo HLR` (`400k` rows), `Dataverse:VAGUL0` MaiMemo SSP-MMC (`193.4M` reviews), `OSF:2nph5` Emotional Forgetting (`7,200` trials, RT + lures), `OSF:wghbc` Proactive Interference (`241` valid subjects), `DV:XPYPMF` Pre-testing RCT (`285` students x `52` items), `OSF:k9q8r` Flashcards JOL vs RP (`50` subjects), and `OSF:e28nw` SlimStampen 2018 (`205,566` trials, RT). All wins, losses, calibration root causes, and simulation-to-RCT boundaries are reported explicitly.
+3. **Anti-Goodhart Measurement (`G1-G4`) & Zero-Oracle Schema Discovery (`P-W3`)**: Revealed-preference skip-insurance betting, 6.5% polymorphic isomorphic probes (`ROC-AUC = 0.9725`), EZ-Diffusion drift-rate invariance (`2.47%` drift under `-32.6%` RT speeding), and Huber-IRLS bounding 30%-gaming D90 transfer RMSE inflation from `+345.0%` to **`+2.40%`**. Rank-1 session-fatigue peeling plus Marchenko-Pastur thresholding (`P-W3`) reduces false schema edges in a 45%-fatigued flat null world from 20 to **`0.0000`**.
+4. **Seven-Corpus Real Human Empirical Validation & Equal-Calibration Reversal**: Using a multi-source catalog of 27 datasets across 11 platforms (`data/public_data_catalog.json` v2.0), the passive observable core (`Xiaoyang-Observable-v4` / `v4.1`) was evaluated under strict zero-future-leakage splits across **7 independent human corpora** (~800k+ individual trials plus `71,699` aggregated MaiMemo distribution-curve rows summing to `193.4M` aggregated review counts — *not* 193.4M individual trials). **Crucial External-Audit Reversal (`Duolingo HLR` `400k` rows, `B=500` user-clustered bootstrap 95% CIs)**: when `FSRS-6-Fitted`, `SM-2`, and `HLR` receive the **exact same** causal nested `EB+Platt` calibration layer, **both `FSRS-6-Fitted+EB+Platt` (`LL=0.2876, ECE=0.0017, AUC=0.6997`) and `SM-2+EB+Platt` (`LL=0.2876, ECE=0.0017, AUC=0.6997`) significantly outperform `Xiaoyang-Observable-v4` (`LL=0.2884, ECE=0.0025, AUC=0.6960`; paired `ΔLL = +0.000747 [+0.000592, +0.000905]`)**. Pure `EB-Only` (no forgetting curve) already achieves `LL=0.2886, AUC=0.6938` (vs `Global-Mean LL=0.3108`), and the same reversal holds under a strict **`user-disjoint` 80/20 split** (`0` user overlap). Almost all previously reported gains of `Xiaoyang-Observable-v4` over uncalibrated `FSRS-6-Fitted` therefore originated from the **`EB+Platt` calibration layer**, not the forgetting curve itself.
 
 ---
 
@@ -54,7 +54,7 @@ Early internal benchmarking revealed two classic validation failures that motiva
 
 ---
 
-## 4. Anti-Goodhart Measurement (`G1-G4`, `8.49` S-Tier) & `P-W3` VIB Schema Emergence (`8.36` S-Tier)
+## 4. Anti-Goodhart Measurement (`G1-G4`) & `P-W3` VIB Schema Emergence
 
 ### 4.1 `G1-G4` Closed Loop (`code/wild_brain/verify_goodhart_antigaming_wild.py`)
 Evaluated against a cohort of 70% honest learners + 30% coordinated gamers (rapid guessing, Brier hedging, template memorization):
@@ -80,32 +80,48 @@ Operating strictly on pooled public binary outcomes (`N >= 100`, pairwise co-obs
 
 All evaluations enforce strict causal or dual-holdout splits with zero future leakage (`temporal_leakage_violations = 0` on all temporal logs). In Sprint-5, root-cause diagnosis on Duolingo HLR (`median_dt_days = 0.022d`) showed that pure forgetting curves constrained to `R(0) = 1.0` are forced to crush parameters onto lower bounds when human immediate recall exhibits a ~9% slip/encoding-error floor (`pos_rate = 0.9065`). **`Xiaoyang-Observable-v4`** decouples the dual-timescale forgetting core from a nested-TRAIN causal online Empirical Bayes (`EB`) shrinkage + Platt calibration layer (`TRAIN_CORE -> TRAIN_CAL -> TEST`). Sprint-6 **`v4.1`** adds an inner-CV adaptive small-sample EB ridge gate for `N_train < 500`.
 
-### 6.1 Corpus 1 — `Duolingo HLR` (`400,000` raw rows, `6,643` users, `142,199` test trials, `256.65s`)
-Source: `data/lab__experiments__real_data_benchmark.json` (chronological 80/20 per user, nested calibration inside TRAIN).
+### 6.1 Corpus 1 — `Duolingo HLR` (`400,000` raw rows, `6,643` users, `142,199` test trials, `409.76s`, Equal-`EB+Platt` Hardened)
+Source: `data/lab__experiments__real_data_benchmark.json` (chronological 80/20 per user, runtime predict-then-update assertions verified `temporal_leakage_violations = 0`, nested calibration `TRAIN_CORE -> TRAIN_CAL -> TEST`). Following external-audit remediation, the **exact same** causal `EB+Platt` calibration layer was applied to `SM-2`, `HLR`, `FSRS-6-Fitted`, `EB-Only`, `EB-Only+Context`, and `Xiaoyang-Observable-v4`, with `B=500` user-clustered bootstrap 95% CIs (`n_boot_auc = 150`).
 
 | Model | LogLoss ↓ | RMSE(bins) ↓ | ECE ↓ | AUC ↑ | Brier ↓ | MAE(`p_recall`) ↓ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `SM-2` | `0.797305` | `0.194875` | `0.127238` | `0.544222` | `0.125125` | `0.159216` |
-| `HLR` | `0.641042` | `0.122139` | `0.095741` | `0.545253` | `0.102713` | **`0.139466`** |
-| `FSRS-6-Default` | `0.570457` | `0.109112` | `0.091985` | `0.546720` | `0.096912` | `0.145640` |
-| `FSRS-6-Fitted` | `0.413185` | `0.092939` | `0.082669` | `0.547241` | `0.093308` | `0.159919` |
-| `Xiaoyang-Observable` (S4 uncal) | `0.370974` | `0.106385` | `0.090574` | `0.547990` | `0.095920` | `0.185492` |
-| **`Xiaoyang-Observable-v4`** | **`0.288353`** | **`0.003192`** | **`0.002478`** | **`0.695977`** | **`0.080477`** | `0.157950` |
+| `Global-Mean` (train const) | `0.3108` | `0.0103` | `0.0051` | `0.5000` | `0.0848` | `0.1699` |
+| `SM-2` (uncal) | `0.7973` | `0.1949` | `0.1272` | `0.5442` | `0.1251` | `0.1592` |
+| `HLR` (uncal) | `0.6410` | `0.1221` | `0.0957` | `0.5453` | `0.1027` | **`0.1395`** |
+| `FSRS-6-Default` (uncal) | `0.5705` | `0.1091` | `0.0920` | `0.5467` | `0.0969` | `0.1456` |
+| `FSRS-6-Fitted` (uncal) | `0.4132` | `0.0929` | `0.0827` | `0.5472` | `0.0933` | `0.1599` |
+| `Xiaoyang-Observable` (S4 uncal) | `0.3710` | `0.1064` | `0.0906` | `0.5480` | `0.0959` | `0.1855` |
+| `EB-Only` (no forgetting curve) | `0.2886` | `0.0034` | `0.0023` | `0.6938` | `0.0805` | `0.1581` |
+| `EB-Only+Context` (no forgetting curve) | `0.2885` | `0.0038` | `0.0022` | `0.6953` | `0.0805` | `0.1580` |
+| **`FSRS-6-Fitted+EB+Platt`** | **`0.2876`** | `0.0033` | **`0.0017`** | `0.6997` | **`0.0804`** | `0.1576` |
+| **`SM-2+EB+Platt`** | **`0.2876`** | `0.0032` | **`0.0017`** | **`0.6997`** | **`0.0804`** | `0.1573` |
+| `HLR+EB+Platt` | `0.2883` | **`0.0031`** | `0.0024` | `0.6959` | `0.0805` | `0.1578` |
+| `Xiaoyang-Observable-v4` | `0.2884` | `0.0032` | `0.0025` | `0.6960` | `0.0805` | `0.1580` |
 
-- **Honest Attribution & Loss**: `v4` beats `FSRS-6-Fitted` on 6/6 metrics across the aggregate split and leads on `LL/RMSE/ECE/AUC/Brier` in all 6 languages and all 3 experience buckets. However, **`HLR` still beats `v4` on `MAE(p_recall)`** (`0.139466` vs `0.157950`, gap `+0.018484`) because ~85% of Duolingo sessions have `p_recall = 1.0`, favoring L1 predictions near `1.0`. Crucially, the bulk of the `AUC` (`0.548 -> 0.696`) and `ECE` (`0.0906 -> 0.0025`) improvement originates from **causal online user/lexeme EB shrinkage + Platt immediate-slip calibration**, not the raw forgetting curve alone.
+- **Paired `B=500` User-Clustered Bootstrap 95% CIs (`ΔLogLoss`, positive favors baseline over `Xiaoyang-v4`)**:
+  - `Xiaoyang-v4 − FSRS-6-Fitted+EB+Platt`: **`+0.000747 [+0.000592, +0.000905]`** → **`FSRS-6-Fitted+EB+Platt` significantly beats `Xiaoyang-v4`**. (`SM-2+EB+Platt` likewise achieves `LL=0.2876, ECE=0.0017, AUC=0.6997 [0.6901, 0.7091]`.)
+  - `Xiaoyang-v4 − HLR+EB+Platt`: `+0.000028 [-0.000063, +0.000172]` (statistically tied).
+  - `Xiaoyang-v4 − EB-Only+Context`: `-0.000113 [-0.000204, -0.000011]`.
+  - `Xiaoyang-v4 − EB-Only`: `-0.000273 [-0.000462, -0.000041]`.
+- **Strict `user-disjoint` 80/20 Split Control** (`5,314` train / `1,329` test users, `0` user overlap, `137,787` test trials; online EB initialized at `0` for unseen users):
+  - **`SM-2+EB+Platt` (Winner)**: `LL=0.2954, RMSE=0.0042, ECE=0.0030, AUC=0.6894, Brier=0.0828, MAE=0.1644`.
+  - **`FSRS-6-Fitted+EB+Platt`**: `LL=0.2955, RMSE=0.0045, ECE=0.0031, AUC=0.6892, Brier=0.0828, MAE=0.1649`.
+  - `Xiaoyang-Observable-v4`: `LL=0.2958, RMSE=0.0038, ECE=0.0029, AUC=0.6876, Brier=0.0829, MAE=0.1651` (paired `ΔLL` vs `FSRS-6-Fitted+EB+Platt = +0.000274 [+0.000096, +0.000457]`).
+  - `HLR+EB+Platt`: `LL=0.2958, AUC=0.6876`; `EB-Only+Context`: `LL=0.2958, AUC=0.6874`; `EB-Only`: `LL=0.2961, AUC=0.6859`; `Global-Mean`: `LL=0.3161, ECE=0.0020, AUC=0.5000`.
+- **Honest Root-Cause Verdict**: Almost the entire previously reported improvement of `Xiaoyang-Observable-v4` over uncalibrated `FSRS-6-Fitted` (`LL: 0.4132 -> 0.2884`, `ECE: 0.0827 -> 0.0025`, `AUC: 0.5472 -> 0.6960`) came from the **`EB+Platt` calibration layer**, **not** the `Xiaoyang` forgetting curve. Under equal `EB+Platt` calibration, sequential per-`(user, lexeme)` replay (`FSRS-6-Fitted+EB+Platt` and `SM-2+EB+Platt`) outperforms aggregate-history `Xiaoyang-Observable-v4` on both temporal and user-disjoint splits.
 
-### 6.2 Corpus 2 — `Dataverse:10.7910/DVN/VAGUL0` MaiMemo SSP-MMC (`193,406,048` reviews; `i <= 14 -> i >= 15`)
-Source: `data/lab__experiments__multi_corpus_benchmark.json` (`3,677,828` test reviews, zero sequence overlap).
+### 6.2 Corpus 2 — `Dataverse:10.7910/DVN/VAGUL0` MaiMemo SSP-MMC (`71,699` aggregated distribution-curve rows; `193.4M` summed counts)
+Source: `data/lab__experiments__multi_corpus_benchmark.json` (causal depth split `i <= 14 -> i >= 15`, `14,634` test rows summing to `3,677,828` aggregated review counts, zero sequence overlap). **Important Data-Granularity Note**: this public Dataverse table stores **`71,699` aggregated distribution-curve rows** summing to `193,406,048` review counts — **not** 193.4M independent individual trial logs. Equal-`EB+Platt` baseline ablations have not yet been rerun on these aggregated curves; uncalibrated comparison results remain below:
 
 | Model | LogLoss ↓ | RMSE(bins) ↓ | ECE ↓ | AUC ↑ | Brier ↓ | MAE ↓ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `SM-2` | `0.446075` | `0.067393` | `0.050783` | `0.558907` | `0.136591` | `0.084316` |
-| `FSRS-6-Default` | `0.459445` | `0.082272` | `0.078169` | `0.604194` | `0.135155` | `0.085395` |
-| `FSRS-6-Fitted` | `0.428654` | `0.038971` | `0.033580` | `0.614239` | `0.129288` | `0.064259` |
-| `Xiaoyang-Observable` (uncal) | `0.451749` | `0.073404` | `0.073211` | `0.648381` | `0.131237` | `0.077968` |
-| **`Xiaoyang-Observable-v4`** | **`0.411472`** | **`0.019231`** | **`0.020218`** | **`0.667472`** | **`0.125107`** | **`0.041352`** |
+| `SM-2` | `0.4461` | `0.0674` | `0.0508` | `0.5589` | `0.1366` | `0.0843` |
+| `FSRS-6-Default` | `0.4594` | `0.0823` | `0.0782` | `0.6042` | `0.1352` | `0.0854` |
+| `FSRS-6-Fitted` | `0.4287` | `0.0390` | `0.0336` | `0.6142` | `0.1293` | `0.0643` |
+| `Xiaoyang-Observable` (uncal) | `0.4517` | `0.0734` | `0.0732` | `0.6484` | `0.1312` | `0.0780` |
+| **`Xiaoyang-Observable-v4`** | **`0.4115`** | **`0.0192`** | **`0.0202`** | **`0.6675`** | **`0.1251`** | **`0.0414`** |
 
-`Xiaoyang-Observable-v4` outperforms `FSRS-6-Fitted` on all 6/6 metrics (`RMSE -50.7%`, `ECE -39.8%`, `AUC +0.0532`).
+Against uncalibrated `FSRS-6-Fitted`, `Xiaoyang-Observable-v4` shows lower error (`RMSE -50.7%`, `ECE -39.8%`, `AUC +0.0532`), though consistent with §6.1, much of this gap should be attributed to calibration pending an equal-`EB+Platt` ablation on the aggregated curves.
 
 ### 6.3 Corpus 3 — `OSF:2nph5` Emotional Forgetting (`7,200` trials, `60` users, `S1+S2 -> S3 24h`)
 Source: `data/lab__experiments__multi_corpus_benchmark.json`.
@@ -149,7 +165,7 @@ Source: `data/lab__experiments__sprint6_deep_empirical.json` (`144,244` train / 
 
 - **High-Dimensional MNAR Rescue (`data/theory__mnar_subspace_rescue_v5.json`, `225.832s`)**: Route A passive IPW Soft-Impute **FAILS** across `5%/10%/20%` (`0.0264 / 0.1057 / 0.3961`) due to the BBP spectral limit on sparse block signals (`200/1200` nodes). Route B pure co-observation repair (`Delta_D == 1`) **PASSES** (`0.9265, RIF -99.29%` at `5%+10%=15%`; `0.8715, RIF -97.83%` at `10%+5%=15%`). D-optimal leverage degrades probing at `5%-10%` (`0.5313 / 0.7812`).
 - **Real Human Lexicon `d=768` Coupling (`data/theory__real_lexicon_coupled_v6.json`, `30.129s`, `ALL_PASS`)**: On `1,200` real MaiMemo English words (`14.13%` morphological background leakage, `7.68x` Bernoulli variance ratio, `132.5x` frequency skew), passive `20%` drops from `0.8126` (synthetic) to **`0.6325`**. Route B pure co-observation recovers `5%+10%=15%` to **`0.8192`** (`RIF -98.08%`) and `10%+5%=15%` to **`0.7898`** (vs random `0.5613`, D-opt `0.5024`).
-- **Paper 5 `C2/C3` Closure (`data/lab__experiments__frontier_365d_results.json`, `XY-REV-2026-006`)**: `C3` Spiked-Wigner EB fusion lifts `20%`-shift warm-start minority `F1` from `0.8083` to **`1.0000 +- 0.0000`** (`IID 0%` & `Flat Null` `FPR=0.0000`; honest miss on `C3-Hybrid-Partial`: 16 flat noise items `FPR=0.0550 > 0.01`). `C2` decorrelated dual-verifier cascade (`rho_tet=0.35, K_max=3`) drives escaped hallucination to **`0.320%` overall / `0.352%` conditional** (both `<0.80%`; `rho_tet=1.00` duplicate-verifier control collapses to `1.030% / 1.109%`), while distortion falls from `0.0385` to **`0.0196`** (`-49.09%`, `0.91 pp` shy of `-50%`).
+- **Paper 5 `C2/C3` Closure (`data/lab__experiments__frontier_365d_results.json`)**: `C3` Spiked-Wigner EB fusion lifts `20%`-shift warm-start minority `F1` from `0.8083` to **`1.0000 +- 0.0000`** (`IID 0%` & `Flat Null` `FPR=0.0000`; honest miss on `C3-Hybrid-Partial`: 16 flat noise items `FPR=0.0550 > 0.01`). `C2` decorrelated dual-verifier cascade (`rho_tet=0.35, K_max=3`) drives escaped hallucination to **`0.320%` overall / `0.352%` conditional** (both `<0.80%`; `rho_tet=1.00` duplicate-verifier control collapses to `1.030% / 1.109%`), while distortion falls from `0.0385` to **`0.0196`** (`-49.09%`, `0.91 pp` shy of `-50%`).
 - **Offline App `v4.1` (`demo/xiaoyang_v3_demo.html`, `145 KB`, `2,800` lines)**: Embedded `Xiaoyang30Kernel` v4.1 (causal EB+Platt calibration, CSV/TSV import, inline SVG reliability/decay charts); `node --check` `0` errors, `106/106` DOM IDs verified, `0` external URLs, `W4b` excluded.
 
 ---
@@ -172,3 +188,28 @@ Source: `data/lab__experiments__sprint6_deep_empirical.json` (`144,244` train / 
 - Audit & Anti-Goodhart: `code/audit/audit_runner_s2.py`, `code/audit/audit_runner_s3.py`, `code/wild_brain/verify_goodhart_antigaming_wild.py`
 - Data Snapshots: `data/public_data_catalog.json`, `data/lab__experiments__benchmark_results_v3_fixed.json`, `data/lab__experiments__real_data_benchmark.json`, `data/lab__experiments__multi_corpus_benchmark.json`, `data/lab__experiments__sprint6_deep_empirical.json`, `data/lab__experiments__frontier_365d_results.json`, `data/theory__mnar_subspace_rescue_v5.json`, `data/theory__real_lexicon_coupled_v6.json`
 - Entry Point: `bash reproduce_all.sh --fast` (full suite runs 18+4 unit tests, 10 theory scripts, 5 wild-brain scripts, and `run_frontier_c1_c4_365d.py`).
+
+---
+
+## 10. References
+
+1. Settles, B., & Meeder, B. (2016). A trainable spaced repetition model for language learning. *Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (ACL)*, 1848–1858. Dataset: Harvard Dataverse `doi:10.7910/DVN/N8XJME`.
+2. Ye, J., Su, J., & Cao, Y. (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. *Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining*, 4381–4390. Dataset (MaiMemo SSP-MMC aggregated curves): Harvard Dataverse `doi:10.7910/DVN/VAGUL0`.
+3. Sense, F., Behrens, F., Meijer, R. R., & van Rijn, H. (2016). An individual's rate of forgetting is stable over time but differs across materials. *Topics in Cognitive Science*, 8(1), 305–321. (SlimStampen course logs: `OSF:e28nw`).
+4. Ratcliff, R. (1978). A theory of memory retrieval. *Psychological Review*, 85(2), 59–108; Wagenmakers, E.-J., van der Maas, H. L. J., & Grasman, R. P. P. P. (2007). An EZ-diffusion model for response time and accuracy. *Psychonomic Bulletin & Review*, 14(1), 3–22.
+5. Huber, P. J. (1964). Robust estimation of a location parameter. *Annals of Mathematical Statistics*, 35(1), 73–101.
+6. Marchenko, V. A., & Pastur, L. A. (1967). Distribution of eigenvalues for some sets of random matrices. *Mathematics of the USSR-Sbornik*, 1(4), 457–483.
+7. Baik, J., Ben Arous, G., & Péché, S. (2005). Phase transition of the largest eigenvalue for nonnull complex sample covariance matrices. *Annals of Probability*, 33(5), 1643–1697.
+8. Platt, J. C. (1999). Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. *Advances in Large Margin Classifiers*, 61–74.
+9. Pan, S. C., & Carpenter, S. K. (2023). Prequestioning and pretesting effects: A review of empirical research, theoretical perspectives, and implications for educational practice. *Educational Psychology Review*, 35(4), 97.
+10. Koevoet, D., & Postma, A. (2024). Behavioral tagging and capture in humans: Meta-analysis of 14 experiments (cited per internal literature matrix; exact venue/DOI to be verified prior to formal submission).
+11. Carbone, J., & Diekelmann, S. (2024). Targeted memory reactivation during sleep: Down-state boundaries. *npj Science of Learning*.
+12. Courellis, H. S., et al. (2024). Abstract representations emerge in human hippocampal neurons during inference. *Nature*, 632, 841–849.
+13. Bakermans, J. J. W., Warren, J., Whittington, J. C. R., & Behrens, T. E. J. (2025). Constructing future behavior in the hippocampal formation through composition and replay. *Nature Neuroscience*, 28(5), 1061–1072.
+14. Ko, S. Y., Rong, ..., Ramsaran, ..., & Frankland, P. W. (2025). Systems consolidation and within-hippocampus engram rewiring. *Nature*, 643, 735–743.
+15. Ingendoh, R. M., Posny, E. S., & Heine, A. (2023). Binaural beats to entrain the brain? A systematic review of the effects of binaural beat stimulation on brain oscillatory activity, and the implications for psychological research and intervention. *PLOS ONE*, 18(5), e0286023.
+16. Soula, M., Martín-Ávila, A., Zhang, Y., Dhingra, A., Nitzan, N., Sadowski, M. J., Gan, W.-B., & Buzsáki, G. (2023). Forty-hertz light stimulation does not entrain native gamma oscillations in Alzheimer's disease model mice. *Nature Neuroscience*, 26(4), 570–578.
+17. Hattie, J., & O'Leary, T. (2025). Learning styles / VARK synthesis (143 studies, ~22,000 students; exact venue/DOI to be verified prior to formal submission).
+18. Hu, X., Cheng, L. Y., Chiu, M. H., & Paller, K. A. (2020). Promoting memory consolidation during sleep: A meta-analysis of targeted memory reactivation. *Psychological Bulletin*, 146(3), 216–244.
+19. Schroyens, N., Beckers, T., & Luyten, L. (2023). Appraising prediction-error-induced destabilization in human memory reconsolidation. *Psychonomic Bulletin & Review*.
+20. Goodhart, C. A. E. (1975). Problems of monetary management: The U.K. experience. *Papers in Monetary Economics*, Reserve Bank of Australia.
