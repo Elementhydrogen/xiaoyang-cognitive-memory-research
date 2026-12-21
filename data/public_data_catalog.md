@@ -3,7 +3,7 @@
 > **生成者**：`data-scout`（小样AI研究组 / Xiaoyang AI Research Group）  
 > **生成时间**：2026-12-21  
 > **覆盖平台（≥6 类）**：GitHub、HuggingFace Datasets、OSF (Open Science Framework)、Zenodo、Figshare、Harvard Dataverse、以及学术仓库/补充数据（arXiv、PubMed Central、PsyArXiv、OpenNeuro、UCI/PMLB、EdNet）。  
-> **本地验证目录**：`/tmp/xiaoyang_datasets/`（严格遵循不向仓库提交 >5 MB 原始 CSV 的规则；结构化元数据见 [public_data_catalog.json](file:///home/cyrus/桌面/小样AI研究组-阶段性论文与复现包-20261219/data/public_data_catalog.json)）。
+> **本地验证目录**：`/tmp/xiaoyang_datasets/`（严格遵循不向仓库提交 >5 MB 原始 CSV 的规则；结构化元数据见 [public_data_catalog.json](public_data_catalog.json)）。
 
 ---
 
