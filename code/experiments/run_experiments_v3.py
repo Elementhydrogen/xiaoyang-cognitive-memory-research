@@ -548,6 +548,7 @@ def run_single_episode_v3(
     total_days: int = 90,
     daily_budget_sec: float = 720.0,
     noisy_graph: bool = True,
+    reserve_sec: float = 0.0,
 ) -> dict[str, Any]:
     world = NeuroCognitiveWorld(
         seed=seed,
@@ -573,6 +574,7 @@ def run_single_episode_v3(
         ("mean_transfer", "transfer_accuracy", "mean_transfer_accuracy", "accuracy"),
     )
 
+    daily_seconds = []
     total_study_sec = 0.0
     total_rest_sec = 0.0
     mode_counts: Counter[str] = Counter()
@@ -587,8 +589,8 @@ def run_single_episode_v3(
             t_now = float(day) + 0.78
             steps_today = 0
 
-            while remaining > 0.0 and steps_today < 500:
-                action = policy.select_main_action(t_now, remaining)
+            while remaining > reserve_sec and steps_today < 500:
+                action = policy.select_main_action(t_now, remaining - reserve_sec)
                 if action is None:
                     break
                 res = world.interact(
@@ -627,6 +629,8 @@ def run_single_episode_v3(
                 )
                 policy.observe_main(t_now, action, obs)
 
+            daily_seconds.append(daily_budget_sec - remaining)
+
             world.step_sleep(
                 t_night_start=float(day) + 0.92,
                 sleep_hours=7.5,
@@ -664,6 +668,7 @@ def run_single_episode_v3(
         "policy": policy.name,
         "seed": seed,
         "regime": regime,
+        "daily_seconds": daily_seconds,
         "total_study_sec": round(total_study_sec, 2),
         "total_rest_sec": round(total_rest_sec, 2),
         "study_hours": round(study_hours, 4),
@@ -832,8 +837,8 @@ def _build_report_v3(results: dict[str, Any]) -> str:
     lines.append("# 小样研究院 · Sprint-3 终极决战基准报告 (BENCHMARK_REPORT_V3)")
     lines.append("")
     lines.append(
-        f"> **Protocol**: Iso-Time-Budget (**{cfg['daily_budget_sec']/60:.0f} min/day × {cfg['train_days']} days = "
-        f"{cfg['daily_budget_sec']*cfg['train_days']/3600:.1f}h total study**), zero study Days 30→90 | "
+        f"> **Protocol**: Nominal budget (last action may overrun, **{cfg['daily_budget_sec']/60:.0f} min/day × {cfg['train_days']} days = "
+        f"{cfg['daily_budget_sec']*cfg['train_days']/3600:.1f}h planned study**), zero study Days 30→90 | "
         f"**Seeds**: M = {len(cfg['seeds'])} (`{cfg['seeds'][0]}..{cfg['seeds'][-1]}`) | "
         f"**Workload**: {cfg['n_items']} items / {cfg['n_schemas']} schemas / {cfg['n_transfer_probes']} probes | "
         f"**Noisy Graph**: `{cfg['noisy_graph']}` (~15% edge noise) | **Reference**: `FSRS-6-Tuned`"

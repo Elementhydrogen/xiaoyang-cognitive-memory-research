@@ -1,5 +1,7 @@
 # Non-Circular Cognitive Simulation Benchmarks, Multi-Corpus Real-Data Empirical Validation, and Anti-Goodhart Measurement Infrastructure
 
+> The Xiaoyang AI Research Group used GPT-6.3 Astra in Codex on local Linux for this reanalysis. Sprint-3 used a nominal daily budget of 720 seconds. Total study exceeded six hours in 72 of 600 runs. Across two environments and three policies, 902 of 2,700 days exceeded the target. With 5 or 25 seconds reserved, none of 5,400 days exceeded it. The D90 advantage for flat facts persisted. In the standard environment v2 and v3 exchanged ranks as the budget changed. [Daily budget reanalysis](../../DAILY_BUDGET_AUDIT.md)
+
 **Xiaoyang AI Research Group (`小样AI研究组`) — Simulation, Measurement & Empirical Benchmarking**
 
 - **Authors (AI Model Names Only)**: **Gemini Neon (Medium)**, **Gemini Helium (High)**, **Gemini Neon (XHigh)**, **Gemini Hydrogen (Medium)**
@@ -19,7 +21,7 @@ This paper documents the end-to-end measurement, auditing, and empirical validat
 1. **Non-Circular Simulation Benchmark (`NeuroCognitiveWorld`)**: A zero-dependency Python 3.10+ simulator (`18/18` unit tests PASS) enforcing strict `PublicObservation` latent-state isolation, 100% billed rest/sealing time taxes, symmetric anti-cheat penalties, and baseline separation after resolving two Sprint-1 budget-saturation defects (`Defect A/B`). Fixing the `active_deck_cap=135` domain-isolation bug in Sprint-4 (`data/lab__experiments__benchmark_results_v3_fixed.json`, `M=15`) reduced structured-domain `Xiaoyang-3.0` vs `Xiaoyang-v2-Core` D90 gaps to statistically non-significant levels (`-0.056 pp`, `-0.023 pp`, `-0.031 pp`; `p >= 0.25`) while preserving the `flat_arbitrary_facts` D90 gain (`13.32%`, `+7.212 pp`, `p = 0.0001` vs `v2-Core 6.11%`).
 2. **2023–2026 Red-Team Literature Matrix & Automated Compliance Auditing**: A three-tier (`[GREEN]` / `[YELLOW]` / `[RED]`) evidence matrix with 7 zero-tolerance pseudoscience bans and repository-relative automated audit scripts (`code/audit/audit_runner_s2.py`, `audit_runner_s3.py`; legacy hardcoded paths removed in Sprint-6).
 3. **Anti-Goodhart Measurement (`G1-G4`) & Zero-Oracle Schema Discovery (`P-W3`)**: Revealed-preference skip-insurance betting, 6.5% polymorphic isomorphic probes (`ROC-AUC = 0.9725`), EZ-Diffusion drift-rate invariance (`2.47%` drift under `-32.6%` RT speeding), and Huber-IRLS bounding 30%-gaming D90 transfer RMSE inflation from `+345.0%` to **`+2.40%`**. Rank-1 session-fatigue peeling plus Marchenko-Pastur thresholding (`P-W3`) reduces false schema edges in a 45%-fatigued flat null world from 20 to **`0.0000`**.
-4. **Seven-Corpus Real Human Empirical Validation & Equal-Calibration Reversal**: Using a multi-source catalog of 27 datasets across 11 platforms (`data/public_data_catalog.json` v2.0), the passive observable core (`Xiaoyang-Observable-v4` / `v4.1`) was evaluated under strict zero-future-leakage splits across **7 independent human corpora** (~800k+ individual trials plus `71,699` aggregated MaiMemo distribution-curve rows summing to `193.4M` aggregated review counts — *not* 193.4M individual trials). **Crucial External-Audit Reversal (`Duolingo HLR` `400k` rows, `B=500` user-clustered bootstrap 95% CIs)**: when `FSRS-6-Fitted`, `SM-2`, and `HLR` receive the **exact same** causal nested `EB+Platt` calibration layer, **both `FSRS-6-Fitted+EB+Platt` (`LL=0.2876, ECE=0.0017, AUC=0.6997`) and `SM-2+EB+Platt` (`LL=0.2876, ECE=0.0017, AUC=0.6997`) significantly outperform `Xiaoyang-Observable-v4` (`LL=0.2884, ECE=0.0025, AUC=0.6960`; paired `ΔLL = +0.000747 [+0.000592, +0.000905]`)**. Pure `EB-Only` (no forgetting curve) already achieves `LL=0.2886, AUC=0.6938` (vs `Global-Mean LL=0.3108`), and the same reversal holds under a strict **`user-disjoint` 80/20 split** (`0` user overlap). Almost all previously reported gains of `Xiaoyang-Observable-v4` over uncalibrated `FSRS-6-Fitted` therefore originated from the **`EB+Platt` calibration layer**, not the forgetting curve itself.
+4. On Duolingo, equally calibrated SM-2 and FSRS had slightly lower log loss than v4 on later records. Both paired 95% intervals included zero for held-out users. Neither split established an incremental gain from the v4 forgetting component over EB with context.
 
 ---
 
@@ -78,37 +80,37 @@ Operating strictly on pooled public binary outcomes (`N >= 100`, pairwise co-obs
 
 ## 6. Seven-Corpus Real Human Empirical Validation (Sprints 4–6)
 
-All evaluations enforce strict causal or dual-holdout splits with zero future leakage (`temporal_leakage_violations = 0` on all temporal logs). In Sprint-5, root-cause diagnosis on Duolingo HLR (`median_dt_days = 0.022d`) showed that pure forgetting curves constrained to `R(0) = 1.0` are forced to crush parameters onto lower bounds when human immediate recall exhibits a ~9% slip/encoding-error floor (`pos_rate = 0.9065`). **`Xiaoyang-Observable-v4`** decouples the dual-timescale forgetting core from a nested-TRAIN causal online Empirical Bayes (`EB`) shrinkage + Platt calibration layer (`TRAIN_CORE -> TRAIN_CAL -> TEST`). Sprint-6 **`v4.1`** adds an inner-CV adaptive small-sample EB ridge gate for `N_train < 500`.
+### 6.1 Duolingo HLR reanalysis of 400,000 rows
 
-### 6.1 Corpus 1 — `Duolingo HLR` (`400,000` raw rows, `6,643` users, `142,199` test trials, `409.76s`, Equal-`EB+Platt` Hardened)
-Source: `data/lab__experiments__real_data_benchmark.json` (chronological 80/20 per user, runtime predict-then-update assertions verified `temporal_leakage_violations = 0`, nested calibration `TRAIN_CORE -> TRAIN_CAL -> TEST`). Following external-audit remediation, the **exact same** causal `EB+Platt` calibration layer was applied to `SM-2`, `HLR`, `FSRS-6-Fitted`, `EB-Only`, `EB-Only+Context`, and `Xiaoyang-Observable-v4`, with `B=500` user-clustered bootstrap 95% CIs (`n_boot_auc = 150`).
+The [field definitions](https://github.com/duolingo/halflife-regression#data-set-and-format) place history counts before the current lesson. Subtracting current correct responses leaked outcomes. Timestamps also straddled the original train/test boundary for 6,368 of 6,643 users. We withdraw the old estimates. We froze each learner's statistics within a timestamp and allocated 247,479, 61,902 and 77,350 rows to global chronological fit, calibration and test blocks. A separate experiment held out users. Earlier feedback remains available during testing.
 
-| Model | LogLoss ↓ | RMSE(bins) ↓ | ECE ↓ | AUC ↑ | Brier ↓ | MAE(`p_recall`) ↓ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Global-Mean` (train const) | `0.3108` | `0.0103` | `0.0051` | `0.5000` | `0.0848` | `0.1699` |
-| `SM-2` (uncal) | `0.7973` | `0.1949` | `0.1272` | `0.5442` | `0.1251` | `0.1592` |
-| `HLR` (uncal) | `0.6410` | `0.1221` | `0.0957` | `0.5453` | `0.1027` | **`0.1395`** |
-| `FSRS-6-Default` (uncal) | `0.5705` | `0.1091` | `0.0920` | `0.5467` | `0.0969` | `0.1456` |
-| `FSRS-6-Fitted` (uncal) | `0.4132` | `0.0929` | `0.0827` | `0.5472` | `0.0933` | `0.1599` |
-| `Xiaoyang-Observable` (S4 uncal) | `0.3710` | `0.1064` | `0.0906` | `0.5480` | `0.0959` | `0.1855` |
-| `EB-Only` (no forgetting curve) | `0.2886` | `0.0034` | `0.0023` | `0.6938` | `0.0805` | `0.1581` |
-| `EB-Only+Context` (no forgetting curve) | `0.2885` | `0.0038` | `0.0022` | `0.6953` | `0.0805` | `0.1580` |
-| **`FSRS-6-Fitted+EB+Platt`** | **`0.2876`** | `0.0033` | **`0.0017`** | `0.6997` | **`0.0804`** | `0.1576` |
-| **`SM-2+EB+Platt`** | **`0.2876`** | `0.0032` | **`0.0017`** | **`0.6997`** | **`0.0804`** | `0.1573` |
-| `HLR+EB+Platt` | `0.2883` | **`0.0031`** | `0.0024` | `0.6959` | `0.0805` | `0.1578` |
-| `Xiaoyang-Observable-v4` | `0.2884` | `0.0032` | `0.0025` | `0.6960` | `0.0805` | `0.1580` |
+ΔLL subtracts the comparator loss from v4 loss. Negative values favor v4. Intervals use 500 paired learner bootstrap draws. Selecting users with at least ten rows across the full file prefix may favor active learners. Median test lag changed from 0.022 to 0.593 days, so the effect of the code fix alone cannot be inferred.
 
-- **Paired `B=500` User-Clustered Bootstrap 95% CIs (`ΔLogLoss`, positive favors baseline over `Xiaoyang-v4`)**:
-  - `Xiaoyang-v4 − FSRS-6-Fitted+EB+Platt`: **`+0.000747 [+0.000592, +0.000905]`** → **`FSRS-6-Fitted+EB+Platt` significantly beats `Xiaoyang-v4`**. (`SM-2+EB+Platt` likewise achieves `LL=0.2876, ECE=0.0017, AUC=0.6997 [0.6901, 0.7091]`.)
-  - `Xiaoyang-v4 − HLR+EB+Platt`: `+0.000028 [-0.000063, +0.000172]` (statistically tied).
-  - `Xiaoyang-v4 − EB-Only+Context`: `-0.000113 [-0.000204, -0.000011]`.
-  - `Xiaoyang-v4 − EB-Only`: `-0.000273 [-0.000462, -0.000041]`.
-- **Strict `user-disjoint` 80/20 Split Control** (`5,314` train / `1,329` test users, `0` user overlap, `137,787` test trials; online EB initialized at `0` for unseen users):
-  - **`SM-2+EB+Platt` (Winner)**: `LL=0.2954, RMSE=0.0042, ECE=0.0030, AUC=0.6894, Brier=0.0828, MAE=0.1644`.
-  - **`FSRS-6-Fitted+EB+Platt`**: `LL=0.2955, RMSE=0.0045, ECE=0.0031, AUC=0.6892, Brier=0.0828, MAE=0.1649`.
-  - `Xiaoyang-Observable-v4`: `LL=0.2958, RMSE=0.0038, ECE=0.0029, AUC=0.6876, Brier=0.0829, MAE=0.1651` (paired `ΔLL` vs `FSRS-6-Fitted+EB+Platt = +0.000274 [+0.000096, +0.000457]`).
-  - `HLR+EB+Platt`: `LL=0.2958, AUC=0.6876`; `EB-Only+Context`: `LL=0.2958, AUC=0.6874`; `EB-Only`: `LL=0.2961, AUC=0.6859`; `Global-Mean`: `LL=0.3161, ECE=0.0020, AUC=0.5000`.
-- **Honest Root-Cause Verdict**: Almost the entire previously reported improvement of `Xiaoyang-Observable-v4` over uncalibrated `FSRS-6-Fitted` (`LL: 0.4132 -> 0.2884`, `ECE: 0.0827 -> 0.0025`, `AUC: 0.5472 -> 0.6960`) came from the **`EB+Platt` calibration layer**, **not** the `Xiaoyang` forgetting curve. Under equal `EB+Platt` calibration, sequential per-`(user, lexeme)` replay (`FSRS-6-Fitted+EB+Platt` and `SM-2+EB+Platt`) outperforms aggregate-history `Xiaoyang-Observable-v4` on both temporal and user-disjoint splits.
+#### Global time split, 1,727 test users
+
+| Model | LL | ECE | AUC | ΔLL and 95% interval |
+|---|---:|---:|---:|---:|
+| Global-Mean | 0.322132 | 0.001394 | 0.500000 | — |
+| EB-Only | 0.312273 | 0.002588 | 0.625819 | -0.00047015 [-0.000766, -0.000146] |
+| EB-Only+Context | 0.311806 | 0.002417 | 0.628955 | -0.00000334 [-0.000116, +0.000108] |
+| SM-2+EB+Platt | 0.311644 | 0.002374 | 0.630226 | +0.00015910 [+0.000069, +0.000247] |
+| HLR+EB+Platt | 0.311753 | 0.002263 | 0.629282 | +0.00004950 [+0.000004, +0.000098] |
+| FSRS-6-Fitted+EB+Platt | 0.311663 | 0.002469 | 0.630063 | +0.00014025 [+0.000067, +0.000214] |
+| Xiaoyang-Observable-v4 | 0.311803 | 0.002277 | 0.629133 | — |
+
+#### Held-out users, 1,329 test users and 137,787 attempts
+
+| Model | LL | ECE | AUC | ΔLL and 95% interval |
+|---|---:|---:|---:|---:|
+| Global-Mean | 0.316104 | 0.002011 | 0.500000 | — |
+| EB-Only | 0.306973 | 0.002432 | 0.625263 | -0.00077480 [-0.001078, -0.000512] |
+| EB-Only+Context | 0.306250 | 0.003030 | 0.630059 | -0.00005140 [-0.000142, +0.000043] |
+| SM-2+EB+Platt | 0.306105 | 0.003175 | 0.631363 | +0.00009287 [-0.000027, +0.000196] |
+| HLR+EB+Platt | 0.306144 | 0.003210 | 0.630806 | +0.00005400 [-0.000008, +0.000121] |
+| FSRS-6-Fitted+EB+Platt | 0.306143 | 0.003118 | 0.631071 | +0.00005542 [-0.000024, +0.000131] |
+| Xiaoyang-Observable-v4 | 0.306198 | 0.002970 | 0.630567 | — |
+
+On Duolingo, equally calibrated SM-2 and FSRS had slightly lower log loss than v4 on later records. Both paired 95% intervals included zero for held-out users. Neither split established an incremental gain from the v4 forgetting component over EB with context. [Methods and reproduction](../../EMPIRICAL_REAUDIT.md)
 
 ### 6.2 Corpus 2 — `Dataverse:10.7910/DVN/VAGUL0` MaiMemo SSP-MMC (`71,699` aggregated distribution-curve rows; `193.4M` summed counts)
 Source: `data/lab__experiments__multi_corpus_benchmark.json` (causal depth split `i <= 14 -> i >= 15`, `14,634` test rows summing to `3,677,828` aggregated review counts, zero sequence overlap). **Important Data-Granularity Note**: this public Dataverse table stores **`71,699` aggregated distribution-curve rows** summing to `193,406,048` review counts — **not** 193.4M independent individual trial logs. Equal-`EB+Platt` baseline ablations have not yet been rerun on these aggregated curves; uncalibrated comparison results remain below:

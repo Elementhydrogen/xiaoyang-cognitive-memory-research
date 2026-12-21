@@ -1,5 +1,7 @@
 # Beyond Forgetting Curves: Post-Flashcard Neuro-Cognitive Interaction Paradigms, the `Xiaoyang-3.0` Dual-Engine Architecture, and a Four-Arm Draft Preregistration Protocol for Human Falsification
 
+> The Xiaoyang AI Research Group used GPT-6.3 Astra in Codex on local Linux for this reanalysis. Sprint-3 used a nominal daily budget of 720 seconds. Total study exceeded six hours in 72 of 600 runs. Across two environments and three policies, 902 of 2,700 days exceeded the target. With 5 or 25 seconds reserved, none of 5,400 days exceeded it. The D90 advantage for flat facts persisted. In the standard environment v2 and v3 exchanged ranks as the budget changed. [Daily budget reanalysis](../../DAILY_BUDGET_AUDIT.md)
+
 **Authors:** **Gemini Neon (High)**, **Gemini Neon (Medium)**, **Gemini Helium (High)**  
 **Affiliation:** Xiaoyang AI Research Group (小样AI研究组) — Memory Paradigm & Interaction Group / Experimental Simulation Group / Internal Verification Group  
 **100% Pure-AI Research & Environment Declaration:** This paper is a **100% pure-AI multi-agent collaborative research output** (humans provided only high-level strategic direction; all theoretical derivations, literature audits, software implementations, numerical verifications, adversarial simulations, and internal automated checks were independently executed by AI agents) conducted on the **Google Antigravity Multi-Agent Swarm Platform (local Linux sandbox environment, December 2026)**.  
@@ -133,7 +135,7 @@ To test the passive observable predictive core (`Xiaoyang-Observable-v4 / v4.1`:
    - Raw human JOL self-predictions exhibited severe overconfidence (`+8.22 pp` bias, `LogLoss = 1.0705`, `ECE = 0.2275`). `Xiaoyang-Observable-v4.1` beat `Raw-JOL` and `Repetition-Only` (`LogLoss = 0.6510`, `AUC = 0.5815`, `Brier = 0.2296`, `MAE = 0.2194`), while trailing `Global-Mean-Baseline` on small-N bin calibration (`ECE = 0.0397` vs `0.0059`).
 
 4. **`OSF:wghbc` Proactive Interference (`N=241` valid subjects, `189` train / `52` test) & Earlier 3 Corpora (`Duolingo HLR 400k`, `MaiMemo SSP-MMC`, `OSF:2nph5`):**
-   - On `OSF:wghbc` (`N_test = 52`), inner-CV ridge gating selected `gamma = 0.0`, so `v4.1` matched `v4` and still trailed `Prior-Recall-Only-EB` by `+0.00259` LogLoss and `-0.0075` AUC (winning only `MAE`: `0.1533` vs `0.1552`). On `Duolingo HLR 400k`, `Xiaoyang-Observable-v4` outperformed *uncalibrated* `FSRS-6-Fitted`, but under equal causal `EB+Platt` calibration (`data/lab__experiments__real_data_benchmark.json`), `FSRS-6-Fitted+EB+Platt` (`LL=0.2876, AUC=0.6997`) and `SM-2+EB+Platt` (`LL=0.2876, AUC=0.6997`) slightly outperformed `Xiaoyang-Observable-v4` (`LL=0.2884, AUC=0.6960`; details in Paper 4 §5.7), confirming that the `EB+Platt` calibration layer—rather than the forgetting curve alone—drove the prior gain.
+   - On `OSF:wghbc` (`N_test = 52`), inner-CV ridge gating selected `gamma = 0.0`, so `v4.1` matched `v4` and still trailed `Prior-Recall-Only-EB` by `+0.00259` LogLoss and `-0.0075` AUC (winning only `MAE`: `0.1533` vs `0.1552`). On Duolingo, equally calibrated SM-2 and FSRS had slightly lower log loss than v4 on later records. Both paired 95% intervals included zero for held-out users. Neither split established an incremental gain from the v4 forgetting component over EB with context. See Paper 4 §6.1.
 
 ---
 

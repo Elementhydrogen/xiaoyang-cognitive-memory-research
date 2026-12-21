@@ -8,16 +8,11 @@ Half-Life Regression dataset (Settles & Meeder, ACL 2016):
 Does NOT commit any large raw CSV to the repository. Caches the streamed slice
 ephemerally under /tmp/duolingo_hlr_<n_rows>.csv for deterministic re-runs.
 
-Strict Causal Temporal Evaluation Protocol (Zero Future Leakage):
-  - Keep users with >= min_user_rows events (default: 10).
-  - Sort each user's events chronologically by (timestamp, lexeme_id).
-  - Outer split per user: earliest 80% -> TRAIN, latest 20% -> TEST.
-  - Assert zero temporal leakage: max(train.timestamp) <= min(test.timestamp)
-    for every user.
-  - Nested calibration split strictly inside TRAIN (earliest 80% of TRAIN ->
-    TRAIN_CORE; latest 20% of TRAIN -> TRAIN_CAL) so Platt/temperature scaling
-    is fitted strictly out-of-sample with respect to core memory parameters,
-    while TEST is never touched by either stage.
+Temporal protocol (v2):
+  - Restrict analysis to users with >= min_user_rows rows in the complete slice.
+  - Use global event-count quantiles 64% and 80%, assigning ties to the later block.
+  - Online replay updates only between distinct timestamps within each user.
+  - A separate user-disjoint split assesses transfer, not chronological forecasting.
 
 Models compared:
   1. SM-2                  : Classic SuperMemo-2 interval tracker + exp forgetting.
@@ -29,7 +24,7 @@ Models compared:
                              direct before/after calibration ablation).
   6. Xiaoyang-Observable-v4: Sprint-5 calibrated passive-trace core adding:
        (a) Strictly causal online Empirical Bayes (EB) per-user shrinkage
-           (updated strictly AFTER predicting each event, zero future leakage),
+           (updated strictly AFTER predicting a timestamp batch),
        (b) TRAIN-only lexeme & language Empirical Bayes difficulty shrinkage
            (frozen before evaluating TEST),
        (c) Nested-TRAIN Platt / temperature-scaling calibration layer
@@ -54,6 +49,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import hashlib
 import json
 import math
 import sys
@@ -157,7 +153,7 @@ def load_and_split_causal(
     n_rows: int = 400_000,
     min_user_rows: int = 10,
 ) -> tuple[dict[str, np.ndarray], dict[str, Any]]:
-    """Load rows, construct strictly causal observable features, split 80/20 per user."""
+    """Build pre-session features and split at global timestamp boundaries."""
     by_user: dict[str, list[tuple[Any, ...]]] = defaultdict(list)
     with csv_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
@@ -230,24 +226,30 @@ def load_and_split_causal(
     train_core_count = 0
     train_cal_count = 0
     test_count = 0
-    leakage_violations = 0
     global_idx = 0
 
+    times = np.sort(np.fromiter((e[0] for evs in kept_users.values() for e in evs), dtype=np.int64))
+    cal_ts = int(times[int(0.64 * len(times))])
+    test_ts = int(times[int(0.8 * len(times))])
+    if not times[0] < cal_ts < test_ts:
+        raise ValueError("Too few distinct timestamps for nested calibration")
+    audit = dict(old_train_test_tied_users=0, old_core_cal_tied_users=0,
+                 history_seen_below_session_seen=0, history_pairs=0,
+                 consistent_with_pre_session=0, consistent_with_inclusive=0)
+    timestamps = []
     for uid_i, (_uid, evs) in enumerate(sorted(kept_users.items())):
         evs.sort(key=lambda x: (x[0], x[1]))
-        split_pt = int(math.floor(0.8 * len(evs)))
-        cal_split_pt = max(1, int(math.floor(0.8 * split_pt)))
-        max_train_ts = evs[split_pt - 1][0]
-        min_test_ts = evs[split_pt][0]
-        if max_train_ts > min_test_ts:
-            leakage_violations += 1
-
+        split_pt = int(0.8 * len(evs))
+        cal_split_pt = max(1, int(0.8 * split_pt))
+        audit["old_train_test_tied_users"] += int(evs[split_pt - 1][0] == evs[split_pt][0])
+        audit["old_core_cal_tied_users"] += int(evs[cal_split_pt - 1][0] == evs[cal_split_pt][0])
+        batch_ts = None
+        batch_start = 0
         last_idx_for_lex: dict[str, int] = {}
         recent_lex_times: list[tuple[int, str, str]] = []
         win_start = 0
         u_prior_trials = 0.0
         u_prior_correct = 0.0
-        u_prior_events = 0.0
 
         for local_i, ev in enumerate(evs):
             (
@@ -263,11 +265,16 @@ def load_and_split_causal(
                 pos_tag,
             ) = ev
 
+            if ts != batch_ts:
+                batch_ts = ts
+                batch_start = local_i
+                batch_trials, batch_correct = u_prior_trials, u_prior_correct
+            timestamps.append(ts)
             while win_start < len(recent_lex_times) and (ts - recent_lex_times[win_start][0]) > 86400:
                 win_start += 1
             other_lexes: set[str] = set()
             same_pos_other = 0
-            for j in range(win_start, len(recent_lex_times)):
+            for j in range(win_start, batch_start):
                 _tj, lj, pj = recent_lex_times[j]
                 if lj != lex_id:
                     other_lexes.add(lj)
@@ -275,8 +282,8 @@ def load_and_split_causal(
                         same_pos_other += 1
             recent_lex_times.append((ts, lex_id, pos_tag))
 
-            is_test = local_i >= split_pt
-            is_cal = (not is_test) and (local_i >= cal_split_pt)
+            is_test = ts >= test_ts
+            is_cal = (not is_test) and (ts >= cal_ts)
             if is_test:
                 test_count += 1
             else:
@@ -286,13 +293,24 @@ def load_and_split_causal(
                 else:
                     train_core_count += 1
 
-            prior_seen = max(0, h_seen - s_seen)
-            prior_corr = max(0, min(prior_seen, h_corr - s_corr))
+            # history_* already precedes this session. Subtracting the label leaks it.
+            prior_seen, prior_corr = h_seen, h_corr
+            audit["history_seen_below_session_seen"] += int(h_seen < s_seen)
+            if h_corr > h_seen:
+                raise ValueError("Invalid history counts")
             prior_wrong = max(0, prior_seen - prior_corr)
             dt_days = max(1.0 / 86400.0, min(365.0, delta_sec / 86400.0))
 
             if lex_id in last_idx_for_lex:
                 p_idx = last_idx_for_lex[lex_id]
+                if timestamps[p_idx] >= ts:
+                    raise ValueError("Duplicate user/lexeme at identical timestamp")
+                prev_hist = (hist_seen_list[p_idx], hist_correct_list[p_idx])
+                audit["history_pairs"] += 1
+                audit["consistent_with_pre_session"] += int((h_seen, h_corr) == (
+                    prev_hist[0] + sess_seen_list[p_idx], prev_hist[1] + sess_correct_list[p_idx]))
+                audit["consistent_with_inclusive"] += int((h_seen, h_corr) == (
+                    prev_hist[0] + s_seen, prev_hist[1] + s_corr))
                 prev_event_idx_list.append(p_idx)
                 prev_rating_list.append(row_rating_list[p_idx])
             else:
@@ -322,23 +340,22 @@ def load_and_split_causal(
             interf_count_list.append(float(len(other_lexes)))
             same_pos_recent_list.append(float(same_pos_other))
             user_idx_list.append(uid_i)
-            # Record strictly BEFORE observing current event's outcome!
-            user_prior_trials_list.append(u_prior_trials)
-            user_prior_correct_list.append(u_prior_correct)
-            user_prior_events_list.append(u_prior_events)
+            # Freeze the entire timestamp block at the same pre-session totals.
+            user_prior_trials_list.append(batch_trials)
+            user_prior_correct_list.append(batch_correct)
+            user_prior_events_list.append(float(batch_start))
             lang_list.append(lang)
             lexeme_list.append(lex_id)
             row_rating_list.append(r_code)
 
-            # Update causal online user running counts AFTER recording features
+            # These running counts become visible only at the next timestamp.
             u_prior_trials += float(s_seen)
             u_prior_correct += float(s_corr)
-            u_prior_events += 1.0
 
             last_idx_for_lex[lex_id] = global_idx
             global_idx += 1
 
-    assert leakage_violations == 0, f"Temporal leakage detected in {leakage_violations} users!"
+    ts_arr = np.asarray(timestamps, dtype=np.int64)
 
     is_test_arr = np.asarray(is_test_list, dtype=bool)
     is_cal_arr = np.asarray(is_train_cal_list, dtype=bool)
@@ -348,16 +365,21 @@ def load_and_split_causal(
     u_pt_arr = np.asarray(user_prior_trials_list, dtype=np.float64)
     u_pc_arr = np.asarray(user_prior_correct_list, dtype=np.float64)
 
-    # Explicit runtime assertion: online per-user EB is strictly predict-then-update
-    # (row i sees ONLY trials/correct from strictly earlier events < i of the same user).
-    _seen_chk: dict[int, float] = defaultdict(float)
-    _corr_chk: dict[int, float] = defaultdict(float)
-    for _i in range(global_idx):
-        _u = int(u_idx_arr[_i])
-        assert u_pt_arr[_i] == _seen_chk[_u], f"Online EB trial leakage at row {_i}!"
-        assert u_pc_arr[_i] == _corr_chk[_u], f"Online EB correct leakage at row {_i}!"
-        _seen_chk[_u] += float(sess_seen_arr[_i])
-        _corr_chk[_u] += float(sess_corr_arr[_i])
+    # Independent replay check by user/timestamp block.
+    starts = np.flatnonzero(np.r_[True, (u_idx_arr[1:] != u_idx_arr[:-1]) | (ts_arr[1:] != ts_arr[:-1])])
+    block_size = np.diff(np.r_[starts, global_idx])
+    for observed, prior in [(sess_seen_arr, u_pt_arr), (sess_corr_arr, u_pc_arr)]:
+        prefix = np.r_[0., np.cumsum(observed)]
+        user_start = np.flatnonzero(np.r_[True, np.diff(u_idx_arr) != 0])
+        expected = np.repeat(prefix[starts], block_size) - prefix[user_start[u_idx_arr]]
+        if not np.array_equal(expected, prior):
+            raise AssertionError("Outcome entered EB before the timestamp block ended")
+    leakage_violations = sum([
+        int(ts_arr[~(is_test_arr | is_cal_arr)].max() >= ts_arr[is_cal_arr].min()),
+        int(ts_arr[is_cal_arr].max() >= ts_arr[is_test_arr].min()),
+    ])
+    if leakage_violations:
+        raise AssertionError("Timestamp overlap")
 
     # TRAIN-only (strictly ~is_test) Empirical Bayes statistics for lexeme & language
     # Also compute TRAIN_CORE-only stats for fitting the calibration layer without leakage.
@@ -418,7 +440,10 @@ def load_and_split_causal(
         "row_rating": np.asarray(row_rating_list, dtype=np.int32),
     }
     stats = {
-        "raw_rows_read": n_rows,
+        "raw_rows_read": sum(map(len, by_user.values())),
+        "cal_start_timestamp": cal_ts,
+        "test_start_timestamp": test_ts,
+        "audit": audit,
         "total_users_raw": len(by_user),
         "min_user_rows": min_user_rows,
         "kept_users": len(kept_users),
@@ -656,46 +681,32 @@ def _run_fsrs6_sequence(
     w12, w13, w14 = w[12], w[13], w[14]
     w15, w16 = w[15], w[16]
 
-    for i in range(n):
-        pi = int(prev_idx[i])
-        if pi >= 0:
-            s_prev = stab[pi]
-            d_prev = diff[pi]
-            g = int(prev_rating[i])
-            r_prev = p_hat[pi]
-            if g == 1:
-                s_cur = (
-                    w11
-                    * (d_prev ** (-w12))
-                    * (((s_prev + 1.0) ** w13) - 1.0)
-                    * math.exp(w14 * (1.0 - r_prev))
-                )
-            else:
-                hard_pen = w15 if g == 2 else 1.0
-                easy_bon = w16 if g == 4 else 1.0
-                inc = (
-                    math.exp(w8)
-                    * (11.0 - d_prev)
-                    * (s_prev ** (-w9))
-                    * (math.exp(w10 * (1.0 - r_prev)) - 1.0)
-                    * hard_pen
-                    * easy_bon
-                )
-                s_cur = s_prev * (1.0 + max(0.0, inc))
-            d_cur = d_prev - w[6] * (g - 3)
-            d_cur = w[7] * w[4] + (1.0 - w[7]) * d_cur
-            d_cur = max(1.0, min(10.0, d_cur))
+    # Vectorize independent sequences at the same replay depth. All parents
+    # are at the previous depth; no state from the current event is read.
+    if "_replay_levels" not in data:
+        depth = np.zeros(n, dtype=np.int32)
+        for i in np.flatnonzero(prev_idx >= 0):
+            depth[i] = depth[prev_idx[i]] + 1
+        data["_replay_levels"] = [np.flatnonzero(depth == d) for d in range(depth.max() + 1)]
+    for level, rows in enumerate(data["_replay_levels"]):
+        if level == 0:
+            hc = hist_correct[rows]
+            acc = (hc + 1.0) / (hist_seen[rows] + 2.0)
+            s_cur = init_s_scale * (1.2 + 0.9 * np.sqrt(hc)) * np.maximum(0.35, 1.4 * acc)
+            d_cur = w[4] + d_bias - 2.0 * (acc - 0.5)
         else:
-            hs = float(hist_seen[i])
-            hc = float(hist_correct[i])
-            acc = (hc + 1.0) / (hs + 2.0)
-            s_cur = init_s_scale * (1.2 + 0.9 * math.sqrt(hc)) * max(0.35, 1.4 * acc)
-            d_cur = max(1.0, min(10.0, w[4] + d_bias - 2.0 * (acc - 0.5)))
-
-        s_cur = max(0.05, min(36500.0, s_cur))
-        stab[i] = s_cur
-        diff[i] = d_cur
-        p_hat[i] = (1.0 + factor * float(dt_days[i]) / s_cur) ** decay
+            pi = prev_idx[rows]
+            sp, dp, rp = stab[pi], diff[pi], p_hat[pi]
+            g = prev_rating[rows]
+            fail = w11 * dp**(-w12) * ((sp + 1.0)**w13 - 1.0) * np.exp(w14 * (1.0 - rp))
+            inc = (math.exp(w8) * (11.0 - dp) * sp**(-w9)
+                   * (np.exp(w10 * (1.0 - rp)) - 1.0)
+                   * np.where(g == 2, w15, 1.) * np.where(g == 4, w16, 1.))
+            s_cur = np.where(g == 1, fail, sp * (1.0 + np.maximum(0., inc)))
+            d_cur = w[7] * w[4] + (1.0 - w[7]) * (dp - w[6] * (g - 3))
+        stab[rows] = np.clip(s_cur, 0.05, 36500.)
+        diff[rows] = np.clip(d_cur, 1., 10.)
+        p_hat[rows] = (1. + factor * dt_days[rows] / stab[rows]) ** decay
 
     return _clip_prob(p_hat)
 
@@ -977,7 +988,7 @@ def user_clustered_bootstrap_ci(
         lo, hi = np.percentile(arr, [2.5, 97.5])
         return [round(float(lo), 6), round(float(hi), 6)]
 
-    # Fast approximate user-clustered AUC via resampling users in 100 draws (exact rank)
+    # Exact rank AUC on up to 150 user-clustered draws
     rng_auc = np.random.default_rng(seed + 17)
     n_auc_boot = min(150, n_boot)
     auc_users: list[np.ndarray] = [rng_auc.integers(0, n_u, size=n_u) for _ in range(n_auc_boot)]
@@ -1017,6 +1028,7 @@ def user_clustered_bootstrap_ci(
             if rm in ll_boot_map:
                 d_ll = ll_boot_map[target_model] - ll_boot_map[rm]
                 paired_deltas[f"{target_model}_minus_{rm}_logloss"] = {
+                    "observed_diff": round(float((ll_u[target_model] - ll_u[rm]).sum() / w_u.sum()), 8),
                     "mean_diff": round(float(d_ll.mean()), 6),
                     "ci95": _ci(d_ll),
                 }
@@ -1034,7 +1046,7 @@ def user_clustered_bootstrap_ci(
 def fit_and_predict_xiaoyang_observable_v4(
     data: dict[str, Any],
 ) -> tuple[np.ndarray, dict[str, Any]]:
-    """Sprint-5/Audit calibrated Xiaoyang-Observable-v4 (strictly zero future leakage)."""
+    """Fit the core on TRAIN_CORE and the logistic calibration on TRAIN_CAL."""
     core_mask = data["is_train_core"]
     p_raw, core_params, _ = fit_and_predict_xiaoyang_observable(data, fit_mask=core_mask)
     p_cal_all, cal_meta = fit_equal_eb_platt(data, p_raw, include_context=True)
@@ -1284,7 +1296,7 @@ def main() -> None:
     boot_ci = user_clustered_bootstrap_ci(
         {k: preds_by_model[k] for k in equal_cal_names},
         data,
-        ref_models=("FSRS-6-Fitted+EB+Platt", "EB-Only", "EB-Only+Context", "HLR+EB+Platt"),
+        ref_models=("SM-2+EB+Platt", "FSRS-6-Fitted+EB+Platt", "EB-Only", "EB-Only+Context", "HLR+EB+Platt"),
         target_model="Xiaoyang-Observable-v4",
         n_boot=500,
         seed=20261221,
@@ -1318,7 +1330,7 @@ def main() -> None:
     ud_boot = user_clustered_bootstrap_ci(
         ud_preds,
         ud_view,
-        ref_models=("FSRS-6-Fitted+EB+Platt", "EB-Only", "EB-Only+Context", "HLR+EB+Platt"),
+        ref_models=("SM-2+EB+Platt", "FSRS-6-Fitted+EB+Platt", "EB-Only", "EB-Only+Context", "HLR+EB+Platt"),
         target_model="Xiaoyang-Observable-v4",
         n_boot=500,
         seed=20261222,
@@ -1362,23 +1374,13 @@ def main() -> None:
             "brier_lower_better": min(models.items(), key=lambda kv: kv[1]["metrics_test"]["brier"])[0],
             "mae_p_recall_lower_better": min(models.items(), key=lambda kv: kv[1]["metrics_test"]["mae_p_recall"])[0],
         },
-        "miscalibration_root_cause_diagnosis": (
-            "In Duolingo HLR, median inter-review interval is ~0.02 days (~30 min) yet "
-            "immediate recall has a ~8-10% slip/encoding-error floor (mean recall ~0.91). "
-            "Pure forgetting curves R(dt, S) = (1 + F*dt/S)^(-w20) are constrained to R(0)=1.0, "
-            "forcing optimizers to crush S and decay w20 onto their lower bounds and causing "
-            "systematic bin-level over/under-prediction (Sprint-4 Xiaoyang-Observable ECE ~0.089, "
-            "RMSE(bins) ~0.106). Applying the EXACT same causal EB+Platt calibration layer to "
-            "SM-2, HLR, FSRS-6-Fitted, and EB-Only isolates the true incremental value of the "
-            "forgetting core vs the calibration layer."
-        ),
         "scientific_honesty_note": (
             "Passive Duolingo flashcard logs lack all interactive Xiaoyang-3.0 mechanisms "
             "(PSER progressive erasure, CMTF cognitive-map folding, ASP maturity-gated "
             "adversarial perturbation, billed waking rest, W1 SH_TF_SIMPLEX triads, and "
             "W3 PT_SGMR_NMPH contrast separation). This benchmark evaluates ONLY passive "
-            "observable-trace forgetting prediction and probability calibration on strictly "
-            "causal temporal and user-disjoint splits. Interactive intervention gains remain "
+            "observable-trace forgetting prediction and probability calibration on global "
+            "temporal and separate user-disjoint splits. Interactive intervention gains remain "
             "simulation-only hypotheses requiring controlled human RCTs."
         ),
     }
@@ -1390,10 +1392,8 @@ def main() -> None:
             "file_id": 3091087,
             "filename": "settles.acl16.learning_traces.13m.csv.gz",
             "download_meta": dl_meta,
-            "split_protocol": (
-                "strictly causal chronological 80/20 per user (zero future leakage, runtime predict-then-update asserted); "
-                "nested 80/20 inside TRAIN for equal EB+Platt calibration (TRAIN_CORE -> TRAIN_CAL -> TEST)"
-            ),
+            "cache_sha256": hashlib.sha256(cache_path.read_bytes()).hexdigest(),
+            "split_protocol": "v2: global time 64/16/20 by row, ties go later, pre-session histories, user EB frozen within timestamps",
             "split_stats": split_stats,
         },
         "models": models,
