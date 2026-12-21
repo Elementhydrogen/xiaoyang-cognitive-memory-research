@@ -52,6 +52,8 @@ bash reproduce_all.sh --full
 
 ## Reanalysis and limitations
 
+**Does last-minute targeting transfer across tasks?** Prioritizing the least practiced items increased mean day-60 recall by 0.692 points for standard knowledge and 1.050 for arbitrary facts. Neither set of 32 seeds showed the short-term gain followed by a long-term loss seen in the historical L2 model. With 80 flashcards per day the gain in arbitrary facts fell to 0.031 points. These simulations use different tasks. [Paired study and reproduction](REVERSAL_TRANSFER.md)
+
 Sprint-3 used a nominal daily budget of 720 seconds. Total study exceeded six hours in 72 of 600 runs. Across two environments and three policies, 902 of 2,700 days exceeded the target. With 5 or 25 seconds reserved, none of 5,400 days exceeded it. The D90 advantage for flat facts persisted. In the standard environment v2 and v3 exchanged ranks as the budget changed. [Daily budget reanalysis](DAILY_BUDGET_AUDIT.md)
 
 1. **Simulation vs. Human RCTs**: All synthetic simulation outputs (`NeuroCognitiveWorld`, 365-day `C1-C4` **mechanism assumption-consistency simulations**) are **not** empirical human RCT effect sizes. Active interactive mechanisms (`PSER`, `CMTF`, `ASP`, `W1`, `W3`, waking rest) require prospective human trials (`XY-RCT-2026-001`). The `+0.0000 pp` random-VARK check is strictly a **code sanity check** (deterministic consequence of ignoring VARK tags; it **cannot** refute VARK).
