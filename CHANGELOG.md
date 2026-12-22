@@ -1,5 +1,14 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 错后跨年预测
+
+- [模型对照](ERROR_FORECAST.md)在 2017 年拟合、2018 年按后测时长分段计分。5,508 条合格跨天记录中，基础、加距末错时间、加连对数和两项都加的对数损失分别是 0.61694、0.59953、0.61639 和 0.59030。按人等权时，连对次数在时间信息之上的额外价值不确定。
+- 增加未来信息隔离与特征块测试。通过 `SLIMSTAMPEN_DATA_DIR=/path/to/files bash reproduce_all.sh --error-recovery` 可一起复算两项研究。预测改善不能换算为学习效果。
+
+### English
+
+The [cross-year check](ERROR_FORECAST.md) found that time since the last error helped predict delayed errors. Adding the correct run length also reduced loss per record, with uncertain incremental gains when learners received equal weight.
+
 ## 2026-12-22 · 末错距今多久和错后连对次数
 
 - [课程日志分层比较](ERROR_RECOVERY.md)限定此前错过且当前答对。连对次数等条件相同时，距上次错误不足五分钟组的跨天再测错误率比至少五分钟组高 13.23 和 15.50 个百分点。两年分别只保留 301 和 337 条，按学生等权时区间均包含零。

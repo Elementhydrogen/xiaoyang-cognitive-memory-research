@@ -68,7 +68,9 @@ class RecoveryTests(unittest.TestCase):
         f.loc[4, ["presentationStartTime", "correct", "reactionTime", "Number.Of.Alternatives"]] = [
             103400000, 1, 42000, 5]
         after = design(origins(f))["both"]
-        pd.testing.assert_frame_equal(before, after)
+        # The final success is now a new origin. Earlier designs must not change.
+        self.assertEqual(len(after), len(before)+1)
+        pd.testing.assert_frame_equal(before, after.loc[before.index])
         pd.testing.assert_frame_equal(before, design(origins(f.iloc[:-1]))["both"])
 
     def test_independent_feature_blocks(self):
