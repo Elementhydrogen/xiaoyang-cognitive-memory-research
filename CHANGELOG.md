@@ -3,11 +3,12 @@
 ## 2026-12-23 · 同题复查末错时间
 
 - [严格同题比较](ITEM_RECOVERY.md)保留 2018 年跨天记录 42/5,508，2017 年 8/6,653。学生差异与时间信号无法分离。收紧间隔箱后，2018 年差值由 −9.52 变为 +7.14 个百分点。
+- 同一报告追加事后模型，假定学生和题目差异可跨层相加。近期错过组跨天再测错误率分别高 7.65 和 7.87 个百分点。逐人、逐题删除重算未改变方向。无法推断延迟练习的收益。
 - 新增逐人、逐题剔除与固定效应测试，单线程入口为 `bash reproduce_all.sh --item-recovery`，数据目录沿用原设置。
 
 ### English
 
-The [same-item comparison](ITEM_RECOVERY.md) retained under 1% of delayed records in each year. The exact strata left no independent variation in recency after learner adjustment.
+The [same-item comparison](ITEM_RECOVERY.md) retained under 1% of delayed records in each year. The exact strata left no independent variation in recency after learner adjustment. An exploratory model pooling learner and item effects across strata estimated delayed differences of +7.65 and +7.87 percentage points. These are conditional associations.
 
 ## 2026-12-23 · 错后跨年预测
 
