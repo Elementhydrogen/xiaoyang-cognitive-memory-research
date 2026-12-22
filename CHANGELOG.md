@@ -1,5 +1,14 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 同题复查末错时间
+
+- [严格同题比较](ITEM_RECOVERY.md)保留 2018 年跨天记录 42/5,508，2017 年 8/6,653。学生差异与时间信号无法分离。收紧间隔箱后，2018 年差值由 −9.52 变为 +7.14 个百分点。
+- 新增逐人、逐题剔除与固定效应测试，单线程入口为 `bash reproduce_all.sh --item-recovery`，数据目录沿用原设置。
+
+### English
+
+The [same-item comparison](ITEM_RECOVERY.md) retained under 1% of delayed records in each year. The exact strata left no independent variation in recency after learner adjustment.
+
 ## 2026-12-23 · 错后跨年预测
 
 - [模型对照](ERROR_FORECAST.md)在 2017 年拟合、2018 年按后测时长分段计分。5,508 条合格跨天记录中，基础、加距末错时间、加连对数和两项都加的对数损失分别是 0.61694、0.59953、0.61639 和 0.59030。按人等权时，连对次数在时间信息之上的额外价值不确定。

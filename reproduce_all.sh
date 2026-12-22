@@ -4,9 +4,14 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PYTHONDONTWRITEBYTECODE=1
 
 MODE="${1:---fast}"
-if [[ "$MODE" == "--forecast" || "$MODE" == "--history-signal" || "$MODE" == "--error-recovery" ]]; then
+if [[ "$MODE" == "--forecast" || "$MODE" == "--history-signal" || "$MODE" == "--error-recovery" || "$MODE" == "--item-recovery" ]]; then
   : "${SLIMSTAMPEN_DATA_DIR:?Set SLIMSTAMPEN_DATA_DIR to the directory containing 2017.rda and 2018.rda}"
   export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
+  if [[ "$MODE" == "--item-recovery" ]]; then
+    python3 -B "$ROOT/code/experiments/test_item_recovery.py"
+    python3 -B "$ROOT/code/experiments/item_recovery.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR"
+    exit 0
+  fi
   if [[ "$MODE" == "--error-recovery" ]]; then
     python3 -B "$ROOT/code/experiments/test_error_recovery.py"
     for script in error_recovery error_forecast; do

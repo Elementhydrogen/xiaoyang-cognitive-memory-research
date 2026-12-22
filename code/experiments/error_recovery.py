@@ -23,7 +23,7 @@ def add_bin(seconds, fine=False):
 def origins(data):
     """The first actual attempt may be a miss. Recover it before filtering origins."""
     a = prepare(data)
-    a = a.loc[(a.correct == 1) & a.prior, ["User", "attempt",
+    a = a.loc[(a.correct == 1) & a.prior, ["User", "factId", "Fact", "chapter", "attempt",
         "choices", "reactionTime", "next_choices", "eligible", "hour", "middle", "day", "gap", "next_error"]].copy()
     x = data[["User", "factId", "presentationStartTime", "correct"]].sort_values(
         ["User", "presentationStartTime"], kind="stable").reset_index(drop=True)
