@@ -2,7 +2,9 @@
 
 # 小样AI研究组 · 阶段性论文与全量可复现工程包
 
-**最新研究** · [提前识别跨天错题](EARLY_WARNING.md) · [合并复算与性能记录](CHANGELOG.md)
+**训练历史** · [本次答对后，更早的错误还有用吗？](HISTORY_SIGNAL.md)
+
+**相关研究** · [提前识别跨天错题](EARLY_WARNING.md) · [合并复算与性能记录](CHANGELOG.md)
 
 > 本轮修订由小样 AI 研究组使用 GPT-6.3 Astra 在 Codex 本地 Linux 环境完成。下文 Antigravity 声明适用于原版。
 

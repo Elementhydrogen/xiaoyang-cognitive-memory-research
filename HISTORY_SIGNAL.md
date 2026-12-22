@@ -62,8 +62,7 @@
 按[原数据说明](CROSS_YEAR_FORECAST.md)下载两份文件，使用 Python 3.10 与 `requirements-forecast.txt` 的依赖，在仓库根目录执行以下命令。
 
 ```bash
-python3 -B code/experiments/test_history_signal.py
-OPENBLAS_NUM_THREADS=1 python3 -B code/experiments/history_signal.py --rda-dir /path/to/files
+SLIMSTAMPEN_DATA_DIR=/path/to/files bash reproduce_all.sh --history-signal
 ```
 
 [程序](code/experiments/history_signal.py) · [合成测试](code/experiments/test_history_signal.py) · [聚合结果](data/history_signal.json)。原始文件先按 SHA-256 核对。输出不含个人逐条记录。分层前的可用再测数两年分别为 111,866 与 146,162，与跨年预测一致。

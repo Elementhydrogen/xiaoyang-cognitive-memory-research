@@ -2,6 +2,8 @@
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Phase Papers & Reproducibility Package
 
+**Practice history** · [Do past errors still matter after a correct response?](HISTORY_SIGNAL.md)
+
 **New results** · [Early warning for delayed errors](EARLY_WARNING.md) · [Combined forecasting and measurements](CHANGELOG.md)
 
 > The Xiaoyang AI Research Group used GPT-6.3 Astra in Codex on local Linux for this revision. The Antigravity attribution applies to the original edition.

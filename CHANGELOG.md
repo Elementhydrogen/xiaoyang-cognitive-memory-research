@@ -1,5 +1,15 @@
 # 更新日志 · Changelog
 
+## 2026-12-22 · 答对以后，更早的错误仍能提示风险吗？
+
+- [课程日志分层比较](HISTORY_SIGNAL.md)在本次答对后，按同一人、相同作答次数、题型和等待间隔分层。2018 年可比跨天再测共 6,510 条，早前有过错误的题下次错误率高 13.89 个百分点，2017 年高 13.91 个百分点。当前答错的跨天比较不确定。
+- 公开[分析方案](HISTORY_SIGNAL_PLAN.md)、再测选择及匹配前后的覆盖率。记录是观察数据，无法由此估计补救练习的收益。
+- 新增 7 项测试。准备好原课程数据后运行 `SLIMSTAMPEN_DATA_DIR=/path/to/files bash reproduce_all.sh --history-signal`，输出仅含汇总。
+
+### English
+
+[Earlier errors](HISTORY_SIGNAL.md) were associated with higher error rates after gaps of at least a day even after a correct answer. The matched difference was 13.89 percentage points in 2018 and 13.91 in 2017. Selective retesting limits interpretation.
+
 ## 2026-12-22 · 跨天预警与跨年复算提速
 
 - [两次作答后的预警](EARLY_WARNING.md)覆盖 2018 年跨天样本中 132/424 次错误。预警组错误率更高，相同错误次数下反应时门槛的额外价值仍不确定。日志不能估计更换练习的因果收益。
