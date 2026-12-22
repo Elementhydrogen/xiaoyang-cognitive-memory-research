@@ -1,0 +1,1862 @@
+{
+  "sha256": {
+    "2017": "db0abbd42d733f17c5367c3c20a8153b9788b2ea43d0af371aad5267c3731570",
+    "2018": "ae92fcf22ae7179fa7c58480cfdab00cc15a6e757d3595788d9515094c3f3f17"
+  },
+  "bootstrap_seed": 8543,
+  "draws": 5000,
+  "cohorts": {
+    "2018": {
+      "correct": {
+        "selection": {
+          "eligible": {
+            "rows": 113559,
+            "users": 125,
+            "prior_rows": 56726,
+            "matched_rows": 103503,
+            "matched_prior_rows": 49542,
+            "matched_users": 120,
+            "strata": 2931,
+            "overlap": 27532,
+            "max_user_share": 0.025461281417986342,
+            "sparse": false,
+            "prior_percent": 87.47404915669667,
+            "clean_percent": 82.5836333397711,
+            "diff_pp": 4.890415816925589,
+            "macro_pp": 7.231391323021574,
+            "ci95": [
+              4.002462995425344,
+              5.870806790955376
+            ],
+            "macro_ci95": [
+              4.142915199837936,
+              10.362719398336115
+            ]
+          },
+          "hour": {
+            "rows": 113559,
+            "users": 125,
+            "prior_rows": 56726,
+            "matched_rows": 103503,
+            "matched_prior_rows": 49542,
+            "matched_users": 120,
+            "strata": 2931,
+            "overlap": 27532,
+            "max_user_share": 0.025461281417986342,
+            "sparse": false,
+            "prior_percent": 70.03598283306314,
+            "clean_percent": 62.20213916236873,
+            "diff_pp": 7.8338436706944155,
+            "macro_pp": 9.657950849354197,
+            "ci95": [
+              6.657226009656385,
+              8.977711754486242
+            ],
+            "macro_ci95": [
+              6.574612806357005,
+              12.705226208854711
+            ]
+          },
+          "day": {
+            "rows": 113559,
+            "users": 125,
+            "prior_rows": 56726,
+            "matched_rows": 103503,
+            "matched_prior_rows": 49542,
+            "matched_users": 120,
+            "strata": 2931,
+            "overlap": 27532,
+            "max_user_share": 0.025461281417986342,
+            "sparse": false,
+            "prior_percent": 9.643996825228177,
+            "clean_percent": 11.82831784982697,
+            "diff_pp": -2.1843210245987903,
+            "macro_pp": -1.5695559694718109,
+            "ci95": [
+              -2.8285970402679204,
+              -1.5033040909308564
+            ],
+            "macro_ci95": [
+              -2.2334508542928413,
+              -0.982624756221326
+            ]
+          }
+        },
+        "hour": {
+          "standard": {
+            "rows": 77470,
+            "users": 124,
+            "prior_rows": 39370,
+            "matched_rows": 38474,
+            "matched_prior_rows": 17398,
+            "matched_users": 113,
+            "strata": 7414,
+            "overlap": 11897,
+            "max_user_share": 0.02841052366142725,
+            "sparse": false,
+            "prior_percent": 9.103802695674597,
+            "clean_percent": 6.104250048834137,
+            "diff_pp": 2.9995526468404585,
+            "macro_pp": 3.381361696848905,
+            "prior_gap_seconds": 200.00648661765288,
+            "clean_gap_seconds": 200.40737464439155,
+            "ci95": [
+              2.3287246506651247,
+              3.6941798580343836
+            ],
+            "macro_ci95": [
+              2.150469699115008,
+              4.842885676741518
+            ]
+          },
+          "same_chapter": {
+            "rows": 77470,
+            "users": 124,
+            "prior_rows": 39370,
+            "matched_rows": 12660,
+            "matched_prior_rows": 5691,
+            "matched_users": 113,
+            "strata": 4654,
+            "overlap": 4967,
+            "max_user_share": 0.03040064425206362,
+            "sparse": false,
+            "prior_percent": 9.813770887859874,
+            "clean_percent": 6.712706180694906,
+            "diff_pp": 3.101064707164969,
+            "macro_pp": 3.5351291345305937,
+            "prior_gap_seconds": 240.07527345144644,
+            "clean_gap_seconds": 240.68721729667323,
+            "ci95": [
+              1.9783188681064907,
+              4.235028471160846
+            ],
+            "macro_ci95": [
+              2.087360785883546,
+              5.062379451848796
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 77470,
+            "users": 124,
+            "prior_rows": 39370,
+            "matched_rows": 6023,
+            "matched_prior_rows": 2429,
+            "matched_users": 108,
+            "strata": 2056,
+            "overlap": 2242,
+            "max_user_share": 0.028099910793933987,
+            "sparse": false,
+            "prior_percent": 11.392358013678262,
+            "clean_percent": 7.673277591040034,
+            "diff_pp": 3.719080422638228,
+            "macro_pp": 3.067073765680258,
+            "prior_gap_seconds": 210.2612547948261,
+            "clean_gap_seconds": 210.66936777130317,
+            "ci95": [
+              2.0999682149640506,
+              5.384387604622148
+            ],
+            "macro_ci95": [
+              -0.2681957840471433,
+              6.123309166915194
+            ]
+          },
+          "fine": {
+            "rows": 77470,
+            "users": 124,
+            "prior_rows": 39370,
+            "matched_rows": 26257,
+            "matched_prior_rows": 11653,
+            "matched_users": 114,
+            "strata": 7163,
+            "overlap": 8886,
+            "max_user_share": 0.02880936304298897,
+            "sparse": false,
+            "prior_percent": 9.461396382395707,
+            "clean_percent": 6.1687586446051546,
+            "diff_pp": 3.2926377377905522,
+            "macro_pp": 2.7293420151220236,
+            "prior_gap_seconds": 200.80525970556513,
+            "clean_gap_seconds": 200.96777802923498,
+            "ci95": [
+              2.518375508052114,
+              4.093923852948829
+            ],
+            "macro_ci95": [
+              0.28012717099668044,
+              4.608687977324795
+            ]
+          },
+          "first_pair": {
+            "rows": 12823,
+            "users": 124,
+            "prior_rows": 2256,
+            "matched_rows": 8659,
+            "matched_prior_rows": 2101,
+            "matched_users": 109,
+            "strata": 889,
+            "overlap": 1960,
+            "max_user_share": 0.027551020408163266,
+            "sparse": false,
+            "prior_percent": 13.990221088435373,
+            "clean_percent": 9.29079167950331,
+            "diff_pp": 4.6994294089320645,
+            "macro_pp": 6.406070590880255,
+            "prior_gap_seconds": 245.1900443168935,
+            "clean_gap_seconds": 245.6577025389311,
+            "ci95": [
+              2.9455553426040266,
+              6.456044251171039
+            ],
+            "macro_ci95": [
+              3.5459451926872427,
+              9.935641683664654
+            ]
+          }
+        },
+        "middle": {
+          "standard": {
+            "rows": 8406,
+            "users": 93,
+            "prior_rows": 4343,
+            "matched_rows": 4421,
+            "matched_prior_rows": 2093,
+            "matched_users": 78,
+            "strata": 814,
+            "overlap": 1380,
+            "max_user_share": 0.08840579710144927,
+            "sparse": false,
+            "prior_percent": 24.431491415187068,
+            "clean_percent": 11.652909571376995,
+            "diff_pp": 12.778581843810073,
+            "macro_pp": 12.541238088862583,
+            "prior_gap_seconds": 49738.177892102074,
+            "clean_gap_seconds": 49709.1197424204,
+            "ci95": [
+              9.711858028810488,
+              16.124419701053956
+            ],
+            "macro_ci95": [
+              8.383501809682956,
+              17.185015052992814
+            ]
+          },
+          "same_chapter": {
+            "rows": 8406,
+            "users": 93,
+            "prior_rows": 4343,
+            "matched_rows": 3155,
+            "matched_prior_rows": 1397,
+            "matched_users": 78,
+            "strata": 837,
+            "overlap": 1082,
+            "max_user_share": 0.09149722735674677,
+            "sparse": false,
+            "prior_percent": 23.768154211777134,
+            "clean_percent": 12.572513489796298,
+            "diff_pp": 11.195640721980833,
+            "macro_pp": 10.51008447100211,
+            "prior_gap_seconds": 48900.11170971522,
+            "clean_gap_seconds": 48930.59594734655,
+            "ci95": [
+              8.234373504857597,
+              14.497967425339267
+            ],
+            "macro_ci95": [
+              6.02393974682981,
+              15.385942975217533
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 8406,
+            "users": 93,
+            "prior_rows": 4343,
+            "matched_rows": 853,
+            "matched_prior_rows": 374,
+            "matched_users": 47,
+            "strata": 285,
+            "overlap": 326,
+            "max_user_share": 0.22699386503067484,
+            "sparse": false,
+            "prior_percent": 23.606850715746422,
+            "clean_percent": 10.77337795129206,
+            "diff_pp": 12.833472764454362,
+            "macro_pp": 14.073420097356268,
+            "prior_gap_seconds": 57721.462645705535,
+            "clean_gap_seconds": 57772.49697688696,
+            "ci95": [
+              8.346704507270283,
+              19.56181169100889
+            ],
+            "macro_ci95": [
+              7.539043914043915,
+              20.734934679083615
+            ]
+          },
+          "fine": {
+            "rows": 8406,
+            "users": 93,
+            "prior_rows": 4343,
+            "matched_rows": 3761,
+            "matched_prior_rows": 1733,
+            "matched_users": 76,
+            "strata": 805,
+            "overlap": 1221,
+            "max_user_share": 0.09828009828009827,
+            "sparse": false,
+            "prior_percent": 23.579928285810638,
+            "clean_percent": 11.124276632298022,
+            "diff_pp": 12.455651653512616,
+            "macro_pp": 12.305226194992452,
+            "prior_gap_seconds": 50380.281780261765,
+            "clean_gap_seconds": 50381.52069703463,
+            "ci95": [
+              9.495921366518413,
+              15.763097026216123
+            ],
+            "macro_ci95": [
+              8.049877785625167,
+              16.84505469471089
+            ]
+          },
+          "first_pair": {
+            "rows": 857,
+            "users": 87,
+            "prior_rows": 162,
+            "matched_rows": 492,
+            "matched_prior_rows": 145,
+            "matched_users": 46,
+            "strata": 80,
+            "overlap": 140,
+            "max_user_share": 0.16428571428571428,
+            "sparse": false,
+            "prior_percent": 33.92857142857143,
+            "clean_percent": 26.850777975777977,
+            "diff_pp": 7.077793452793453,
+            "macro_pp": 3.641304048322007,
+            "prior_gap_seconds": 42973.056428571435,
+            "clean_gap_seconds": 42843.11455747511,
+            "ci95": [
+              -0.2523290621116714,
+              16.167672366147638
+            ],
+            "macro_ci95": [
+              -8.075973543364846,
+              15.00955537183975
+            ]
+          }
+        },
+        "day": {
+          "standard": {
+            "rows": 10776,
+            "users": 91,
+            "prior_rows": 5508,
+            "matched_rows": 6510,
+            "matched_prior_rows": 2903,
+            "matched_users": 74,
+            "strata": 1053,
+            "overlap": 2003,
+            "max_user_share": 0.0708936595107339,
+            "sparse": false,
+            "prior_percent": 37.43434898092618,
+            "clean_percent": 23.545757092897208,
+            "diff_pp": 13.888591888028968,
+            "macro_pp": 12.699592345880518,
+            "prior_gap_seconds": 350253.6024582343,
+            "clean_gap_seconds": 350005.64982372336,
+            "ci95": [
+              11.358213216954958,
+              16.411422234233054
+            ],
+            "macro_ci95": [
+              6.4912272575371555,
+              18.899363353211992
+            ]
+          },
+          "same_chapter": {
+            "rows": 10776,
+            "users": 91,
+            "prior_rows": 5508,
+            "matched_rows": 4562,
+            "matched_prior_rows": 1952,
+            "matched_users": 73,
+            "strata": 1141,
+            "overlap": 1534,
+            "max_user_share": 0.0788787483702738,
+            "sparse": false,
+            "prior_percent": 37.711062478011634,
+            "clean_percent": 23.39360389718929,
+            "diff_pp": 14.317458580822334,
+            "macro_pp": 12.509648451537094,
+            "prior_gap_seconds": 373718.7300521426,
+            "clean_gap_seconds": 373861.80370249285,
+            "ci95": [
+              11.23957660571786,
+              17.20041159019225
+            ],
+            "macro_ci95": [
+              5.788679682477674,
+              18.751833135561526
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 10776,
+            "users": 91,
+            "prior_rows": 5508,
+            "matched_rows": 1223,
+            "matched_prior_rows": 525,
+            "matched_users": 56,
+            "strata": 425,
+            "overlap": 467,
+            "max_user_share": 0.09421841541755889,
+            "sparse": false,
+            "prior_percent": 31.795146324054244,
+            "clean_percent": 19.724006661908156,
+            "diff_pp": 12.071139662146088,
+            "macro_pp": 12.771589880951662,
+            "prior_gap_seconds": 320286.7548307637,
+            "clean_gap_seconds": 320223.06871917914,
+            "ci95": [
+              7.435051265554055,
+              16.949871910168927
+            ],
+            "macro_ci95": [
+              3.937964490044164,
+              21.58414177119362
+            ]
+          },
+          "fine": {
+            "rows": 10776,
+            "users": 91,
+            "prior_rows": 5508,
+            "matched_rows": 6046,
+            "matched_prior_rows": 2687,
+            "matched_users": 75,
+            "strata": 1108,
+            "overlap": 1887,
+            "max_user_share": 0.07048224695283518,
+            "sparse": false,
+            "prior_percent": 36.99700023229435,
+            "clean_percent": 22.869573283618404,
+            "diff_pp": 14.12742694867595,
+            "macro_pp": 12.205668619151332,
+            "prior_gap_seconds": 347485.6883205233,
+            "clean_gap_seconds": 347683.8204598236,
+            "ci95": [
+              11.428018501010417,
+              16.691515697431928
+            ],
+            "macro_ci95": [
+              6.1165837973167285,
+              18.10882380663786
+            ]
+          },
+          "first_pair": {
+            "rows": 888,
+            "users": 72,
+            "prior_rows": 177,
+            "matched_rows": 525,
+            "matched_prior_rows": 154,
+            "matched_users": 42,
+            "strata": 80,
+            "overlap": 143,
+            "max_user_share": 0.09090909090909091,
+            "sparse": false,
+            "prior_percent": 64.10256410256412,
+            "clean_percent": 47.66466559992,
+            "diff_pp": 16.437898502644103,
+            "macro_pp": 6.038156804577166,
+            "prior_gap_seconds": 453391.2481282051,
+            "clean_gap_seconds": 451637.3247726043,
+            "ci95": [
+              7.290408752723918,
+              24.406741142443686
+            ],
+            "macro_ci95": [
+              -6.181489589289261,
+              17.82721251791446
+            ]
+          }
+        }
+      },
+      "wrong": {
+        "selection": {
+          "eligible": {
+            "rows": 17026,
+            "users": 123,
+            "prior_rows": 11885,
+            "matched_rows": 13389,
+            "matched_prior_rows": 8675,
+            "matched_users": 109,
+            "strata": 791,
+            "overlap": 3946,
+            "max_user_share": 0.02939685757729346,
+            "sparse": false,
+            "prior_percent": 91.50636083328051,
+            "clean_percent": 89.68523103291874,
+            "diff_pp": 1.8211298003617853,
+            "macro_pp": 2.3184989578883677,
+            "ci95": [
+              0.5373742699916003,
+              3.2955823494973533
+            ],
+            "macro_ci95": [
+              -1.1357242835473733,
+              5.731435954798739
+            ]
+          },
+          "hour": {
+            "rows": 17026,
+            "users": 123,
+            "prior_rows": 11885,
+            "matched_rows": 13389,
+            "matched_prior_rows": 8675,
+            "matched_users": 109,
+            "strata": 791,
+            "overlap": 3946,
+            "max_user_share": 0.02939685757729346,
+            "sparse": false,
+            "prior_percent": 79.27830024785253,
+            "clean_percent": 74.88083737011335,
+            "diff_pp": 4.3974628777391835,
+            "macro_pp": 4.818460082110946,
+            "ci95": [
+              2.3671725024705492,
+              6.489389397637861
+            ],
+            "macro_ci95": [
+              1.6916672671184736,
+              8.04172909300285
+            ]
+          },
+          "day": {
+            "rows": 17026,
+            "users": 123,
+            "prior_rows": 11885,
+            "matched_rows": 13389,
+            "matched_prior_rows": 8675,
+            "matched_users": 109,
+            "strata": 791,
+            "overlap": 3946,
+            "max_user_share": 0.02939685757729346,
+            "sparse": false,
+            "prior_percent": 6.033508986797243,
+            "clean_percent": 8.059287396238831,
+            "diff_pp": -2.0257784094415894,
+            "macro_pp": -1.764756937273145,
+            "ci95": [
+              -3.2439306089705884,
+              -0.8026813632360935
+            ],
+            "macro_ci95": [
+              -2.833729545048233,
+              -0.770489644518183
+            ]
+          }
+        },
+        "hour": {
+          "standard": {
+            "rows": 12846,
+            "users": 121,
+            "prior_rows": 8957,
+            "matched_rows": 4444,
+            "matched_prior_rows": 2371,
+            "matched_users": 96,
+            "strata": 1116,
+            "overlap": 1586,
+            "max_user_share": 0.04287515762925599,
+            "sparse": false,
+            "prior_percent": 32.19305284879055,
+            "clean_percent": 18.11047558998379,
+            "diff_pp": 14.082577258806769,
+            "macro_pp": 11.999436691629077,
+            "prior_gap_seconds": 188.32078825919072,
+            "clean_gap_seconds": 189.00437271137338,
+            "ci95": [
+              11.642743964126094,
+              16.387628684271206
+            ],
+            "macro_ci95": [
+              7.758870018752527,
+              16.415797172102334
+            ]
+          },
+          "same_chapter": {
+            "rows": 12846,
+            "users": 121,
+            "prior_rows": 8957,
+            "matched_rows": 1364,
+            "matched_prior_rows": 688,
+            "matched_users": 80,
+            "strata": 560,
+            "overlap": 577,
+            "max_user_share": 0.05199306759098787,
+            "sparse": false,
+            "prior_percent": 33.80127094165222,
+            "clean_percent": 20.566146735990756,
+            "diff_pp": 13.235124205661466,
+            "macro_pp": 12.717896192197179,
+            "prior_gap_seconds": 232.38499659156557,
+            "clean_gap_seconds": 234.1588529751588,
+            "ci95": [
+              8.089762959978513,
+              18.27192115392661
+            ],
+            "macro_ci95": [
+              6.692598066719161,
+              18.88091068782886
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 12846,
+            "users": 121,
+            "prior_rows": 8957,
+            "matched_rows": 524,
+            "matched_prior_rows": 257,
+            "matched_users": 68,
+            "strata": 224,
+            "overlap": 229,
+            "max_user_share": 0.06986899563318777,
+            "sparse": false,
+            "prior_percent": 35.80786026200873,
+            "clean_percent": 20.669577874818053,
+            "diff_pp": 15.138282387190685,
+            "macro_pp": 18.316847572362278,
+            "prior_gap_seconds": 141.02197016011644,
+            "clean_gap_seconds": 142.37122125181952,
+            "ci95": [
+              7.365593112244898,
+              23.488382134393696
+            ],
+            "macro_ci95": [
+              10.126513626283845,
+              26.98598710317458
+            ]
+          },
+          "fine": {
+            "rows": 12846,
+            "users": 121,
+            "prior_rows": 8957,
+            "matched_rows": 2930,
+            "matched_prior_rows": 1539,
+            "matched_users": 92,
+            "strata": 957,
+            "overlap": 1122,
+            "max_user_share": 0.04634581105169341,
+            "sparse": false,
+            "prior_percent": 31.85553009082421,
+            "clean_percent": 18.49842967490026,
+            "diff_pp": 13.357100415923945,
+            "macro_pp": 11.25288209330846,
+            "prior_gap_seconds": 192.3469205256343,
+            "clean_gap_seconds": 192.50495015491046,
+            "ci95": [
+              10.266396791709997,
+              16.5186681382012
+            ],
+            "macro_ci95": [
+              6.688584429080759,
+              15.71628085953313
+            ]
+          },
+          "first_pair": {
+            "rows": 2553,
+            "users": 118,
+            "prior_rows": 1268,
+            "matched_rows": 1809,
+            "matched_prior_rows": 947,
+            "matched_users": 94,
+            "strata": 343,
+            "overlap": 627,
+            "max_user_share": 0.03349282296650718,
+            "sparse": false,
+            "prior_percent": 32.81405418965228,
+            "clean_percent": 19.954621401989822,
+            "diff_pp": 12.859432787662453,
+            "macro_pp": 12.485118189888661,
+            "prior_gap_seconds": 92.69434027826682,
+            "clean_gap_seconds": 93.03956534897851,
+            "ci95": [
+              8.208443535222639,
+              17.86981280900338
+            ],
+            "macro_ci95": [
+              7.410352455500128,
+              17.89364790847027
+            ]
+          }
+        },
+        "middle": {
+          "standard": {
+            "rows": 1184,
+            "users": 71,
+            "prior_rows": 870,
+            "matched_rows": 264,
+            "matched_prior_rows": 138,
+            "matched_users": 32,
+            "strata": 80,
+            "overlap": 98,
+            "max_user_share": 0.11224489795918367,
+            "sparse": false,
+            "prior_percent": 52.308066083576286,
+            "clean_percent": 27.244897959183675,
+            "diff_pp": 25.063168124392615,
+            "macro_pp": 30.98208648989899,
+            "prior_gap_seconds": 52178.81666921769,
+            "clean_gap_seconds": 52245.51227108843,
+            "ci95": [
+              14.864339711788329,
+              34.17055137844611
+            ],
+            "macro_ci95": [
+              15.940581879058442,
+              45.84047647231241
+            ]
+          },
+          "same_chapter": {
+            "rows": 1184,
+            "users": 71,
+            "prior_rows": 870,
+            "matched_rows": 143,
+            "matched_prior_rows": 73,
+            "matched_users": 28,
+            "strata": 60,
+            "overlap": 61,
+            "max_user_share": 0.08196721311475409,
+            "sparse": false,
+            "prior_percent": 57.377049180327866,
+            "clean_percent": 28.96174863387978,
+            "diff_pp": 28.41530054644809,
+            "macro_pp": 32.083333333333336,
+            "prior_gap_seconds": 50566.0305,
+            "clean_gap_seconds": 50669.745316939894,
+            "ci95": [
+              14.999293785310735,
+              40.984148668574896
+            ],
+            "macro_ci95": [
+              14.551339285714286,
+              49.049107142857125
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 1184,
+            "users": 71,
+            "prior_rows": 870,
+            "matched_rows": 32,
+            "matched_prior_rows": 16,
+            "matched_users": 10,
+            "strata": 15,
+            "overlap": 15,
+            "max_user_share": 0.13333333333333333,
+            "sparse": true,
+            "prior_percent": 36.666666666666664,
+            "clean_percent": 26.666666666666668,
+            "diff_pp": 10.0,
+            "macro_pp": 7.5,
+            "prior_gap_seconds": 52421.227999999996,
+            "clean_gap_seconds": 52601.385866666664,
+            "ci95": [
+              -23.333333333333332,
+              40.0
+            ],
+            "macro_ci95": [
+              -27.5,
+              40.0
+            ]
+          },
+          "fine": {
+            "rows": 1184,
+            "users": 71,
+            "prior_rows": 870,
+            "matched_rows": 210,
+            "matched_prior_rows": 108,
+            "matched_users": 31,
+            "strata": 72,
+            "overlap": 81,
+            "max_user_share": 0.09876543209876543,
+            "sparse": false,
+            "prior_percent": 51.79306290417401,
+            "clean_percent": 26.131687242798353,
+            "diff_pp": 25.66137566137566,
+            "macro_pp": 30.237272328286156,
+            "prior_gap_seconds": 50266.30889579659,
+            "clean_gap_seconds": 50375.495116255144,
+            "ci95": [
+              12.5,
+              38.238240016846966
+            ],
+            "macro_ci95": [
+              15.052220484968181,
+              45.56641567917487
+            ]
+          },
+          "first_pair": {
+            "rows": 98,
+            "users": 40,
+            "prior_rows": 45,
+            "matched_rows": 38,
+            "matched_prior_rows": 17,
+            "matched_users": 8,
+            "strata": 10,
+            "overlap": 14,
+            "max_user_share": 0.21428571428571427,
+            "sparse": true,
+            "prior_percent": 64.28571428571429,
+            "clean_percent": 50.714285714285715,
+            "diff_pp": 13.571428571428571,
+            "macro_pp": -1.666666666666666,
+            "prior_gap_seconds": 49907.91735714286,
+            "clean_gap_seconds": 49818.052285714286
+          }
+        },
+        "day": {
+          "standard": {
+            "rows": 1184,
+            "users": 74,
+            "prior_rows": 803,
+            "matched_rows": 275,
+            "matched_prior_rows": 143,
+            "matched_users": 36,
+            "strata": 97,
+            "overlap": 109,
+            "max_user_share": 0.09174311926605505,
+            "sparse": false,
+            "prior_percent": 56.422018348623844,
+            "clean_percent": 44.18960244648318,
+            "diff_pp": 12.232415902140673,
+            "macro_pp": 2.8130511463844803,
+            "prior_gap_seconds": 269895.0691636086,
+            "clean_gap_seconds": 269426.66292354744,
+            "ci95": [
+              -0.16339869281045746,
+              23.404734521755792
+            ],
+            "macro_ci95": [
+              -11.521604938271603,
+              16.671241181657845
+            ]
+          },
+          "same_chapter": {
+            "rows": 1184,
+            "users": 74,
+            "prior_rows": 803,
+            "matched_rows": 141,
+            "matched_prior_rows": 66,
+            "matched_users": 27,
+            "strata": 57,
+            "overlap": 58,
+            "max_user_share": 0.10344827586206896,
+            "sparse": false,
+            "prior_percent": 52.8735632183908,
+            "clean_percent": 43.39080459770115,
+            "diff_pp": 9.482758620689655,
+            "macro_pp": 6.995884773662552,
+            "prior_gap_seconds": 278537.0296781609,
+            "clean_gap_seconds": 278766.42279885063,
+            "ci95": [
+              -6.970185728250242,
+              22.789563193698527
+            ],
+            "macro_ci95": [
+              -8.233024691358022,
+              21.39917695473251
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 1184,
+            "users": 74,
+            "prior_rows": 803,
+            "matched_rows": 43,
+            "matched_prior_rows": 20,
+            "matched_users": 15,
+            "strata": 19,
+            "overlap": 19,
+            "max_user_share": 0.15789473684210525,
+            "sparse": true,
+            "prior_percent": 42.10526315789474,
+            "clean_percent": 44.73684210526316,
+            "diff_pp": -2.6315789473684212,
+            "macro_pp": -3.3333333333333335,
+            "prior_gap_seconds": 195481.99039473684,
+            "clean_gap_seconds": 194776.65849122807,
+            "ci95": [
+              -21.428571428571427,
+              15.0
+            ],
+            "macro_ci95": [
+              -20.0,
+              13.333333333333334
+            ]
+          },
+          "fine": {
+            "rows": 1184,
+            "users": 74,
+            "prior_rows": 803,
+            "matched_rows": 249,
+            "matched_prior_rows": 125,
+            "matched_users": 35,
+            "strata": 91,
+            "overlap": 102,
+            "max_user_share": 0.08823529411764706,
+            "sparse": false,
+            "prior_percent": 54.248366013071895,
+            "clean_percent": 44.28104575163398,
+            "diff_pp": 9.967320261437909,
+            "macro_pp": 2.0517762660619807,
+            "prior_gap_seconds": 257184.15734150322,
+            "clean_gap_seconds": 256685.62006045753,
+            "ci95": [
+              -2.6428861788617892,
+              20.909322820037104
+            ],
+            "macro_ci95": [
+              -12.742205215419501,
+              15.957747543461828
+            ]
+          },
+          "first_pair": {
+            "rows": 82,
+            "users": 37,
+            "prior_rows": 37,
+            "matched_rows": 18,
+            "matched_prior_rows": 10,
+            "matched_users": 5,
+            "strata": 6,
+            "overlap": 8,
+            "max_user_share": 0.25,
+            "sparse": true,
+            "prior_percent": 75.0,
+            "clean_percent": 50.0,
+            "diff_pp": 25.0,
+            "macro_pp": 20.0,
+            "prior_gap_seconds": 178782.58545833334,
+            "clean_gap_seconds": 173536.575
+          }
+        }
+      }
+    },
+    "2017": {
+      "correct": {
+        "selection": {
+          "eligible": {
+            "rows": 152269,
+            "users": 138,
+            "prior_rows": 71031,
+            "matched_rows": 141647,
+            "matched_prior_rows": 63863,
+            "matched_users": 135,
+            "strata": 3523,
+            "overlap": 37900,
+            "max_user_share": 0.022401055408970975,
+            "sparse": false,
+            "prior_percent": 87.94988162601211,
+            "clean_percent": 83.21659520138729,
+            "diff_pp": 4.73328642462481,
+            "macro_pp": 6.033588271713755,
+            "ci95": [
+              3.826039014945433,
+              5.659705202001038
+            ],
+            "macro_ci95": [
+              4.450824335302732,
+              7.660123934948545
+            ]
+          },
+          "hour": {
+            "rows": 152269,
+            "users": 138,
+            "prior_rows": 71031,
+            "matched_rows": 141647,
+            "matched_prior_rows": 63863,
+            "matched_users": 135,
+            "strata": 3523,
+            "overlap": 37900,
+            "max_user_share": 0.022401055408970975,
+            "sparse": false,
+            "prior_percent": 72.30972480778576,
+            "clean_percent": 64.46015857933554,
+            "diff_pp": 7.849566228450223,
+            "macro_pp": 8.205259352891051,
+            "ci95": [
+              6.638327362644966,
+              9.043633920076267
+            ],
+            "macro_ci95": [
+              6.689565958939722,
+              9.851962878925303
+            ]
+          },
+          "day": {
+            "rows": 152269,
+            "users": 138,
+            "prior_rows": 71031,
+            "matched_rows": 141647,
+            "matched_prior_rows": 63863,
+            "matched_users": 135,
+            "strata": 3523,
+            "overlap": 37900,
+            "max_user_share": 0.022401055408970975,
+            "sparse": false,
+            "prior_percent": 9.086267548239594,
+            "clean_percent": 11.351889744536434,
+            "diff_pp": -2.2656221962968424,
+            "macro_pp": -1.4838432017080292,
+            "ci95": [
+              -2.923226996776514,
+              -1.6260685880545096
+            ],
+            "macro_ci95": [
+              -2.028462965728205,
+              -0.9996982828409317
+            ]
+          }
+        },
+        "hour": {
+          "standard": {
+            "rows": 107122,
+            "users": 134,
+            "prior_rows": 51268,
+            "matched_rows": 58707,
+            "matched_prior_rows": 25441,
+            "matched_users": 129,
+            "strata": 10606,
+            "overlap": 17729,
+            "max_user_share": 0.029781713576625866,
+            "sparse": false,
+            "prior_percent": 7.670874574468448,
+            "clean_percent": 4.8087074076415695,
+            "diff_pp": 2.8621671668268798,
+            "macro_pp": 2.0729243846771763,
+            "prior_gap_seconds": 214.0591786596188,
+            "clean_gap_seconds": 214.48863970111205,
+            "ci95": [
+              2.33083741827496,
+              3.3865692830664833
+            ],
+            "macro_ci95": [
+              -0.020473134291419972,
+              3.6388966551656403
+            ]
+          },
+          "same_chapter": {
+            "rows": 107122,
+            "users": 134,
+            "prior_rows": 51268,
+            "matched_rows": 19396,
+            "matched_prior_rows": 8604,
+            "matched_users": 128,
+            "strata": 7011,
+            "overlap": 7547,
+            "max_user_share": 0.02915065588975752,
+            "sparse": false,
+            "prior_percent": 8.31326859616246,
+            "clean_percent": 5.248798050846391,
+            "diff_pp": 3.06447054531607,
+            "macro_pp": 2.5629364993592407,
+            "prior_gap_seconds": 255.63912750335987,
+            "clean_gap_seconds": 256.8850542293281,
+            "ci95": [
+              2.365109231705032,
+              3.7559369926640076
+            ],
+            "macro_ci95": [
+              0.3716680172727403,
+              4.3374230436713095
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 107122,
+            "users": 134,
+            "prior_rows": 51268,
+            "matched_rows": 9129,
+            "matched_prior_rows": 3657,
+            "matched_users": 121,
+            "strata": 3036,
+            "overlap": 3378,
+            "max_user_share": 0.022498519834221433,
+            "sparse": false,
+            "prior_percent": 8.961910400631538,
+            "clean_percent": 5.516632661013522,
+            "diff_pp": 3.4452777396180156,
+            "macro_pp": 2.8548416934283876,
+            "prior_gap_seconds": 231.16134825340433,
+            "clean_gap_seconds": 231.98056655920917,
+            "ci95": [
+              2.3441437857411995,
+              4.482375795957523
+            ],
+            "macro_ci95": [
+              1.5306780359028254,
+              4.180979408145779
+            ]
+          },
+          "fine": {
+            "rows": 107122,
+            "users": 134,
+            "prior_rows": 51268,
+            "matched_rows": 40427,
+            "matched_prior_rows": 17477,
+            "matched_users": 126,
+            "strata": 10528,
+            "overlap": 13446,
+            "max_user_share": 0.030715454410233527,
+            "sparse": false,
+            "prior_percent": 7.847084988985926,
+            "clean_percent": 5.154759887015093,
+            "diff_pp": 2.6923251019708325,
+            "macro_pp": 3.763015604067861,
+            "prior_gap_seconds": 212.19802736846816,
+            "clean_gap_seconds": 212.10895486775985,
+            "ci95": [
+              2.0869942464851308,
+              3.287884161102369
+            ],
+            "macro_ci95": [
+              2.227482172134084,
+              5.8750696781507905
+            ]
+          },
+          "first_pair": {
+            "rows": 17372,
+            "users": 134,
+            "prior_rows": 2856,
+            "matched_rows": 12231,
+            "matched_prior_rows": 2765,
+            "matched_users": 123,
+            "strata": 1066,
+            "overlap": 2644,
+            "max_user_share": 0.02155824508320726,
+            "sparse": false,
+            "prior_percent": 11.913411554605123,
+            "clean_percent": 7.647762284799831,
+            "diff_pp": 4.265649269805291,
+            "macro_pp": 3.4329907554369368,
+            "prior_gap_seconds": 252.19073980381648,
+            "clean_gap_seconds": 253.13287727365963,
+            "ci95": [
+              3.018627088653286,
+              5.484250774290456
+            ],
+            "macro_ci95": [
+              2.168311187377728,
+              4.748765166316409
+            ]
+          }
+        },
+        "middle": {
+          "standard": {
+            "rows": 9751,
+            "users": 102,
+            "prior_rows": 4226,
+            "matched_rows": 5426,
+            "matched_prior_rows": 2103,
+            "matched_users": 88,
+            "strata": 965,
+            "overlap": 1624,
+            "max_user_share": 0.09421182266009852,
+            "sparse": false,
+            "prior_percent": 17.820828596690664,
+            "clean_percent": 9.790253771182755,
+            "diff_pp": 8.030574825507912,
+            "macro_pp": 8.360466364605278,
+            "prior_gap_seconds": 49274.152587353725,
+            "clean_gap_seconds": 49312.36754705021,
+            "ci95": [
+              5.846629221289558,
+              10.389176899238455
+            ],
+            "macro_ci95": [
+              3.9489788036388838,
+              13.410221023948843
+            ]
+          },
+          "same_chapter": {
+            "rows": 9751,
+            "users": 102,
+            "prior_rows": 4226,
+            "matched_rows": 3675,
+            "matched_prior_rows": 1481,
+            "matched_users": 88,
+            "strata": 978,
+            "overlap": 1204,
+            "max_user_share": 0.07308970099667775,
+            "sparse": false,
+            "prior_percent": 18.584875810789434,
+            "clean_percent": 10.623490492310113,
+            "diff_pp": 7.9613853184793175,
+            "macro_pp": 7.96124715303559,
+            "prior_gap_seconds": 47059.09230493395,
+            "clean_gap_seconds": 47200.081827134374,
+            "ci95": [
+              5.46755098532805,
+              10.578838657549309
+            ],
+            "macro_ci95": [
+              3.306467043598544,
+              13.105528323590638
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 9751,
+            "users": 102,
+            "prior_rows": 4226,
+            "matched_rows": 934,
+            "matched_prior_rows": 388,
+            "matched_users": 66,
+            "strata": 328,
+            "overlap": 356,
+            "max_user_share": 0.12921348314606743,
+            "sparse": false,
+            "prior_percent": 15.964419475655433,
+            "clean_percent": 9.520850560176402,
+            "diff_pp": 6.4435689154790285,
+            "macro_pp": 4.393720757357121,
+            "prior_gap_seconds": 54767.916654260305,
+            "clean_gap_seconds": 54714.16432099555,
+            "ci95": [
+              2.8341328628029294,
+              10.252334368984512
+            ],
+            "macro_ci95": [
+              -3.565187566422744,
+              12.489937370125114
+            ]
+          },
+          "fine": {
+            "rows": 9751,
+            "users": 102,
+            "prior_rows": 4226,
+            "matched_rows": 4643,
+            "matched_prior_rows": 1824,
+            "matched_users": 88,
+            "strata": 952,
+            "overlap": 1430,
+            "max_user_share": 0.1076923076923077,
+            "sparse": false,
+            "prior_percent": 18.21322694399617,
+            "clean_percent": 9.822619619369407,
+            "diff_pp": 8.390607324626767,
+            "macro_pp": 8.484373700215382,
+            "prior_gap_seconds": 50046.805751497806,
+            "clean_gap_seconds": 50093.661080612335,
+            "ci95": [
+              6.187928003291025,
+              10.808448970259946
+            ],
+            "macro_ci95": [
+              3.381796130509516,
+              13.940690747178335
+            ]
+          },
+          "first_pair": {
+            "rows": 883,
+            "users": 87,
+            "prior_rows": 140,
+            "matched_rows": 420,
+            "matched_prior_rows": 114,
+            "matched_users": 44,
+            "strata": 70,
+            "overlap": 109,
+            "max_user_share": 0.10091743119266056,
+            "sparse": false,
+            "prior_percent": 45.565749235474,
+            "clean_percent": 23.58293286733653,
+            "diff_pp": 21.98281636813747,
+            "macro_pp": 19.01027318640955,
+            "prior_gap_seconds": 40452.14845718654,
+            "clean_gap_seconds": 40592.79599026067,
+            "ci95": [
+              13.14945202530698,
+              30.604829182630905
+            ],
+            "macro_ci95": [
+              8.810754665158074,
+              29.354828315623774
+            ]
+          }
+        },
+        "day": {
+          "standard": {
+            "rows": 13808,
+            "users": 101,
+            "prior_rows": 6653,
+            "matched_rows": 8274,
+            "matched_prior_rows": 3491,
+            "matched_users": 84,
+            "strata": 1399,
+            "overlap": 2499,
+            "max_user_share": 0.07282913165266107,
+            "sparse": false,
+            "prior_percent": 34.73180416577776,
+            "clean_percent": 20.821744261834972,
+            "diff_pp": 13.91005990394279,
+            "macro_pp": 13.157369211640132,
+            "prior_gap_seconds": 378222.47776171204,
+            "clean_gap_seconds": 378210.19227792334,
+            "ci95": [
+              11.712584746257695,
+              16.20929533453525
+            ],
+            "macro_ci95": [
+              9.93417793912789,
+              16.40802839076159
+            ]
+          },
+          "same_chapter": {
+            "rows": 13808,
+            "users": 101,
+            "prior_rows": 6653,
+            "matched_rows": 5864,
+            "matched_prior_rows": 2399,
+            "matched_users": 84,
+            "strata": 1509,
+            "overlap": 1918,
+            "max_user_share": 0.06830031282586027,
+            "sparse": false,
+            "prior_percent": 36.00973236009732,
+            "clean_percent": 21.973238064218247,
+            "diff_pp": 14.036494295879072,
+            "macro_pp": 13.504950702928104,
+            "prior_gap_seconds": 387637.5889838004,
+            "clean_gap_seconds": 387709.8081887768,
+            "ci95": [
+              11.811282954245458,
+              16.387486769848717
+            ],
+            "macro_ci95": [
+              9.942821720419852,
+              16.88470148650137
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 13808,
+            "users": 101,
+            "prior_rows": 6653,
+            "matched_rows": 1308,
+            "matched_prior_rows": 573,
+            "matched_users": 65,
+            "strata": 495,
+            "overlap": 523,
+            "max_user_share": 0.06500956022944551,
+            "sparse": false,
+            "prior_percent": 32.829827915869984,
+            "clean_percent": 19.46462715105163,
+            "diff_pp": 13.365200764818356,
+            "macro_pp": 15.200505807550002,
+            "prior_gap_seconds": 330471.5302609306,
+            "clean_gap_seconds": 330885.90245730913,
+            "ci95": [
+              8.947969571626441,
+              18.303136421922858
+            ],
+            "macro_ci95": [
+              6.546421092140098,
+              24.387560078677105
+            ]
+          },
+          "fine": {
+            "rows": 13808,
+            "users": 101,
+            "prior_rows": 6653,
+            "matched_rows": 7597,
+            "matched_prior_rows": 3199,
+            "matched_users": 83,
+            "strata": 1451,
+            "overlap": 2338,
+            "max_user_share": 0.07100085543199315,
+            "sparse": false,
+            "prior_percent": 34.565916096070076,
+            "clean_percent": 20.713555223956263,
+            "diff_pp": 13.852360872113813,
+            "macro_pp": 11.40500836179678,
+            "prior_gap_seconds": 379570.2361966039,
+            "clean_gap_seconds": 379508.88428454136,
+            "ci95": [
+              11.547728957570458,
+              16.12297083627388
+            ],
+            "macro_ci95": [
+              6.844478124932633,
+              15.728518071254788
+            ]
+          },
+          "first_pair": {
+            "rows": 878,
+            "users": 87,
+            "prior_rows": 165,
+            "matched_rows": 449,
+            "matched_prior_rows": 141,
+            "matched_users": 45,
+            "strata": 73,
+            "overlap": 121,
+            "max_user_share": 0.10743801652892562,
+            "sparse": false,
+            "prior_percent": 62.90633608815428,
+            "clean_percent": 48.60592346129536,
+            "diff_pp": 14.30041262685891,
+            "macro_pp": 15.004459737793074,
+            "prior_gap_seconds": 551564.1730826446,
+            "clean_gap_seconds": 553582.0034644008,
+            "ci95": [
+              5.278804958561595,
+              22.665038403625346
+            ],
+            "macro_ci95": [
+              3.0256491502324843,
+              26.88306597723264
+            ]
+          }
+        }
+      },
+      "wrong": {
+        "selection": {
+          "eligible": {
+            "rows": 16909,
+            "users": 136,
+            "prior_rows": 10969,
+            "matched_rows": 13189,
+            "matched_prior_rows": 7812,
+            "matched_users": 116,
+            "strata": 961,
+            "overlap": 3974,
+            "max_user_share": 0.02415702063412179,
+            "sparse": false,
+            "prior_percent": 93.48062848949364,
+            "clean_percent": 91.01114853963128,
+            "diff_pp": 2.469479949862357,
+            "macro_pp": 2.728138963990719,
+            "ci95": [
+              1.2589722690027585,
+              3.76692876059962
+            ],
+            "macro_ci95": [
+              0.236090700067483,
+              5.133629723576636
+            ]
+          },
+          "hour": {
+            "rows": 16909,
+            "users": 136,
+            "prior_rows": 10969,
+            "matched_rows": 13189,
+            "matched_prior_rows": 7812,
+            "matched_users": 116,
+            "strata": 961,
+            "overlap": 3974,
+            "max_user_share": 0.02415702063412179,
+            "sparse": false,
+            "prior_percent": 85.22341410791608,
+            "clean_percent": 80.70654619326578,
+            "diff_pp": 4.516867914650316,
+            "macro_pp": 4.904794539670313,
+            "ci95": [
+              2.898935192991824,
+              6.307872398161832
+            ],
+            "macro_ci95": [
+              1.984639769277505,
+              7.683233463194787
+            ]
+          },
+          "day": {
+            "rows": 16909,
+            "users": 136,
+            "prior_rows": 10969,
+            "matched_rows": 13189,
+            "matched_prior_rows": 7812,
+            "matched_users": 116,
+            "strata": 961,
+            "overlap": 3974,
+            "max_user_share": 0.02415702063412179,
+            "sparse": false,
+            "prior_percent": 4.673929581764538,
+            "clean_percent": 6.148576646152586,
+            "diff_pp": -1.4746470643880483,
+            "macro_pp": -1.3698063470221786,
+            "ci95": [
+              -2.4631698381989677,
+              -0.5562450566556368
+            ],
+            "macro_ci95": [
+              -2.535283984892103,
+              -0.24909170556501123
+            ]
+          }
+        },
+        "hour": {
+          "standard": {
+            "rows": 13965,
+            "users": 135,
+            "prior_rows": 9100,
+            "matched_rows": 4532,
+            "matched_prior_rows": 2291,
+            "matched_users": 105,
+            "strata": 1218,
+            "overlap": 1636,
+            "max_user_share": 0.034229828850855744,
+            "sparse": false,
+            "prior_percent": 26.05512865292816,
+            "clean_percent": 15.907763453606977,
+            "diff_pp": 10.14736519932119,
+            "macro_pp": 9.335336515551942,
+            "prior_gap_seconds": 185.1233024139404,
+            "clean_gap_seconds": 185.73174702387576,
+            "ci95": [
+              7.395377296067691,
+              12.847543620757042
+            ],
+            "macro_ci95": [
+              5.231311466771743,
+              13.645573304867725
+            ]
+          },
+          "same_chapter": {
+            "rows": 13965,
+            "users": 135,
+            "prior_rows": 9100,
+            "matched_rows": 1319,
+            "matched_prior_rows": 660,
+            "matched_users": 95,
+            "strata": 545,
+            "overlap": 570,
+            "max_user_share": 0.042105263157894736,
+            "sparse": false,
+            "prior_percent": 30.228070175438596,
+            "clean_percent": 15.80409356725146,
+            "diff_pp": 14.423976608187134,
+            "macro_pp": 13.590943214354489,
+            "prior_gap_seconds": 234.04629467836256,
+            "clean_gap_seconds": 237.06956856725145,
+            "ci95": [
+              9.895593096555967,
+              18.828824725256027
+            ],
+            "macro_ci95": [
+              7.471264094315363,
+              19.610510701104634
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 13965,
+            "users": 135,
+            "prior_rows": 9100,
+            "matched_rows": 584,
+            "matched_prior_rows": 290,
+            "matched_users": 81,
+            "strata": 240,
+            "overlap": 255,
+            "max_user_share": 0.07450980392156863,
+            "sparse": false,
+            "prior_percent": 29.346405228758172,
+            "clean_percent": 18.37908496732026,
+            "diff_pp": 10.967320261437909,
+            "macro_pp": 9.94179120641109,
+            "prior_gap_seconds": 198.80033169934646,
+            "clean_gap_seconds": 200.30769385620917,
+            "ci95": [
+              4.049647999607525,
+              17.090616185195987
+            ],
+            "macro_ci95": [
+              2.6058123704322536,
+              17.41422840795404
+            ]
+          },
+          "fine": {
+            "rows": 13965,
+            "users": 135,
+            "prior_rows": 9100,
+            "matched_rows": 2794,
+            "matched_prior_rows": 1409,
+            "matched_users": 99,
+            "strata": 940,
+            "overlap": 1083,
+            "max_user_share": 0.038781163434903045,
+            "sparse": false,
+            "prior_percent": 26.135734072022167,
+            "clean_percent": 15.700215450907967,
+            "diff_pp": 10.435518621114188,
+            "macro_pp": 7.210376606246029,
+            "prior_gap_seconds": 180.40823744228987,
+            "clean_gap_seconds": 180.7234520160049,
+            "ci95": [
+              6.962924417672342,
+              13.751571337421222
+            ],
+            "macro_ci95": [
+              2.585605538901135,
+              11.68003058950599
+            ]
+          },
+          "first_pair": {
+            "rows": 2389,
+            "users": 129,
+            "prior_rows": 987,
+            "matched_rows": 1637,
+            "matched_prior_rows": 750,
+            "matched_users": 95,
+            "strata": 303,
+            "overlap": 552,
+            "max_user_share": 0.036231884057971016,
+            "sparse": false,
+            "prior_percent": 27.40898895790201,
+            "clean_percent": 14.838825626869108,
+            "diff_pp": 12.570163331032894,
+            "macro_pp": 14.089574969432507,
+            "prior_gap_seconds": 86.04084147544283,
+            "clean_gap_seconds": 86.09865281444098,
+            "ci95": [
+              8.079896184569082,
+              16.942438318398573
+            ],
+            "macro_ci95": [
+              8.665138111926547,
+              19.747099903085008
+            ]
+          }
+        },
+        "middle": {
+          "standard": {
+            "rows": 629,
+            "users": 75,
+            "prior_rows": 398,
+            "matched_rows": 94,
+            "matched_prior_rows": 51,
+            "matched_users": 27,
+            "strata": 36,
+            "overlap": 37,
+            "max_user_share": 0.08108108108108109,
+            "sparse": true,
+            "prior_percent": 38.73873873873874,
+            "clean_percent": 35.585585585585584,
+            "diff_pp": 3.153153153153153,
+            "macro_pp": 8.950617283950615,
+            "prior_gap_seconds": 54225.13747747748,
+            "clean_gap_seconds": 54466.07384234234,
+            "ci95": [
+              -13.427579365079367,
+              20.707411957411953
+            ],
+            "macro_ci95": [
+              -8.641975308641976,
+              26.543209876543205
+            ]
+          },
+          "same_chapter": {
+            "rows": 629,
+            "users": 75,
+            "prior_rows": 398,
+            "matched_rows": 65,
+            "matched_prior_rows": 33,
+            "matched_users": 22,
+            "strata": 28,
+            "overlap": 29,
+            "max_user_share": 0.10344827586206896,
+            "sparse": true,
+            "prior_percent": 43.678160919540225,
+            "clean_percent": 41.95402298850574,
+            "diff_pp": 1.7241379310344824,
+            "macro_pp": 7.954545454545453,
+            "prior_gap_seconds": 54217.73844252874,
+            "clean_gap_seconds": 54407.33123563219,
+            "ci95": [
+              -18.137254901960784,
+              24.999999999999996
+            ],
+            "macro_ci95": [
+              -12.121212121212123,
+              29.166666666666664
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 629,
+            "users": 75,
+            "prior_rows": 398,
+            "matched_rows": 14,
+            "matched_prior_rows": 7,
+            "matched_users": 5,
+            "strata": 7,
+            "overlap": 7,
+            "max_user_share": 0.2857142857142857,
+            "sparse": true,
+            "prior_percent": 14.285714285714286,
+            "clean_percent": 42.857142857142854,
+            "diff_pp": -28.571428571428573,
+            "macro_pp": -30.0,
+            "prior_gap_seconds": 37175.723,
+            "clean_gap_seconds": 37108.122428571434
+          },
+          "fine": {
+            "rows": 629,
+            "users": 75,
+            "prior_rows": 398,
+            "matched_rows": 91,
+            "matched_prior_rows": 47,
+            "matched_users": 26,
+            "strata": 35,
+            "overlap": 36,
+            "max_user_share": 0.08333333333333333,
+            "sparse": true,
+            "prior_percent": 39.35185185185185,
+            "clean_percent": 36.80555555555556,
+            "diff_pp": 2.546296296296296,
+            "macro_pp": 6.25,
+            "prior_gap_seconds": 51959.182847222226,
+            "clean_gap_seconds": 52315.62050694445,
+            "ci95": [
+              -13.42681623931624,
+              19.049369747899135
+            ],
+            "macro_ci95": [
+              -9.775641025641026,
+              23.076923076923077
+            ]
+          },
+          "first_pair": {
+            "rows": 34,
+            "users": 23,
+            "prior_rows": 14,
+            "matched_rows": 5,
+            "matched_prior_rows": 3,
+            "matched_users": 2,
+            "strata": 2,
+            "overlap": 2,
+            "max_user_share": 0.5,
+            "sparse": true,
+            "prior_percent": 50.0,
+            "clean_percent": 100.0,
+            "diff_pp": -50.0,
+            "macro_pp": -50.0,
+            "prior_gap_seconds": 77589.39050000001,
+            "clean_gap_seconds": 78754.279
+          }
+        },
+        "day": {
+          "standard": {
+            "rows": 887,
+            "users": 77,
+            "prior_rows": 574,
+            "matched_rows": 171,
+            "matched_prior_rows": 87,
+            "matched_users": 23,
+            "strata": 54,
+            "overlap": 61,
+            "max_user_share": 0.11475409836065574,
+            "sparse": false,
+            "prior_percent": 47.10382513661202,
+            "clean_percent": 47.97814207650273,
+            "diff_pp": -0.87431693989071,
+            "macro_pp": 5.91407867494824,
+            "prior_gap_seconds": 414407.0102363388,
+            "clean_gap_seconds": 416504.43433715845,
+            "ci95": [
+              -20.533681592039798,
+              20.18183893731839
+            ],
+            "macro_ci95": [
+              -14.079399585921326,
+              25.225388198757752
+            ]
+          },
+          "same_chapter": {
+            "rows": 887,
+            "users": 77,
+            "prior_rows": 574,
+            "matched_rows": 102,
+            "matched_prior_rows": 51,
+            "matched_users": 20,
+            "strata": 38,
+            "overlap": 40,
+            "max_user_share": 0.1,
+            "sparse": true,
+            "prior_percent": 48.95833333333333,
+            "clean_percent": 41.25,
+            "diff_pp": 7.708333333333334,
+            "macro_pp": 9.51388888888889,
+            "prior_gap_seconds": 345200.70351666666,
+            "clean_gap_seconds": 345447.82976875,
+            "ci95": [
+              -11.184367167919799,
+              27.084668803418786
+            ],
+            "macro_ci95": [
+              -9.86111111111111,
+              28.821180555555525
+            ]
+          },
+          "rt_and_gap": {
+            "rows": 887,
+            "users": 77,
+            "prior_rows": 574,
+            "matched_rows": 31,
+            "matched_prior_rows": 16,
+            "matched_users": 12,
+            "strata": 14,
+            "overlap": 15,
+            "max_user_share": 0.13333333333333333,
+            "sparse": true,
+            "prior_percent": 66.66666666666667,
+            "clean_percent": 53.333333333333336,
+            "diff_pp": 13.333333333333334,
+            "macro_pp": 20.833333333333332,
+            "prior_gap_seconds": 533921.2091333333,
+            "clean_gap_seconds": 533854.1028666667,
+            "ci95": [
+              -16.666666666666668,
+              46.666666666666664
+            ],
+            "macro_ci95": [
+              -8.333333333333334,
+              50.0
+            ]
+          },
+          "fine": {
+            "rows": 887,
+            "users": 77,
+            "prior_rows": 574,
+            "matched_rows": 154,
+            "matched_prior_rows": 78,
+            "matched_users": 23,
+            "strata": 50,
+            "overlap": 56,
+            "max_user_share": 0.125,
+            "sparse": false,
+            "prior_percent": 49.285714285714285,
+            "clean_percent": 46.607142857142854,
+            "diff_pp": 2.6785714285714293,
+            "macro_pp": 5.929606625258799,
+            "prior_gap_seconds": 422678.131366369,
+            "clean_gap_seconds": 423237.5027065477,
+            "ci95": [
+              -16.133594771241828,
+              22.281655225019055
+            ],
+            "macro_ci95": [
+              -14.443659420289853,
+              25.41744306418219
+            ]
+          },
+          "first_pair": {
+            "rows": 46,
+            "users": 25,
+            "prior_rows": 16,
+            "matched_rows": 15,
+            "matched_prior_rows": 4,
+            "matched_users": 4,
+            "strata": 4,
+            "overlap": 4,
+            "max_user_share": 0.25,
+            "sparse": true,
+            "prior_percent": 75.0,
+            "clean_percent": 79.16666666666666,
+            "diff_pp": -4.166666666666666,
+            "macro_pp": -4.166666666666666,
+            "prior_gap_seconds": 1081582.64275,
+            "clean_gap_seconds": 1081482.993375
+          }
+        }
+      }
+    }
+  }
+}
