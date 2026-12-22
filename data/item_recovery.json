@@ -133,6 +133,52 @@
             "remaining_fraction": 0.678817488,
             "diff_pp": 0.60521667
           }
+        },
+        "additive": {
+          "matched_rows": 17560,
+          "joint": {
+            "remaining_fraction": 0.8489845136,
+            "diff_pp": -0.17751389,
+            "max_user_share": 0.0322023152,
+            "max_item_share": 0.0136191352
+          },
+          "matched_users": 120,
+          "matched_items": 324,
+          "overlap": 4220,
+          "strata": 1810,
+          "unadjusted_pp": 0.42383359,
+          "learner": {
+            "remaining_fraction": 0.911917125,
+            "diff_pp": 0.28653425
+          },
+          "item": {
+            "remaining_fraction": 0.9284413442,
+            "diff_pp": -0.00032321
+          },
+          "rows": 39370
+        },
+        "additive_fine": {
+          "matched_rows": 13725,
+          "joint": {
+            "remaining_fraction": 0.8327011832,
+            "diff_pp": 0.22999617,
+            "max_user_share": 0.0335831424,
+            "max_item_share": 0.0143893674
+          },
+          "matched_users": 120,
+          "matched_items": 303,
+          "overlap": 3566,
+          "strata": 1898,
+          "unadjusted_pp": 0.66445102,
+          "learner": {
+            "remaining_fraction": 0.9028505083,
+            "diff_pp": 0.59995125
+          },
+          "item": {
+            "remaining_fraction": 0.9178402098,
+            "diff_pp": 0.35350555
+          },
+          "rows": 39370
         }
       },
       "middle": {
@@ -393,6 +439,62 @@
             "remaining_fraction": 0.0,
             "diff_pp": null
           }
+        },
+        "additive": {
+          "matched_rows": 1695,
+          "joint": {
+            "remaining_fraction": 0.5531446268,
+            "diff_pp": 7.64742293,
+            "max_user_share": 0.0613670219,
+            "max_item_share": 0.0184998347
+          },
+          "matched_users": 64,
+          "matched_items": 224,
+          "overlap": 471,
+          "strata": 293,
+          "unadjusted_pp": 11.90623229,
+          "learner": {
+            "remaining_fraction": 0.8560878128,
+            "diff_pp": 11.4161913
+          },
+          "item": {
+            "remaining_fraction": 0.6555558716,
+            "diff_pp": 9.48037075
+          },
+          "rows": 5508,
+          "leave_user_out": {
+            "undefined": 0,
+            "min_pp": 5.45678122,
+            "max_pp": 9.32350202
+          },
+          "leave_item_out": {
+            "undefined": 0,
+            "min_pp": 6.9248737,
+            "max_pp": 8.51215635
+          }
+        },
+        "additive_fine": {
+          "matched_rows": 1193,
+          "joint": {
+            "remaining_fraction": 0.4643410561,
+            "diff_pp": 7.53753325,
+            "max_user_share": 0.0587822989,
+            "max_item_share": 0.0233690629
+          },
+          "matched_users": 64,
+          "matched_items": 222,
+          "overlap": 370,
+          "strata": 267,
+          "unadjusted_pp": 13.82903517,
+          "learner": {
+            "remaining_fraction": 0.8523377558,
+            "diff_pp": 11.6335618
+          },
+          "item": {
+            "remaining_fraction": 0.5676357595,
+            "diff_pp": 9.9415429
+          },
+          "rows": 5508
         }
       }
     },
@@ -525,6 +627,52 @@
             "remaining_fraction": 0.7154095548,
             "diff_pp": 0.55213742
           }
+        },
+        "additive": {
+          "matched_rows": 22657,
+          "joint": {
+            "remaining_fraction": 0.8608801716,
+            "diff_pp": -1.46378035,
+            "max_user_share": 0.0278311391,
+            "max_item_share": 0.0081383537
+          },
+          "matched_users": 131,
+          "matched_items": 698,
+          "overlap": 5424,
+          "strata": 2255,
+          "unadjusted_pp": -0.49555041,
+          "learner": {
+            "remaining_fraction": 0.9523465895,
+            "diff_pp": -0.82030315
+          },
+          "item": {
+            "remaining_fraction": 0.897577954,
+            "diff_pp": -1.05724021
+          },
+          "rows": 51268
+        },
+        "additive_fine": {
+          "matched_rows": 17919,
+          "joint": {
+            "remaining_fraction": 0.8537164653,
+            "diff_pp": -1.51636482,
+            "max_user_share": 0.0264721343,
+            "max_item_share": 0.0080197704
+          },
+          "matched_users": 130,
+          "matched_items": 673,
+          "overlap": 4610,
+          "strata": 2349,
+          "unadjusted_pp": -0.46510655,
+          "learner": {
+            "remaining_fraction": 0.9532649271,
+            "diff_pp": -0.81473709
+          },
+          "item": {
+            "remaining_fraction": 0.8897342476,
+            "diff_pp": -1.12099484
+          },
+          "rows": 51268
         }
       },
       "middle": {
@@ -760,6 +908,62 @@
             "remaining_fraction": 0.0,
             "diff_pp": null
           }
+        },
+        "additive": {
+          "matched_rows": 1820,
+          "joint": {
+            "remaining_fraction": 0.3826662217,
+            "diff_pp": 7.86964064,
+            "max_user_share": 0.0695782117,
+            "max_item_share": 0.0157112541
+          },
+          "matched_users": 79,
+          "matched_items": 454,
+          "overlap": 481,
+          "strata": 297,
+          "unadjusted_pp": 14.66471983,
+          "learner": {
+            "remaining_fraction": 0.8484002884,
+            "diff_pp": 14.59734044
+          },
+          "item": {
+            "remaining_fraction": 0.4812289692,
+            "diff_pp": 8.45693975
+          },
+          "rows": 6653,
+          "leave_user_out": {
+            "undefined": 0,
+            "min_pp": 5.62764059,
+            "max_pp": 9.41056319
+          },
+          "leave_item_out": {
+            "undefined": 0,
+            "min_pp": 6.94125234,
+            "max_pp": 9.1767537
+          }
+        },
+        "additive_fine": {
+          "matched_rows": 1306,
+          "joint": {
+            "remaining_fraction": 0.2600254872,
+            "diff_pp": 9.9619396,
+            "max_user_share": 0.0732326222,
+            "max_item_share": 0.019472234
+          },
+          "matched_users": 76,
+          "matched_items": 423,
+          "overlap": 393,
+          "strata": 281,
+          "unadjusted_pp": 13.76256515,
+          "learner": {
+            "remaining_fraction": 0.8108138555,
+            "diff_pp": 15.1575739
+          },
+          "item": {
+            "remaining_fraction": 0.3609997995,
+            "diff_pp": 5.94398381
+          },
+          "rows": 6653
         }
       }
     }

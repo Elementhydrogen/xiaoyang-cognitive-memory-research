@@ -62,6 +62,48 @@ class ItemTests(unittest.TestCase):
         self.assertEqual(r["matched_rows"], 2)
         self.assertEqual(r["diff_pp"], 100.)
 
+    def test_balanced_exposure_orthogonal_to_all_controls(self):
+        import numpy as np
+        from item_additive import estimate
+        arm = np.array([0,1,1,0])
+        r = estimate(arm, arm, np.array([0,0,1,1]), np.array([0,1,0,1]))
+        self.assertEqual(r["joint"]["remaining_fraction"], 1.)
+        self.assertEqual(r["joint"]["diff_pp"], 100.)
+
+    def test_sparse_fit_against_dense_controls(self):
+        import numpy as np
+        from item_additive import additive
+        a = example()
+        a["layer"] = [0,1,0,1,0,0,1,1,1,0,1]
+        r = additive(a, ["layer"], ["factId"], deletion=True)
+
+        def dense(b):
+            counts = b.groupby(["layer","recent"]).recent.transform("size")
+            weight = counts.groupby(b.layer).transform("min") / counts
+            controls = pd.get_dummies(b[["User","factId","layer"]].astype(str))
+            design = np.column_stack([b.recent, controls])
+            root = np.sqrt(weight.to_numpy())
+            fit = np.linalg.lstsq(design * root[:,None], b.next_error * root, rcond=None)[0]
+            return fit[0] * 100
+
+        self.assertAlmostEqual(r["joint"]["diff_pp"], dense(a))
+        for group, col in [("item", "factId"), ("user", "User")]:
+            effects = [dense(a.loc[a[col] != v]) for v in a[col].unique()]
+            check = r["leave_"+group+"_out"]
+            self.assertEqual(check["undefined"], 0)
+            self.assertAlmostEqual(check["min_pp"], min(effects))
+            self.assertAlmostEqual(check["max_pp"], max(effects))
+
+    def test_additive_unidentified_when_learners_define_arm(self):
+        from item_additive import additive
+        a = example().iloc[[0,3]]
+        r = additive(a, ["chapter"], ["factId"], deletion=True)
+        self.assertIsNone(r["joint"]["diff_pp"])
+        self.assertEqual(r["item"]["remaining_fraction"], 1.)
+        self.assertEqual(r["leave_user_out"]["undefined"], 2)
+        self.assertEqual(r["leave_item_out"]["undefined"], 1)
+        self.assertEqual(additive(a.iloc[:1], ["chapter"], ["factId"])["matched_rows"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

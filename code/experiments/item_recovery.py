@@ -9,6 +9,7 @@ import pandas as pd
 
 from cross_year_forecast import DIGESTS, ROOT, read
 from error_recovery import origins
+from item_additive import additive
 
 ITEM = ["factId", "Fact", "chapter"]
 HISTORY = ["attempt", "errors", "streak", "choices", "next_choices"]
@@ -105,6 +106,9 @@ def analyze(data):
         out[window] = dict(paired=contrast(q), fine=contrast(q, "gap_fine"),
                            streak_one=contrast(q.loc[q.streak == 1]),
                            streak_many=contrast(q.loc[q.streak >= 2]))
+        if window in ("hour", "day"):
+            out[window]["additive"] = additive(q, HISTORY + ["gap_bin"], ITEM, window == "day")
+            out[window]["additive_fine"] = additive(q, HISTORY + ["gap_fine"], ITEM)
     return out
 
 
