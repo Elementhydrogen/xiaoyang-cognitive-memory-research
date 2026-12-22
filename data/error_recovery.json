@@ -1,0 +1,2676 @@
+{
+  "sha256": {
+    "2017": "db0abbd42d733f17c5367c3c20a8153b9788b2ea43d0af371aad5267c3731570",
+    "2018": "ae92fcf22ae7179fa7c58480cfdab00cc15a6e757d3595788d9515094c3f3f17"
+  },
+  "bootstrap_seed": 8543,
+  "draws": 5000,
+  "cohorts": {
+    "2018": {
+      "origins": 56726,
+      "users": 123,
+      "valid_next": 49221,
+      "contrasts": {
+        "one_correct": {
+          "selection": {
+            "eligible": {
+              "rows": 56726,
+              "users": 123,
+              "matched_rows": 5720,
+              "matched_users": 102,
+              "strata": 1818,
+              "overlap": 2054,
+              "max_user_share": 0.03700097370983447,
+              "sparse": false,
+              "diff_pp": -9.080365836694948,
+              "macro_pp": -13.029813757272246,
+              "ci95": [
+                -11.964258995150436,
+                -6.283547416478205
+              ],
+              "macro_ci95": [
+                -18.006153772033453,
+                -8.400289826722524
+              ],
+              "left_rows": 13650,
+              "matched_left_rows": 2368,
+              "left_percent": 82.04954328372051,
+              "right_percent": 91.12990912041545
+            },
+            "hour": {
+              "rows": 56726,
+              "users": 123,
+              "matched_rows": 5720,
+              "matched_users": 102,
+              "strata": 1818,
+              "overlap": 2054,
+              "max_user_share": 0.03700097370983447,
+              "sparse": false,
+              "diff_pp": -13.84117829590079,
+              "macro_pp": -16.585151245866136,
+              "ci95": [
+                -16.833191675738647,
+                -10.800617397962652
+              ],
+              "macro_ci95": [
+                -22.26730140290931,
+                -11.004741340551883
+              ],
+              "left_rows": 13650,
+              "matched_left_rows": 2368,
+              "left_percent": 56.30987156303611,
+              "right_percent": 70.1510498589369
+            },
+            "day": {
+              "rows": 56726,
+              "users": 123,
+              "matched_rows": 5720,
+              "matched_users": 102,
+              "strata": 1818,
+              "overlap": 2054,
+              "max_user_share": 0.03700097370983447,
+              "sparse": false,
+              "diff_pp": 1.2558300727726244,
+              "macro_pp": 1.4386475514547432,
+              "ci95": [
+                -0.9724038329775874,
+                3.67640730910672
+              ],
+              "macro_ci95": [
+                -1.806237665697263,
+                4.766747605515015
+              ],
+              "left_rows": 13650,
+              "matched_left_rows": 2368,
+              "left_percent": 14.041765196828488,
+              "right_percent": 12.785935124055866
+            }
+          },
+          "hour": {
+            "base": {
+              "rows": 39370,
+              "users": 121,
+              "matched_rows": 4815,
+              "matched_users": 98,
+              "strata": 1725,
+              "overlap": 1877,
+              "max_user_share": 0.04421949920085243,
+              "sparse": false,
+              "diff_pp": 1.431298678235279,
+              "macro_pp": 1.0235950035195507,
+              "ci95": [
+                -0.17637224442446517,
+                3.0260703272425205
+              ],
+              "macro_ci95": [
+                -1.600791042552671,
+                3.6957455691958585
+              ],
+              "left_rows": 9655,
+              "matched_left_rows": 2097,
+              "left_percent": 8.717812111525483,
+              "left_gap_seconds": 170.98207183448764,
+              "right_percent": 7.286513433290205,
+              "right_gap_seconds": 170.4838727953675
+            },
+            "paired": {
+              "rows": 39370,
+              "users": 121,
+              "matched_rows": 221,
+              "matched_users": 56,
+              "strata": 106,
+              "overlap": 106,
+              "max_user_share": 0.0660377358490566,
+              "sparse": false,
+              "diff_pp": 6.132075471698113,
+              "macro_pp": 5.187074829931973,
+              "ci95": [
+                -1.0311963058419242,
+                14.347826086956522
+              ],
+              "macro_ci95": [
+                -2.380952380952381,
+                13.095238095238093
+              ],
+              "left_rows": 9655,
+              "matched_left_rows": 110,
+              "left_percent": 11.79245283018868,
+              "left_gap_seconds": 153.88241352201257,
+              "right_percent": 5.660377358490566,
+              "right_gap_seconds": 153.76428301886793
+            },
+            "fine": {
+              "rows": 39370,
+              "users": 121,
+              "matched_rows": 46,
+              "matched_users": 19,
+              "strata": 22,
+              "overlap": 22,
+              "max_user_share": 0.09090909090909091,
+              "sparse": true,
+              "diff_pp": 4.545454545454546,
+              "macro_pp": 7.894736842105263,
+              "ci95": [
+                -13.636363636363637,
+                25.0
+              ],
+              "macro_ci95": [
+                -10.526315789473685,
+                28.94736842105263
+              ],
+              "left_rows": 9655,
+              "matched_left_rows": 22,
+              "left_percent": 18.181818181818183,
+              "left_gap_seconds": 185.68045454545455,
+              "right_percent": 13.636363636363637,
+              "right_gap_seconds": 186.56454545454545
+            }
+          },
+          "middle": {
+            "base": {
+              "rows": 4343,
+              "users": 87,
+              "matched_rows": 767,
+              "matched_users": 42,
+              "strata": 231,
+              "overlap": 272,
+              "max_user_share": 0.09926470588235294,
+              "sparse": false,
+              "diff_pp": 4.933473389355743,
+              "macro_pp": 5.62700272416659,
+              "ci95": [
+                -1.2986809710278209,
+                10.431763663984965
+              ],
+              "macro_ci95": [
+                -3.990992969481239,
+                16.287460935228797
+              ],
+              "left_rows": 1148,
+              "matched_left_rows": 316,
+              "left_percent": 24.205182072829132,
+              "left_gap_seconds": 53618.82430386031,
+              "right_percent": 19.27170868347339,
+              "right_gap_seconds": 53165.90599252929
+            },
+            "paired": {
+              "rows": 4343,
+              "users": 87,
+              "matched_rows": 73,
+              "matched_users": 16,
+              "strata": 26,
+              "overlap": 28,
+              "max_user_share": 0.25,
+              "sparse": true,
+              "diff_pp": -7.857142857142857,
+              "macro_pp": -7.6190476190476195,
+              "ci95": [
+                -23.333333333333332,
+                3.686699857752453
+              ],
+              "macro_ci95": [
+                -17.708333333333336,
+                0.7142857142857143
+              ],
+              "left_rows": 1148,
+              "matched_left_rows": 28,
+              "left_percent": 14.285714285714286,
+              "left_gap_seconds": 55411.416178571424,
+              "right_percent": 22.142857142857142,
+              "right_gap_seconds": 54669.55213571428
+            },
+            "fine": {
+              "rows": 4343,
+              "users": 87,
+              "matched_rows": 43,
+              "matched_users": 13,
+              "strata": 19,
+              "overlap": 19,
+              "max_user_share": 0.2631578947368421,
+              "sparse": true,
+              "diff_pp": 2.6315789473684212,
+              "macro_pp": 1.5384615384615385,
+              "ci95": [
+                -17.647058823529413,
+                18.423489278752402
+              ],
+              "macro_ci95": [
+                -15.384615384615385,
+                20.76923076923077
+              ],
+              "left_rows": 1148,
+              "matched_left_rows": 19,
+              "left_percent": 10.526315789473685,
+              "left_gap_seconds": 53224.77431578947,
+              "right_percent": 7.894736842105263,
+              "right_gap_seconds": 52813.55635964911
+            }
+          },
+          "day": {
+            "base": {
+              "rows": 5508,
+              "users": 87,
+              "matched_rows": 1007,
+              "matched_users": 48,
+              "strata": 313,
+              "overlap": 368,
+              "max_user_share": 0.11141304347826086,
+              "sparse": false,
+              "diff_pp": -3.9253364389233956,
+              "macro_pp": 1.998581662589004,
+              "ci95": [
+                -10.968149533265029,
+                3.0066500809751107
+              ],
+              "macro_ci95": [
+                -10.490209688657467,
+                14.890885952754758
+              ],
+              "left_rows": 1232,
+              "matched_left_rows": 399,
+              "left_percent": 33.08423913043478,
+              "left_gap_seconds": 306411.2074155344,
+              "right_percent": 37.00957556935818,
+              "right_gap_seconds": 306263.67712843546
+            },
+            "paired": {
+              "rows": 5508,
+              "users": 87,
+              "matched_rows": 93,
+              "matched_users": 26,
+              "strata": 40,
+              "overlap": 41,
+              "max_user_share": 0.0975609756097561,
+              "sparse": true,
+              "diff_pp": -13.414634146341463,
+              "macro_pp": -10.096153846153847,
+              "ci95": [
+                -27.906976744186046,
+                1.4296218487394805
+              ],
+              "macro_ci95": [
+                -28.846153846153847,
+                8.18509615384598
+              ],
+              "left_rows": 1232,
+              "matched_left_rows": 44,
+              "left_percent": 21.951219512195124,
+              "left_gap_seconds": 290014.6674390244,
+              "right_percent": 35.36585365853659,
+              "right_gap_seconds": 287922.1232463415
+            },
+            "fine": {
+              "rows": 5508,
+              "users": 87,
+              "matched_rows": 51,
+              "matched_users": 16,
+              "strata": 21,
+              "overlap": 22,
+              "max_user_share": 0.18181818181818182,
+              "sparse": true,
+              "diff_pp": -4.545454545454546,
+              "macro_pp": 1.5625,
+              "ci95": [
+                -27.5,
+                22.22222222222222
+              ],
+              "macro_ci95": [
+                -28.125,
+                31.25
+              ],
+              "left_rows": 1232,
+              "matched_left_rows": 23,
+              "left_percent": 27.272727272727273,
+              "left_gap_seconds": 219104.3320227273,
+              "right_percent": 31.818181818181817,
+              "right_gap_seconds": 220773.79352727273
+            }
+          }
+        },
+        "under_5min": {
+          "selection": {
+            "eligible": {
+              "rows": 56726,
+              "users": 123,
+              "matched_rows": 21914,
+              "matched_users": 112,
+              "strata": 3544,
+              "overlap": 6536,
+              "max_user_share": 0.036872705018359854,
+              "sparse": false,
+              "diff_pp": 15.108204383154371,
+              "macro_pp": 20.729705926308473,
+              "ci95": [
+                12.847449927931578,
+                17.531244096913994
+              ],
+              "macro_ci95": [
+                17.31782254052358,
+                24.56528429958082
+              ],
+              "left_rows": 22731,
+              "matched_left_rows": 11204,
+              "left_percent": 93.88456905842227,
+              "right_percent": 78.77636467526793
+            },
+            "hour": {
+              "rows": 56726,
+              "users": 123,
+              "matched_rows": 21914,
+              "matched_users": 112,
+              "strata": 3544,
+              "overlap": 6536,
+              "max_user_share": 0.036872705018359854,
+              "sparse": false,
+              "diff_pp": 24.379540859202542,
+              "macro_pp": 27.040665880249993,
+              "ci95": [
+                22.02732262354026,
+                26.79244670485575
+              ],
+              "macro_ci95": [
+                23.560265455685332,
+                30.763091348998287
+              ],
+              "left_rows": 22731,
+              "matched_left_rows": 11204,
+              "left_percent": 78.8203068229917,
+              "right_percent": 54.440765963789175
+            },
+            "day": {
+              "rows": 56726,
+              "users": 123,
+              "matched_rows": 21914,
+              "matched_users": 112,
+              "strata": 3544,
+              "overlap": 6536,
+              "max_user_share": 0.036872705018359854,
+              "sparse": false,
+              "diff_pp": -5.528370951166008,
+              "macro_pp": -3.768750089431056,
+              "ci95": [
+                -6.9923297640908055,
+                -4.1808613769043115
+              ],
+              "macro_ci95": [
+                -5.229837888612426,
+                -2.348765895867198
+              ],
+              "left_rows": 22731,
+              "matched_left_rows": 11204,
+              "left_percent": 8.172463998618648,
+              "right_percent": 13.700834949784658
+            }
+          },
+          "hour": {
+            "base": {
+              "rows": 39370,
+              "users": 121,
+              "matched_rows": 5417,
+              "matched_users": 100,
+              "strata": 1967,
+              "overlap": 2120,
+              "max_user_share": 0.04150943396226415,
+              "sparse": false,
+              "diff_pp": 1.3942984426474987,
+              "macro_pp": 0.19917730623151972,
+              "ci95": [
+                -0.37799526177822446,
+                3.060481316072596
+              ],
+              "macro_ci95": [
+                -3.8737046463524756,
+                3.8016993643006987
+              ],
+              "left_rows": 18380,
+              "matched_left_rows": 2753,
+              "left_percent": 7.7989106019766385,
+              "left_gap_seconds": 155.57997001160533,
+              "right_percent": 6.40461215932914,
+              "right_gap_seconds": 155.7211753852202
+            },
+            "paired": {
+              "rows": 39370,
+              "users": 121,
+              "matched_rows": 1766,
+              "matched_users": 89,
+              "strata": 711,
+              "overlap": 736,
+              "max_user_share": 0.059782608695652176,
+              "sparse": false,
+              "diff_pp": 1.1548913043478257,
+              "macro_pp": -1.4091455303038252,
+              "ci95": [
+                -1.4577762153159664,
+                3.8707896183053516
+              ],
+              "macro_ci95": [
+                -6.263022720934362,
+                3.0853053722198203
+              ],
+              "left_rows": 18380,
+              "matched_left_rows": 942,
+              "left_percent": 8.525815217391305,
+              "left_gap_seconds": 162.17422691349634,
+              "right_percent": 7.3709239130434785,
+              "right_gap_seconds": 163.44566970108696
+            },
+            "fine": {
+              "rows": 39370,
+              "users": 121,
+              "matched_rows": 866,
+              "matched_users": 83,
+              "strata": 387,
+              "overlap": 389,
+              "max_user_share": 0.06683804627249357,
+              "sparse": false,
+              "diff_pp": 3.2990574121679526,
+              "macro_pp": 0.699263922155488,
+              "ci95": [
+                -0.6269454370341417,
+                7.258263149531222
+              ],
+              "macro_ci95": [
+                -5.496141575960853,
+                6.419665675689768
+              ],
+              "left_rows": 18380,
+              "matched_left_rows": 446,
+              "left_percent": 9.640102827763496,
+              "left_gap_seconds": 168.41310089974291,
+              "right_percent": 6.341045415595544,
+              "right_gap_seconds": 168.73234104541564
+            },
+            "streak_one": {
+              "rows": 9655,
+              "users": 121,
+              "matched_rows": 408,
+              "matched_users": 62,
+              "strata": 163,
+              "overlap": 166,
+              "max_user_share": 0.04819277108433735,
+              "sparse": false,
+              "diff_pp": 2.2590361445783134,
+              "macro_pp": 3.139720942140297,
+              "ci95": [
+                -2.4463537575281484,
+                7.202564874264309
+              ],
+              "macro_ci95": [
+                -2.752256144393241,
+                9.287154377880183
+              ],
+              "left_rows": 8205,
+              "matched_left_rows": 231,
+              "left_percent": 10.090361445783133,
+              "left_gap_seconds": 195.45931099397583,
+              "right_percent": 7.831325301204819,
+              "right_gap_seconds": 196.1070230923695
+            },
+            "streak_many": {
+              "rows": 29715,
+              "users": 118,
+              "matched_rows": 1358,
+              "matched_users": 88,
+              "strata": 548,
+              "overlap": 570,
+              "max_user_share": 0.07192982456140351,
+              "sparse": false,
+              "diff_pp": 0.8333333333333331,
+              "macro_pp": -2.2271265140583325,
+              "ci95": [
+                -2.212155773845312,
+                4.013661625708879
+              ],
+              "macro_ci95": [
+                -7.401624128186628,
+                2.328790953364817
+              ],
+              "left_rows": 10175,
+              "matched_left_rows": 711,
+              "left_percent": 8.070175438596491,
+              "left_gap_seconds": 152.4806761111111,
+              "right_percent": 7.2368421052631575,
+              "right_gap_seconds": 153.9337667836257
+            },
+            "within_hour": {
+              "rows": 29705,
+              "users": 121,
+              "matched_rows": 1316,
+              "matched_users": 82,
+              "strata": 524,
+              "overlap": 542,
+              "max_user_share": 0.08118081180811808,
+              "sparse": false,
+              "diff_pp": 0.7841328413284132,
+              "macro_pp": -2.8770246803783386,
+              "ci95": [
+                -2.3015536404384056,
+                3.8578496670330598
+              ],
+              "macro_ci95": [
+                -8.40695451934019,
+                2.42583915068671
+              ],
+              "left_rows": 18380,
+              "matched_left_rows": 718,
+              "left_percent": 8.256457564575646,
+              "left_gap_seconds": 154.5656354704797,
+              "right_percent": 7.472324723247232,
+              "right_gap_seconds": 155.7696901906519
+            }
+          },
+          "middle": {
+            "base": {
+              "rows": 4343,
+              "users": 87,
+              "matched_rows": 790,
+              "matched_users": 49,
+              "strata": 230,
+              "overlap": 268,
+              "max_user_share": 0.10074626865671642,
+              "sparse": false,
+              "diff_pp": 7.674129353233832,
+              "macro_pp": 1.4990337891256151,
+              "ci95": [
+                1.5723247354497356,
+                13.782023374674367
+              ],
+              "macro_ci95": [
+                -12.064452430341287,
+                15.007823675557663
+              ],
+              "left_rows": 1237,
+              "matched_left_rows": 333,
+              "left_percent": 25.586353944562898,
+              "left_gap_seconds": 55291.67796175374,
+              "right_percent": 17.912224591329068,
+              "right_gap_seconds": 55636.04699273278
+            },
+            "paired": {
+              "rows": 4343,
+              "users": 87,
+              "matched_rows": 290,
+              "matched_users": 33,
+              "strata": 90,
+              "overlap": 106,
+              "max_user_share": 0.1320754716981132,
+              "sparse": false,
+              "diff_pp": 3.4672874295515803,
+              "macro_pp": -2.8730288470548215,
+              "ci95": [
+                -6.976932035547257,
+                14.167438271604926
+              ],
+              "macro_ci95": [
+                -19.251362274089548,
+                13.08505383505383
+              ],
+              "left_rows": 1237,
+              "matched_left_rows": 131,
+              "left_percent": 26.9811320754717,
+              "left_gap_seconds": 58375.103629874204,
+              "right_percent": 23.513844645920116,
+              "right_gap_seconds": 58996.15670552152
+            },
+            "fine": {
+              "rows": 4343,
+              "users": 87,
+              "matched_rows": 199,
+              "matched_users": 31,
+              "strata": 66,
+              "overlap": 77,
+              "max_user_share": 0.14285714285714285,
+              "sparse": false,
+              "diff_pp": 5.642135642135642,
+              "macro_pp": 0.5066797002280888,
+              "ci95": [
+                -6.919832568417473,
+                17.210682264799793
+              ],
+              "macro_ci95": [
+                -16.545617464972302,
+                17.526881720430108
+              ],
+              "left_rows": 1237,
+              "matched_left_rows": 95,
+              "left_percent": 30.38961038961039,
+              "left_gap_seconds": 59761.36811904761,
+              "right_percent": 24.747474747474747,
+              "right_gap_seconds": 60085.98268982686
+            },
+            "streak_one": {
+              "rows": 1148,
+              "users": 78,
+              "matched_rows": 121,
+              "matched_users": 18,
+              "strata": 36,
+              "overlap": 45,
+              "max_user_share": 0.2222222222222222,
+              "sparse": true,
+              "diff_pp": 4.666666666666667,
+              "macro_pp": 0.251322751322751,
+              "ci95": [
+                -10.222222222222223,
+                16.749336319893786
+              ],
+              "macro_ci95": [
+                -21.75925925925926,
+                22.26256613756613
+              ],
+              "left_rows": 772,
+              "matched_left_rows": 66,
+              "left_percent": 29.11111111111111,
+              "left_gap_seconds": 60088.55512814816,
+              "right_percent": 24.444444444444443,
+              "right_gap_seconds": 60107.95291111111
+            },
+            "streak_many": {
+              "rows": 3195,
+              "users": 83,
+              "matched_rows": 169,
+              "matched_users": 27,
+              "strata": 54,
+              "overlap": 61,
+              "max_user_share": 0.11475409836065574,
+              "sparse": false,
+              "diff_pp": 2.5824994677453694,
+              "macro_pp": -0.8463890606747754,
+              "ci95": [
+                -15.72571753964532,
+                19.48996985157695
+              ],
+              "macro_ci95": [
+                -22.187050493598115,
+                19.729289779884986
+              ],
+              "left_rows": 465,
+              "matched_left_rows": 65,
+              "left_percent": 25.40983606557377,
+              "left_gap_seconds": 57111.08203278689,
+              "right_percent": 22.827336597828403,
+              "right_gap_seconds": 58175.97917680789
+            },
+            "within_hour": {
+              "rows": 2465,
+              "users": 86,
+              "matched_rows": 172,
+              "matched_users": 30,
+              "strata": 62,
+              "overlap": 72,
+              "max_user_share": 0.16666666666666666,
+              "sparse": false,
+              "diff_pp": 2.638888888888889,
+              "macro_pp": -3.731481481481482,
+              "ci95": [
+                -10.333620689655174,
+                16.724216300940437
+              ],
+              "macro_ci95": [
+                -22.98171296296296,
+                15.45393518518518
+              ],
+              "left_rows": 1237,
+              "matched_left_rows": 79,
+              "left_percent": 32.17592592592593,
+              "left_gap_seconds": 55193.01106481482,
+              "right_percent": 29.537037037037035,
+              "right_gap_seconds": 55893.860580092594
+            }
+          },
+          "day": {
+            "base": {
+              "rows": 5508,
+              "users": 87,
+              "matched_rows": 977,
+              "matched_users": 46,
+              "strata": 305,
+              "overlap": 358,
+              "max_user_share": 0.11731843575418995,
+              "sparse": false,
+              "diff_pp": 5.291633413141794,
+              "macro_pp": 10.093515567437745,
+              "ci95": [
+                -0.7629548450864728,
+                12.533558491792231
+              ],
+              "macro_ci95": [
+                0.46978708496337357,
+                19.82142589075929
+              ],
+              "left_rows": 1413,
+              "matched_left_rows": 417,
+              "left_percent": 39.79981378026071,
+              "left_gap_seconds": 303534.9969392458,
+              "right_percent": 34.50818036711891,
+              "right_gap_seconds": 303712.5608752561
+            },
+            "paired": {
+              "rows": 5508,
+              "users": 87,
+              "matched_rows": 301,
+              "matched_users": 37,
+              "strata": 117,
+              "overlap": 128,
+              "max_user_share": 0.0703125,
+              "sparse": false,
+              "diff_pp": 13.229166666666668,
+              "macro_pp": 11.163127413127413,
+              "ci95": [
+                2.116013071895426,
+                23.832971884870314
+              ],
+              "macro_ci95": [
+                -0.263660982410981,
+                22.330826362076355
+              ],
+              "left_rows": 1413,
+              "matched_left_rows": 136,
+              "left_percent": 46.484375,
+              "left_gap_seconds": 288363.421146875,
+              "right_percent": 33.25520833333333,
+              "right_gap_seconds": 289275.55859374994
+            },
+            "fine": {
+              "rows": 5508,
+              "users": 87,
+              "matched_rows": 238,
+              "matched_users": 34,
+              "strata": 92,
+              "overlap": 102,
+              "max_user_share": 0.09803921568627451,
+              "sparse": false,
+              "diff_pp": 10.340802987861812,
+              "macro_pp": 8.891612200435732,
+              "ci95": [
+                -2.38095238095238,
+                24.34655879895818
+              ],
+              "macro_ci95": [
+                -4.967339713663243,
+                22.637079831932763
+              ],
+              "left_rows": 1413,
+              "matched_left_rows": 112,
+              "left_percent": 47.875816993464056,
+              "left_gap_seconds": 302543.32732107845,
+              "right_percent": 37.53501400560224,
+              "right_gap_seconds": 302729.7879183006
+            },
+            "streak_one": {
+              "rows": 1232,
+              "users": 76,
+              "matched_rows": 83,
+              "matched_users": 21,
+              "strata": 35,
+              "overlap": 39,
+              "max_user_share": 0.10256410256410256,
+              "sparse": true,
+              "diff_pp": 0.0,
+              "macro_pp": 0.0,
+              "ci95": [
+                -21.876905487804876,
+                20.93329253365969
+              ],
+              "macro_ci95": [
+                -25.3968253968254,
+                24.6031746031746
+              ],
+              "left_rows": 862,
+              "matched_left_rows": 42,
+              "left_percent": 23.076923076923077,
+              "left_gap_seconds": 229509.02142307692,
+              "right_percent": 23.076923076923077,
+              "right_gap_seconds": 229093.44652991457
+            },
+            "streak_many": {
+              "rows": 4276,
+              "users": 84,
+              "matched_rows": 218,
+              "matched_users": 36,
+              "strata": 82,
+              "overlap": 89,
+              "max_user_share": 0.07865168539325842,
+              "sparse": false,
+              "diff_pp": 19.02621722846442,
+              "macro_pp": 15.736331569664904,
+              "ci95": [
+                5.178453453453455,
+                32.50050813008129
+              ],
+              "macro_ci95": [
+                -1.1538800705467378,
+                31.900903880070533
+              ],
+              "left_rows": 551,
+              "matched_left_rows": 94,
+              "left_percent": 56.741573033707866,
+              "left_gap_seconds": 314153.55136292137,
+              "right_percent": 37.71535580524344,
+              "right_gap_seconds": 315647.49534082395
+            },
+            "within_hour": {
+              "rows": 3028,
+              "users": 86,
+              "matched_rows": 228,
+              "matched_users": 33,
+              "strata": 85,
+              "overlap": 93,
+              "max_user_share": 0.0967741935483871,
+              "sparse": false,
+              "diff_pp": 10.501792114695341,
+              "macro_pp": 8.790885040885042,
+              "ci95": [
+                -1.2348830773488293,
+                21.72338898806398
+              ],
+              "macro_ci95": [
+                -4.665704665704665,
+                22.34849987974988
+              ],
+              "left_rows": 1413,
+              "matched_left_rows": 101,
+              "left_percent": 47.8494623655914,
+              "left_gap_seconds": 270083.7159010753,
+              "right_percent": 37.34767025089606,
+              "right_gap_seconds": 270702.6213691756
+            }
+          }
+        },
+        "under_hour": {
+          "selection": {
+            "eligible": {
+              "rows": 56726,
+              "users": 123,
+              "matched_rows": 18596,
+              "matched_users": 94,
+              "strata": 3293,
+              "overlap": 5126,
+              "max_user_share": 0.05286773312524386,
+              "sparse": false,
+              "diff_pp": 14.927329338857538,
+              "macro_pp": 20.454941600718133,
+              "ci95": [
+                11.82380396163345,
+                18.50403731694795
+              ],
+              "macro_ci95": [
+                15.863755732050649,
+                25.25915368180977
+              ],
+              "left_rows": 39359,
+              "matched_left_rows": 11720,
+              "left_percent": 92.47317046107402,
+              "right_percent": 77.54584112221647
+            },
+            "hour": {
+              "rows": 56726,
+              "users": 123,
+              "matched_rows": 18596,
+              "matched_users": 94,
+              "strata": 3293,
+              "overlap": 5126,
+              "max_user_share": 0.05286773312524386,
+              "sparse": false,
+              "diff_pp": 12.84924284819355,
+              "macro_pp": 17.101482443783496,
+              "ci95": [
+                9.126061161671434,
+                16.521946292849815
+              ],
+              "macro_ci95": [
+                12.213335255840882,
+                22.141744565266688
+              ],
+              "left_rows": 39359,
+              "matched_left_rows": 11720,
+              "left_percent": 63.8712694336224,
+              "right_percent": 51.022026585428854
+            },
+            "day": {
+              "rows": 56726,
+              "users": 123,
+              "matched_rows": 18596,
+              "matched_users": 94,
+              "strata": 3293,
+              "overlap": 5126,
+              "max_user_share": 0.05286773312524386,
+              "sparse": false,
+              "diff_pp": 0.894384847790989,
+              "macro_pp": 1.6086735262038554,
+              "ci95": [
+                -2.0222070676340653,
+                4.039272463949375
+              ],
+              "macro_ci95": [
+                -0.689663836498613,
+                4.1231032233279565
+              ],
+              "left_rows": 39359,
+              "matched_left_rows": 11720,
+              "left_percent": 15.691490821252797,
+              "right_percent": 14.797105973461806
+            }
+          },
+          "hour": {
+            "base": {
+              "rows": 39370,
+              "users": 121,
+              "matched_rows": 3280,
+              "matched_users": 83,
+              "strata": 1246,
+              "overlap": 1334,
+              "max_user_share": 0.068215892053973,
+              "sparse": false,
+              "diff_pp": 0.06663334999167084,
+              "macro_pp": -0.16110356436472725,
+              "ci95": [
+                -1.9520221661054995,
+                2.1993051619996993
+              ],
+              "macro_ci95": [
+                -3.0294056171955623,
+                2.6214935293308113
+              ],
+              "left_rows": 29705,
+              "matched_left_rows": 1673,
+              "left_percent": 6.920289855072463,
+              "left_gap_seconds": 195.16363342078955,
+              "right_percent": 6.853656505080792,
+              "right_gap_seconds": 195.3963441404297
+            },
+            "paired": {
+              "rows": 39370,
+              "users": 121,
+              "matched_rows": 844,
+              "matched_users": 66,
+              "strata": 364,
+              "overlap": 375,
+              "max_user_share": 0.064,
+              "sparse": false,
+              "diff_pp": 1.3555555555555554,
+              "macro_pp": 3.451606264106264,
+              "ci95": [
+                -2.3917832792997458,
+                5.1034863810130595
+              ],
+              "macro_ci95": [
+                -1.7508830868205867,
+                9.46175728206978
+              ],
+              "left_rows": 29705,
+              "matched_left_rows": 442,
+              "left_percent": 8.022222222222222,
+              "left_gap_seconds": 203.39383422222213,
+              "right_percent": 6.666666666666667,
+              "right_gap_seconds": 204.94160933333333
+            },
+            "fine": {
+              "rows": 39370,
+              "users": 121,
+              "matched_rows": 400,
+              "matched_users": 57,
+              "strata": 186,
+              "overlap": 187,
+              "max_user_share": 0.0748663101604278,
+              "sparse": false,
+              "diff_pp": 4.010695187165775,
+              "macro_pp": 3.4325396825396823,
+              "ci95": [
+                -0.819784723473248,
+                8.959537572254336
+              ],
+              "macro_ci95": [
+                -1.0652151211361738,
+                8.586257309941518
+              ],
+              "left_rows": 29705,
+              "matched_left_rows": 204,
+              "left_percent": 8.556149732620321,
+              "left_gap_seconds": 207.59570053475932,
+              "right_percent": 4.545454545454546,
+              "right_gap_seconds": 207.17183422459897
+            },
+            "streak_one": {
+              "rows": 9655,
+              "users": 121,
+              "matched_rows": 246,
+              "matched_users": 43,
+              "strata": 104,
+              "overlap": 108,
+              "max_user_share": 0.06481481481481481,
+              "sparse": false,
+              "diff_pp": -2.006172839506173,
+              "macro_pp": 0.033222591362125964,
+              "ci95": [
+                -8.42081645802651,
+                5.079573934837089
+              ],
+              "macro_ci95": [
+                -7.8157530454042075,
+                7.882198228128459
+              ],
+              "left_rows": 8889,
+              "matched_left_rows": 134,
+              "left_percent": 8.641975308641976,
+              "left_gap_seconds": 205.8336304012346,
+              "right_percent": 10.648148148148149,
+              "right_gap_seconds": 210.18441358024688
+            },
+            "streak_many": {
+              "rows": 29715,
+              "users": 118,
+              "matched_rows": 598,
+              "matched_users": 59,
+              "strata": 260,
+              "overlap": 267,
+              "max_user_share": 0.0749063670411985,
+              "sparse": false,
+              "diff_pp": 2.715355805243446,
+              "macro_pp": 1.1608545575395026,
+              "ci95": [
+                -2.3214285714285716,
+                7.352941176470588
+              ],
+              "macro_ci95": [
+                -4.929395592982956,
+                7.050364329090651
+              ],
+              "left_rows": 20816,
+              "matched_left_rows": 308,
+              "left_percent": 7.771535580524344,
+              "left_gap_seconds": 202.4069503745319,
+              "right_percent": 5.056179775280899,
+              "right_gap_seconds": 202.82092446941326
+            }
+          },
+          "middle": {
+            "base": {
+              "rows": 4343,
+              "users": 87,
+              "matched_rows": 807,
+              "matched_users": 37,
+              "strata": 242,
+              "overlap": 293,
+              "max_user_share": 0.11262798634812286,
+              "sparse": false,
+              "diff_pp": 9.275573185430643,
+              "macro_pp": 4.670270417085986,
+              "ci95": [
+                3.7149461013913765,
+                15.190538171630411
+              ],
+              "macro_ci95": [
+                -4.6593478727274595,
+                12.677066685837692
+              ],
+              "left_rows": 2465,
+              "matched_left_rows": 388,
+              "left_percent": 22.938404030554196,
+              "left_gap_seconds": 58791.196720420936,
+              "right_percent": 13.662830845123557,
+              "right_gap_seconds": 58602.13109161031
+            },
+            "paired": {
+              "rows": 4343,
+              "users": 87,
+              "matched_rows": 215,
+              "matched_users": 24,
+              "strata": 67,
+              "overlap": 76,
+              "max_user_share": 0.25,
+              "sparse": false,
+              "diff_pp": 14.453748006379586,
+              "macro_pp": 7.705741626794258,
+              "ci95": [
+                2.4894696969696963,
+                29.324597974985096
+              ],
+              "macro_ci95": [
+                -4.528884237107921,
+                18.83396298511429
+              ],
+              "left_rows": 2465,
+              "matched_left_rows": 114,
+              "left_percent": 23.903508771929825,
+              "left_gap_seconds": 65913.03233421053,
+              "right_percent": 9.449760765550238,
+              "right_gap_seconds": 66326.07404595295
+            },
+            "fine": {
+              "rows": 4343,
+              "users": 87,
+              "matched_rows": 113,
+              "matched_users": 17,
+              "strata": 36,
+              "overlap": 43,
+              "max_user_share": 0.37209302325581395,
+              "sparse": true,
+              "diff_pp": 14.828349944629014,
+              "macro_pp": 18.336834733893557,
+              "ci95": [
+                5.3570624195624195,
+                32.77777777777778
+              ],
+              "macro_ci95": [
+                5.791316526610644,
+                33.5329131652661
+              ],
+              "left_rows": 2465,
+              "matched_left_rows": 61,
+              "left_percent": 22.635658914728687,
+              "left_gap_seconds": 63957.218116279066,
+              "right_percent": 7.807308970099668,
+              "right_gap_seconds": 64294.77037176078
+            },
+            "streak_one": {
+              "rows": 1148,
+              "users": 78,
+              "matched_rows": 67,
+              "matched_users": 12,
+              "strata": 17,
+              "overlap": 20,
+              "max_user_share": 0.35,
+              "sparse": true,
+              "diff_pp": 4.166666666666666,
+              "macro_pp": 6.6269841269841265,
+              "ci95": [
+                -10.370370370370372,
+                23.760416666666515
+              ],
+              "macro_ci95": [
+                -14.722222222222223,
+                28.888888888888886
+              ],
+              "left_rows": 975,
+              "matched_left_rows": 47,
+              "left_percent": 14.166666666666666,
+              "left_gap_seconds": 64283.794095,
+              "right_percent": 10.0,
+              "right_gap_seconds": 63697.06694999999
+            },
+            "streak_many": {
+              "rows": 3195,
+              "users": 83,
+              "matched_rows": 148,
+              "matched_users": 20,
+              "strata": 50,
+              "overlap": 56,
+              "max_user_share": 0.21428571428571427,
+              "sparse": false,
+              "diff_pp": 18.127705627705627,
+              "macro_pp": 15.646464646464647,
+              "ci95": [
+                5.782557720057719,
+                34.5464015151515
+              ],
+              "macro_ci95": [
+                4.124842171717172,
+                29.515972222222196
+              ],
+              "left_rows": 1490,
+              "matched_left_rows": 67,
+              "left_percent": 27.38095238095238,
+              "left_gap_seconds": 66494.90313392856,
+              "right_percent": 9.253246753246753,
+              "right_gap_seconds": 67265.00515165043
+            }
+          },
+          "day": {
+            "base": {
+              "rows": 5508,
+              "users": 87,
+              "matched_rows": 955,
+              "matched_users": 39,
+              "strata": 321,
+              "overlap": 367,
+              "max_user_share": 0.1008174386920981,
+              "sparse": false,
+              "diff_pp": 10.532632671597248,
+              "macro_pp": 19.209185458718604,
+              "ci95": [
+                3.5996861316365636,
+                18.687213208511015
+              ],
+              "macro_ci95": [
+                8.469367902800446,
+                30.312527302793406
+              ],
+              "left_rows": 3028,
+              "matched_left_rows": 455,
+              "left_percent": 34.37978461139224,
+              "left_gap_seconds": 320164.9007450889,
+              "right_percent": 23.84715193979499,
+              "right_gap_seconds": 319884.49775312707
+            },
+            "paired": {
+              "rows": 5508,
+              "users": 87,
+              "matched_rows": 192,
+              "matched_users": 31,
+              "strata": 78,
+              "overlap": 81,
+              "max_user_share": 0.09876543209876543,
+              "sparse": false,
+              "diff_pp": 18.51851851851852,
+              "macro_pp": 25.14400921658986,
+              "ci95": [
+                4.165441176470588,
+                32.60119047619047
+              ],
+              "macro_ci95": [
+                10.335013440860216,
+                40.34331797235021
+              ],
+              "left_rows": 3028,
+              "matched_left_rows": 92,
+              "left_percent": 41.76954732510288,
+              "left_gap_seconds": 291030.8770185186,
+              "right_percent": 23.25102880658436,
+              "right_gap_seconds": 290989.6022584362
+            },
+            "fine": {
+              "rows": 5508,
+              "users": 87,
+              "matched_rows": 124,
+              "matched_users": 26,
+              "strata": 53,
+              "overlap": 55,
+              "max_user_share": 0.10909090909090909,
+              "sparse": false,
+              "diff_pp": 13.030303030303031,
+              "macro_pp": 25.491452991452995,
+              "ci95": [
+                -4.723214285714286,
+                34.642565359477096
+              ],
+              "macro_ci95": [
+                7.36965811965812,
+                44.08119658119658
+              ],
+              "left_rows": 3028,
+              "matched_left_rows": 60,
+              "left_percent": 34.54545454545455,
+              "left_gap_seconds": 329060.66706060607,
+              "right_percent": 21.515151515151512,
+              "right_gap_seconds": 329399.65830606065
+            },
+            "streak_one": {
+              "rows": 1232,
+              "users": 76,
+              "matched_rows": 41,
+              "matched_users": 12,
+              "strata": 17,
+              "overlap": 19,
+              "max_user_share": 0.21052631578947367,
+              "sparse": true,
+              "diff_pp": 5.2631578947368425,
+              "macro_pp": 6.25,
+              "ci95": [
+                -16.68478260869565,
+                29.41176470588235
+              ],
+              "macro_ci95": [
+                -20.833333333333332,
+                31.25
+              ],
+              "left_rows": 1055,
+              "matched_left_rows": 22,
+              "left_percent": 21.05263157894737,
+              "left_gap_seconds": 223106.9384122807,
+              "right_percent": 15.789473684210526,
+              "right_gap_seconds": 221376.62336842107
+            },
+            "streak_many": {
+              "rows": 4276,
+              "users": 84,
+              "matched_rows": 151,
+              "matched_users": 30,
+              "strata": 61,
+              "overlap": 62,
+              "max_user_share": 0.11290322580645161,
+              "sparse": false,
+              "diff_pp": 22.580645161290324,
+              "macro_pp": 25.07010582010582,
+              "ci95": [
+                7.333080808080807,
+                35.82226578969556
+              ],
+              "macro_ci95": [
+                7.324107142857143,
+                42.6398148148148
+              ],
+              "left_rows": 1973,
+              "matched_left_rows": 70,
+              "left_percent": 48.118279569892465,
+              "left_gap_seconds": 311846.2775591399,
+              "right_percent": 25.537634408602152,
+              "right_gap_seconds": 312322.61191827955
+            }
+          }
+        }
+      }
+    },
+    "2017": {
+      "origins": 71031,
+      "users": 135,
+      "valid_next": 62147,
+      "contrasts": {
+        "one_correct": {
+          "selection": {
+            "eligible": {
+              "rows": 71031,
+              "users": 135,
+              "matched_rows": 7227,
+              "matched_users": 109,
+              "strata": 2223,
+              "overlap": 2544,
+              "max_user_share": 0.0330188679245283,
+              "sparse": false,
+              "diff_pp": -10.724279105764955,
+              "macro_pp": -12.511854331585479,
+              "ci95": [
+                -13.293825922832355,
+                -8.425936431796169
+              ],
+              "macro_ci95": [
+                -16.56280419323806,
+                -8.340653202133492
+              ],
+              "left_rows": 15376,
+              "matched_left_rows": 2848,
+              "left_percent": 82.11674528301889,
+              "right_percent": 92.84102438878384
+            },
+            "hour": {
+              "rows": 71031,
+              "users": 135,
+              "matched_rows": 7227,
+              "matched_users": 109,
+              "strata": 2223,
+              "overlap": 2544,
+              "max_user_share": 0.0330188679245283,
+              "sparse": false,
+              "diff_pp": -16.96059923654263,
+              "macro_pp": -18.243735866050518,
+              "ci95": [
+                -20.343357927260538,
+                -13.713959131848528
+              ],
+              "macro_ci95": [
+                -22.451937053235998,
+                -13.821244770565222
+              ],
+              "left_rows": 15376,
+              "matched_left_rows": 2848,
+              "left_percent": 61.30601415094338,
+              "right_percent": 78.26661338748603
+            },
+            "day": {
+              "rows": 71031,
+              "users": 135,
+              "matched_rows": 7227,
+              "matched_users": 109,
+              "strata": 2223,
+              "overlap": 2544,
+              "max_user_share": 0.0330188679245283,
+              "sparse": false,
+              "diff_pp": 2.8720706049715483,
+              "macro_pp": 2.701121140145021,
+              "ci95": [
+                1.0437497316349573,
+                4.699216109731049
+              ],
+              "macro_ci95": [
+                1.3494354317487882,
+                4.14296516075671
+              ],
+              "left_rows": 15376,
+              "matched_left_rows": 2848,
+              "left_percent": 12.161294549266247,
+              "right_percent": 9.289223944294699
+            }
+          },
+          "hour": {
+            "base": {
+              "rows": 51268,
+              "users": 132,
+              "matched_rows": 6791,
+              "matched_users": 113,
+              "strata": 2350,
+              "overlap": 2585,
+              "max_user_share": 0.04061895551257253,
+              "sparse": false,
+              "diff_pp": 1.037579441834761,
+              "macro_pp": 1.1045311669812024,
+              "ci95": [
+                -0.0788510714156266,
+                2.197314102041655
+              ],
+              "macro_ci95": [
+                -0.24599889119599788,
+                2.478141804293958
+              ],
+              "left_rows": 11669,
+              "matched_left_rows": 2865,
+              "left_percent": 7.654600718430505,
+              "left_gap_seconds": 200.28579467716665,
+              "right_percent": 6.617021276595745,
+              "right_gap_seconds": 199.80574957799894
+            },
+            "paired": {
+              "rows": 51268,
+              "users": 132,
+              "matched_rows": 373,
+              "matched_users": 65,
+              "strata": 173,
+              "overlap": 174,
+              "max_user_share": 0.05172413793103448,
+              "sparse": false,
+              "diff_pp": -0.8620689655172413,
+              "macro_pp": -2.9661172161172162,
+              "ci95": [
+                -7.3622089822243195,
+                5.46448087431694
+              ],
+              "macro_ci95": [
+                -10.706410256410257,
+                4.106456043956041
+              ],
+              "left_rows": 11669,
+              "matched_left_rows": 181,
+              "left_percent": 8.045977011494253,
+              "left_gap_seconds": 195.29475239463605,
+              "right_percent": 8.908045977011493,
+              "right_gap_seconds": 190.65793103448277
+            },
+            "fine": {
+              "rows": 51268,
+              "users": 132,
+              "matched_rows": 100,
+              "matched_users": 33,
+              "strata": 47,
+              "overlap": 47,
+              "max_user_share": 0.0851063829787234,
+              "sparse": true,
+              "diff_pp": -7.446808510638298,
+              "macro_pp": -7.449494949494951,
+              "ci95": [
+                -16.666666666666668,
+                1.1627906976744187
+              ],
+              "macro_ci95": [
+                -17.550505050505052,
+                1.1363636363636365
+              ],
+              "left_rows": 11669,
+              "matched_left_rows": 49,
+              "left_percent": 2.127659574468085,
+              "left_gap_seconds": 199.01377304964538,
+              "right_percent": 9.574468085106384,
+              "right_gap_seconds": 198.5698297872341
+            }
+          },
+          "middle": {
+            "base": {
+              "rows": 4226,
+              "users": 95,
+              "matched_rows": 554,
+              "matched_users": 44,
+              "strata": 182,
+              "overlap": 206,
+              "max_user_share": 0.10194174757281553,
+              "sparse": false,
+              "diff_pp": 0.1639137561467663,
+              "macro_pp": -5.508089943966566,
+              "ci95": [
+                -7.284680493635716,
+                6.69442496401281
+              ],
+              "macro_ci95": [
+                -17.571433549315042,
+                5.620976110830005
+              ],
+              "left_rows": 829,
+              "matched_left_rows": 229,
+              "left_percent": 16.470180305131763,
+              "left_gap_seconds": 51378.17527080443,
+              "right_percent": 16.306266548984993,
+              "right_gap_seconds": 51339.24589636554
+            },
+            "paired": {
+              "rows": 4226,
+              "users": 95,
+              "matched_rows": 41,
+              "matched_users": 13,
+              "strata": 18,
+              "overlap": 18,
+              "max_user_share": 0.2222222222222222,
+              "sparse": true,
+              "diff_pp": 22.22222222222222,
+              "macro_pp": 13.461538461538462,
+              "ci95": [
+                -6.678571428571424,
+                47.06656346749215
+              ],
+              "macro_ci95": [
+                -13.461538461538462,
+                40.38461538461539
+              ],
+              "left_rows": 829,
+              "matched_left_rows": 19,
+              "left_percent": 33.333333333333336,
+              "left_gap_seconds": 47673.74897222222,
+              "right_percent": 11.11111111111111,
+              "right_gap_seconds": 47523.096379629635
+            },
+            "fine": {
+              "rows": 4226,
+              "users": 95,
+              "matched_rows": 27,
+              "matched_users": 9,
+              "strata": 11,
+              "overlap": 12,
+              "max_user_share": 0.3333333333333333,
+              "sparse": true,
+              "diff_pp": 16.666666666666668,
+              "macro_pp": 13.88888888888889,
+              "left_rows": 829,
+              "matched_left_rows": 12,
+              "left_percent": 25.0,
+              "left_gap_seconds": 55222.981250000004,
+              "right_percent": 8.333333333333334,
+              "right_gap_seconds": 54965.706986111116
+            }
+          },
+          "day": {
+            "base": {
+              "rows": 6653,
+              "users": 95,
+              "matched_rows": 922,
+              "matched_users": 57,
+              "strata": 294,
+              "overlap": 330,
+              "max_user_share": 0.1,
+              "sparse": false,
+              "diff_pp": 4.234968734968736,
+              "macro_pp": 8.531541528430035,
+              "ci95": [
+                -1.9093925161334686,
+                10.864610815564482
+              ],
+              "macro_ci95": [
+                1.3420507398738588,
+                15.911835692707179
+              ],
+              "left_rows": 1159,
+              "matched_left_rows": 356,
+              "left_percent": 37.40404040404041,
+              "left_gap_seconds": 358515.4180709092,
+              "right_percent": 33.16907166907167,
+              "right_gap_seconds": 358432.1241390872
+            },
+            "paired": {
+              "rows": 6653,
+              "users": 95,
+              "matched_rows": 45,
+              "matched_users": 18,
+              "strata": 21,
+              "overlap": 21,
+              "max_user_share": 0.09523809523809523,
+              "sparse": true,
+              "diff_pp": -16.666666666666668,
+              "macro_pp": -9.722222222222221,
+              "ci95": [
+                -47.82608695652174,
+                19.444444444444443
+              ],
+              "macro_ci95": [
+                -44.44444444444444,
+                26.38888888888889
+              ],
+              "left_rows": 1159,
+              "matched_left_rows": 22,
+              "left_percent": 40.476190476190474,
+              "left_gap_seconds": 374788.3723809524,
+              "right_percent": 57.142857142857146,
+              "right_gap_seconds": 376040.69095238094
+            },
+            "fine": {
+              "rows": 6653,
+              "users": 95,
+              "matched_rows": 22,
+              "matched_users": 11,
+              "strata": 11,
+              "overlap": 11,
+              "max_user_share": 0.09090909090909091,
+              "sparse": true,
+              "diff_pp": -9.090909090909092,
+              "macro_pp": -9.090909090909092,
+              "ci95": [
+                -54.54545454545455,
+                36.36363636363637
+              ],
+              "macro_ci95": [
+                -54.54545454545455,
+                36.36363636363637
+              ],
+              "left_rows": 1159,
+              "matched_left_rows": 11,
+              "left_percent": 45.45454545454545,
+              "left_gap_seconds": 510781.1934545455,
+              "right_percent": 54.54545454545455,
+              "right_gap_seconds": 512261.84790909087
+            }
+          }
+        },
+        "under_5min": {
+          "selection": {
+            "eligible": {
+              "rows": 71031,
+              "users": 135,
+              "matched_rows": 26793,
+              "matched_users": 122,
+              "strata": 4279,
+              "overlap": 8184,
+              "max_user_share": 0.029936461388074292,
+              "sparse": false,
+              "diff_pp": 14.247397070490234,
+              "macro_pp": 18.504426023111993,
+              "ci95": [
+                12.550892154978017,
+                16.090876702559896
+              ],
+              "macro_ci95": [
+                15.747197309450794,
+                21.52963834039207
+              ],
+              "left_rows": 27374,
+              "matched_left_rows": 12974,
+              "left_percent": 94.32773928369316,
+              "right_percent": 80.08034221320293
+            },
+            "hour": {
+              "rows": 71031,
+              "users": 135,
+              "matched_rows": 26793,
+              "matched_users": 122,
+              "strata": 4279,
+              "overlap": 8184,
+              "max_user_share": 0.029936461388074292,
+              "sparse": false,
+              "diff_pp": 26.062096316909336,
+              "macro_pp": 26.261430574725726,
+              "ci95": [
+                24.174337955923626,
+                27.880990708641274
+              ],
+              "macro_ci95": [
+                23.301088985658605,
+                29.362353296124525
+              ],
+              "left_rows": 27374,
+              "matched_left_rows": 12974,
+              "left_percent": 83.337964627913,
+              "right_percent": 57.27586831100368
+            },
+            "day": {
+              "rows": 71031,
+              "users": 135,
+              "matched_rows": 26793,
+              "matched_users": 122,
+              "strata": 4279,
+              "overlap": 8184,
+              "max_user_share": 0.029936461388074292,
+              "sparse": false,
+              "diff_pp": -7.065259236742545,
+              "macro_pp": -4.574860086614819,
+              "ci95": [
+                -8.176312531659619,
+                -5.856277605096964
+              ],
+              "macro_ci95": [
+                -5.889606039101556,
+                -3.2829366403881015
+              ],
+              "left_rows": 27374,
+              "matched_left_rows": 12974,
+              "left_percent": 6.617792671609842,
+              "right_percent": 13.683051908352388
+            }
+          },
+          "hour": {
+            "base": {
+              "rows": 51268,
+              "users": 132,
+              "matched_rows": 8050,
+              "matched_users": 112,
+              "strata": 2883,
+              "overlap": 3141,
+              "max_user_share": 0.04457179242279529,
+              "sparse": false,
+              "diff_pp": 0.17586149391306993,
+              "macro_pp": -0.4642812856889017,
+              "ci95": [
+                -1.0822342996852656,
+                1.3498154293711435
+              ],
+              "macro_ci95": [
+                -3.1735179816223393,
+                1.8237845816156233
+              ],
+              "left_rows": 23092,
+              "matched_left_rows": 4028,
+              "left_percent": 6.49262442958718,
+              "left_gap_seconds": 177.92683455943686,
+              "right_percent": 6.31676293567411,
+              "right_gap_seconds": 178.62039324297683
+            },
+            "paired": {
+              "rows": 51268,
+              "users": 132,
+              "matched_rows": 2495,
+              "matched_users": 104,
+              "strata": 979,
+              "overlap": 1026,
+              "max_user_share": 0.03508771929824561,
+              "sparse": false,
+              "diff_pp": -0.1998050682261209,
+              "macro_pp": 1.9997300298614817,
+              "ci95": [
+                -2.2362916460569253,
+                1.8535796400489404
+              ],
+              "macro_ci95": [
+                -1.6670070293414863,
+                6.002301274136773
+              ],
+              "left_rows": 23092,
+              "matched_left_rows": 1315,
+              "left_percent": 7.012670565302145,
+              "left_gap_seconds": 186.30579713287844,
+              "right_percent": 7.212475633528265,
+              "right_gap_seconds": 186.21263271604937
+            },
+            "fine": {
+              "rows": 51268,
+              "users": 132,
+              "matched_rows": 1223,
+              "matched_users": 97,
+              "strata": 531,
+              "overlap": 541,
+              "max_user_share": 0.038817005545286505,
+              "sparse": false,
+              "diff_pp": -0.8626001232285891,
+              "macro_pp": -0.805027795747849,
+              "ci95": [
+                -4.291082181499138,
+                2.467156026640675
+              ],
+              "macro_ci95": [
+                -5.583850646691762,
+                3.954016528042651
+              ],
+              "left_rows": 23092,
+              "matched_left_rows": 633,
+              "left_percent": 6.869993838570548,
+              "left_gap_seconds": 185.00806977818857,
+              "right_percent": 7.732593961799137,
+              "right_gap_seconds": 185.40730714725817
+            },
+            "streak_one": {
+              "rows": 11669,
+              "users": 132,
+              "matched_rows": 518,
+              "matched_users": 65,
+              "strata": 195,
+              "overlap": 202,
+              "max_user_share": 0.0594059405940594,
+              "sparse": false,
+              "diff_pp": -3.5066006600660073,
+              "macro_pp": -2.1837606837606836,
+              "ci95": [
+                -8.247010591801487,
+                1.0998923446046955
+              ],
+              "macro_ci95": [
+                -9.380341880341879,
+                4.636858974358973
+              ],
+              "left_rows": 10097,
+              "matched_left_rows": 295,
+              "left_percent": 7.632013201320131,
+              "left_gap_seconds": 254.5675679455445,
+              "right_percent": 11.138613861386139,
+              "right_gap_seconds": 253.8439418316832
+            },
+            "streak_many": {
+              "rows": 39599,
+              "users": 132,
+              "matched_rows": 1977,
+              "matched_users": 101,
+              "strata": 784,
+              "overlap": 824,
+              "max_user_share": 0.03519417475728155,
+              "sparse": false,
+              "diff_pp": 0.61084142394822,
+              "macro_pp": 1.0863225962537109,
+              "ci95": [
+                -1.622898523076864,
+                2.848940906184491
+              ],
+              "macro_ci95": [
+                -2.8963015009985718,
+                4.915788814809006
+              ],
+              "left_rows": 12995,
+              "matched_left_rows": 1020,
+              "left_percent": 6.860841423948219,
+              "left_gap_seconds": 169.5717222491909,
+              "right_percent": 6.25,
+              "right_gap_seconds": 169.633112762945
+            },
+            "within_hour": {
+              "rows": 39104,
+              "users": 132,
+              "matched_rows": 2009,
+              "matched_users": 98,
+              "strata": 784,
+              "overlap": 821,
+              "max_user_share": 0.04141291108404385,
+              "sparse": false,
+              "diff_pp": 0.592773041006902,
+              "macro_pp": 2.268161701033534,
+              "ci95": [
+                -1.6402941197489622,
+                2.7437545661377705
+              ],
+              "macro_ci95": [
+                -1.4164238526636448,
+                6.329770635426118
+              ],
+              "left_rows": 23092,
+              "matched_left_rows": 1076,
+              "left_percent": 6.561104344295574,
+              "left_gap_seconds": 187.97677190418185,
+              "right_percent": 5.9683313032886725,
+              "right_gap_seconds": 187.79339271213968
+            }
+          },
+          "middle": {
+            "base": {
+              "rows": 4226,
+              "users": 95,
+              "matched_rows": 659,
+              "matched_users": 52,
+              "strata": 212,
+              "overlap": 240,
+              "max_user_share": 0.06666666666666667,
+              "sparse": false,
+              "diff_pp": 1.8472222222222219,
+              "macro_pp": 4.822671986133525,
+              "ci95": [
+                -3.7833615288220557,
+                7.4462508579272475
+              ],
+              "macro_ci95": [
+                -4.96532820811667,
+                15.09263928735082
+              ],
+              "left_rows": 1022,
+              "matched_left_rows": 274,
+              "left_percent": 19.138888888888893,
+              "left_gap_seconds": 51593.248670416666,
+              "right_percent": 17.291666666666668,
+              "right_gap_seconds": 51313.28605546627
+            },
+            "paired": {
+              "rows": 4226,
+              "users": 95,
+              "matched_rows": 225,
+              "matched_users": 38,
+              "strata": 83,
+              "overlap": 87,
+              "max_user_share": 0.10344827586206896,
+              "sparse": false,
+              "diff_pp": 13.026819923371649,
+              "macro_pp": 15.635964912280704,
+              "ci95": [
+                1.6662087912087915,
+                25.343824744509657
+              ],
+              "macro_ci95": [
+                1.8634868421052633,
+                29.934758771929822
+              ],
+              "left_rows": 1022,
+              "matched_left_rows": 98,
+              "left_percent": 26.245210727969344,
+              "left_gap_seconds": 52392.50459386974,
+              "right_percent": 13.218390804597702,
+              "right_gap_seconds": 51409.046503694575
+            },
+            "fine": {
+              "rows": 4226,
+              "users": 95,
+              "matched_rows": 174,
+              "matched_users": 33,
+              "strata": 64,
+              "overlap": 69,
+              "max_user_share": 0.13043478260869565,
+              "sparse": false,
+              "diff_pp": 10.144927536231886,
+              "macro_pp": 11.363636363636363,
+              "ci95": [
+                -1.4926770641176133,
+                23.389540566959887
+              ],
+              "macro_ci95": [
+                -3.535353535353534,
+                26.767676767676768
+              ],
+              "left_rows": 1022,
+              "matched_left_rows": 76,
+              "left_percent": 22.463768115942027,
+              "left_gap_seconds": 51370.94122222222,
+              "right_percent": 12.318840579710145,
+              "right_gap_seconds": 51243.617435093176
+            },
+            "streak_one": {
+              "rows": 829,
+              "users": 78,
+              "matched_rows": 71,
+              "matched_users": 15,
+              "strata": 28,
+              "overlap": 29,
+              "max_user_share": 0.27586206896551724,
+              "sparse": true,
+              "diff_pp": 5.172413793103448,
+              "macro_pp": 4.166666666666667,
+              "ci95": [
+                -13.043478260869565,
+                20.0
+              ],
+              "macro_ci95": [
+                -18.333333333333332,
+                25.833333333333332
+              ],
+              "left_rows": 588,
+              "matched_left_rows": 35,
+              "left_percent": 15.517241379310345,
+              "left_gap_seconds": 59152.62197701149,
+              "right_percent": 10.344827586206897,
+              "right_gap_seconds": 58323.38657241379
+            },
+            "streak_many": {
+              "rows": 3397,
+              "users": 93,
+              "matched_rows": 154,
+              "matched_users": 32,
+              "strata": 55,
+              "overlap": 58,
+              "max_user_share": 0.06896551724137931,
+              "sparse": false,
+              "diff_pp": 16.95402298850575,
+              "macro_pp": 21.267361111111114,
+              "ci95": [
+                2.720265525565065,
+                33.333333333333336
+              ],
+              "macro_ci95": [
+                3.1228298611111103,
+                40.625
+              ],
+              "left_rows": 434,
+              "matched_left_rows": 63,
+              "left_percent": 31.609195402298848,
+              "left_gap_seconds": 49012.445902298845,
+              "right_percent": 14.655172413793103,
+              "right_gap_seconds": 47951.87646933497
+            },
+            "within_hour": {
+              "rows": 2680,
+              "users": 93,
+              "matched_rows": 213,
+              "matched_users": 38,
+              "strata": 79,
+              "overlap": 83,
+              "max_user_share": 0.10843373493975904,
+              "sparse": false,
+              "diff_pp": 10.642570281124499,
+              "macro_pp": 12.412280701754385,
+              "ci95": [
+                -0.9816025175502293,
+                23.224250703758894
+              ],
+              "macro_ci95": [
+                -2.865862573099415,
+                27.982821637426895
+              ],
+              "left_rows": 1022,
+              "matched_left_rows": 93,
+              "left_percent": 25.1004016064257,
+              "left_gap_seconds": 52494.75046586345,
+              "right_percent": 14.457831325301205,
+              "right_gap_seconds": 51474.842459695916
+            }
+          },
+          "day": {
+            "base": {
+              "rows": 6653,
+              "users": 95,
+              "matched_rows": 1074,
+              "matched_users": 58,
+              "strata": 335,
+              "overlap": 395,
+              "max_user_share": 0.13924050632911392,
+              "sparse": false,
+              "diff_pp": 12.621659634317863,
+              "macro_pp": 11.435612495963996,
+              "ci95": [
+                7.198213373579526,
+                19.24704173187272
+              ],
+              "macro_ci95": [
+                1.5261983648365025,
+                21.73974798162171
+              ],
+              "left_rows": 1471,
+              "matched_left_rows": 430,
+              "left_percent": 45.12658227848101,
+              "left_gap_seconds": 350581.5643343882,
+              "right_percent": 32.50492264416315,
+              "right_gap_seconds": 350534.38787259295
+            },
+            "paired": {
+              "rows": 6653,
+              "users": 95,
+              "matched_rows": 337,
+              "matched_users": 46,
+              "strata": 119,
+              "overlap": 134,
+              "max_user_share": 0.1044776119402985,
+              "sparse": false,
+              "diff_pp": 15.497512437810943,
+              "macro_pp": 2.851104209799862,
+              "ci95": [
+                5.728948252688172,
+                25.514860139860108
+              ],
+              "macro_ci95": [
+                -11.176846100759143,
+                16.61335403726708
+              ],
+              "left_rows": 1471,
+              "matched_left_rows": 149,
+              "left_percent": 54.47761194029851,
+              "left_gap_seconds": 395435.92128482595,
+              "right_percent": 38.98009950248756,
+              "right_gap_seconds": 396753.3759476368
+            },
+            "fine": {
+              "rows": 6653,
+              "users": 95,
+              "matched_rows": 296,
+              "matched_users": 44,
+              "strata": 111,
+              "overlap": 121,
+              "max_user_share": 0.09917355371900827,
+              "sparse": false,
+              "diff_pp": 16.469893742621014,
+              "macro_pp": 4.645562770562771,
+              "ci95": [
+                5.143733153638815,
+                27.560314430393152
+              ],
+              "macro_ci95": [
+                -10.095035173160172,
+                18.58062770562769
+              ],
+              "left_rows": 1471,
+              "matched_left_rows": 133,
+              "left_percent": 51.790633608815426,
+              "left_gap_seconds": 375448.9549986226,
+              "right_percent": 35.3207398661944,
+              "right_gap_seconds": 375858.0951211137
+            },
+            "streak_one": {
+              "rows": 1159,
+              "users": 82,
+              "matched_rows": 75,
+              "matched_users": 19,
+              "strata": 28,
+              "overlap": 32,
+              "max_user_share": 0.125,
+              "sparse": true,
+              "diff_pp": 7.812499999999999,
+              "macro_pp": 10.087719298245613,
+              "ci95": [
+                -11.111111111111112,
+                26.56510416666663
+              ],
+              "macro_ci95": [
+                -10.964912280701757,
+                31.14035087719298
+              ],
+              "left_rows": 828,
+              "matched_left_rows": 38,
+              "left_percent": 36.979166666666664,
+              "left_gap_seconds": 348467.19508333335,
+              "right_percent": 29.166666666666668,
+              "right_gap_seconds": 349426.3865885417
+            },
+            "streak_many": {
+              "rows": 5494,
+              "users": 94,
+              "matched_rows": 262,
+              "matched_users": 38,
+              "strata": 91,
+              "overlap": 102,
+              "max_user_share": 0.09803921568627451,
+              "sparse": false,
+              "diff_pp": 17.908496732026144,
+              "macro_pp": 8.07748538011696,
+              "ci95": [
+                6.567291104110411,
+                28.731244384546255
+              ],
+              "macro_ci95": [
+                -9.020650584795321,
+                24.042945906432738
+              ],
+              "left_rows": 643,
+              "matched_left_rows": 111,
+              "left_percent": 59.967320261437905,
+              "left_gap_seconds": 410171.20793627435,
+              "right_percent": 42.05882352941177,
+              "right_gap_seconds": 411601.0588838235
+            },
+            "within_hour": {
+              "rows": 3877,
+              "users": 95,
+              "matched_rows": 261,
+              "matched_users": 39,
+              "strata": 90,
+              "overlap": 102,
+              "max_user_share": 0.0784313725490196,
+              "sparse": false,
+              "diff_pp": 15.130718954248366,
+              "macro_pp": 7.453703703703702,
+              "ci95": [
+                3.9731666666666663,
+                25.653594771241828
+              ],
+              "macro_ci95": [
+                -6.991542022792023,
+                21.054398148148145
+              ],
+              "left_rows": 1471,
+              "matched_left_rows": 119,
+              "left_percent": 55.71895424836601,
+              "left_gap_seconds": 405557.938496732,
+              "right_percent": 40.588235294117645,
+              "right_gap_seconds": 407134.0471673203
+            }
+          }
+        },
+        "under_hour": {
+          "selection": {
+            "eligible": {
+              "rows": 71031,
+              "users": 135,
+              "matched_rows": 24411,
+              "matched_users": 104,
+              "strata": 4216,
+              "overlap": 6917,
+              "max_user_share": 0.04322683244181003,
+              "sparse": false,
+              "diff_pp": 17.95140454413995,
+              "macro_pp": 20.940590274986903,
+              "ci95": [
+                15.26367828972563,
+                20.904574006444587
+              ],
+              "macro_ci95": [
+                17.39003414655869,
+                24.61447528745652
+              ],
+              "left_rows": 50474,
+              "matched_left_rows": 15479,
+              "left_percent": 93.6450104038098,
+              "right_percent": 75.69360585966984
+            },
+            "hour": {
+              "rows": 71031,
+              "users": 135,
+              "matched_rows": 24411,
+              "matched_users": 104,
+              "strata": 4216,
+              "overlap": 6917,
+              "max_user_share": 0.04322683244181003,
+              "sparse": false,
+              "diff_pp": 18.826123741267185,
+              "macro_pp": 18.25254748373569,
+              "ci95": [
+                15.930189878824256,
+                21.78632734388364
+              ],
+              "macro_ci95": [
+                14.587689929319195,
+                21.989104095008184
+              ],
+              "left_rows": 50474,
+              "matched_left_rows": 15479,
+              "left_percent": 71.15369987746742,
+              "right_percent": 52.32757613620023
+            },
+            "day": {
+              "rows": 71031,
+              "users": 135,
+              "matched_rows": 24411,
+              "matched_users": 104,
+              "strata": 4216,
+              "overlap": 6917,
+              "max_user_share": 0.04322683244181003,
+              "sparse": false,
+              "diff_pp": -2.8324932734478945,
+              "macro_pp": -0.40788121739036615,
+              "ci95": [
+                -5.410173845958965,
+                0.04053141742560149
+              ],
+              "macro_ci95": [
+                -2.256196993585854,
+                1.415471321260844
+              ],
+              "left_rows": 50474,
+              "matched_left_rows": 15479,
+              "left_percent": 12.620507345225109,
+              "right_percent": 15.453000618673
+            }
+          },
+          "hour": {
+            "base": {
+              "rows": 51268,
+              "users": 132,
+              "matched_rows": 5199,
+              "matched_users": 93,
+              "strata": 1922,
+              "overlap": 2073,
+              "max_user_share": 0.07863000482392668,
+              "sparse": false,
+              "diff_pp": 0.28782762502009956,
+              "macro_pp": -0.0495010844786289,
+              "ci95": [
+                -1.0983151087421463,
+                1.5577005609158738
+              ],
+              "macro_ci95": [
+                -4.168956667694861,
+                3.9369206785207056
+              ],
+              "left_rows": 39104,
+              "matched_left_rows": 2718,
+              "left_percent": 6.9376105483196655,
+              "left_gap_seconds": 227.4500936777847,
+              "right_percent": 6.649782923299566,
+              "right_gap_seconds": 227.92813940344107
+            },
+            "paired": {
+              "rows": 51268,
+              "users": 132,
+              "matched_rows": 1273,
+              "matched_users": 74,
+              "strata": 545,
+              "overlap": 557,
+              "max_user_share": 0.06822262118491922,
+              "sparse": false,
+              "diff_pp": -1.047277079593058,
+              "macro_pp": -2.5697410701701324,
+              "ci95": [
+                -3.7690214967442692,
+                1.4798021971392208
+              ],
+              "macro_ci95": [
+                -8.03320766190832,
+                2.1230634890174356
+              ],
+              "left_rows": 39104,
+              "matched_left_rows": 666,
+              "left_percent": 6.253740275284261,
+              "left_gap_seconds": 230.73240133153803,
+              "right_percent": 7.301017354877319,
+              "right_gap_seconds": 230.3338391681628
+            },
+            "fine": {
+              "rows": 51268,
+              "users": 132,
+              "matched_rows": 626,
+              "matched_users": 62,
+              "strata": 288,
+              "overlap": 290,
+              "max_user_share": 0.07241379310344828,
+              "sparse": false,
+              "diff_pp": -1.0344827586206897,
+              "macro_pp": -3.459790657371302,
+              "ci95": [
+                -4.7885750843483725,
+                2.2294417193384892
+              ],
+              "macro_ci95": [
+                -10.441285473039505,
+                2.4316276241679455
+              ],
+              "left_rows": 39104,
+              "matched_left_rows": 320,
+              "left_percent": 6.379310344827586,
+              "left_gap_seconds": 222.89349770114947,
+              "right_percent": 7.413793103448276,
+              "right_gap_seconds": 223.02921264367816
+            },
+            "streak_one": {
+              "rows": 11669,
+              "users": 132,
+              "matched_rows": 228,
+              "matched_users": 39,
+              "strata": 88,
+              "overlap": 91,
+              "max_user_share": 0.08791208791208792,
+              "sparse": false,
+              "diff_pp": -3.2051282051282053,
+              "macro_pp": -1.8487993487993497,
+              "ci95": [
+                -12.130208333333332,
+                5.782957122242827
+              ],
+              "macro_ci95": [
+                -13.323158323158323,
+                9.201338013838011
+              ],
+              "left_rows": 11036,
+              "matched_left_rows": 130,
+              "left_percent": 11.63003663003663,
+              "left_gap_seconds": 237.37668452380956,
+              "right_percent": 14.835164835164836,
+              "right_gap_seconds": 233.8403489010989
+            },
+            "streak_many": {
+              "rows": 39599,
+              "users": 132,
+              "matched_rows": 1045,
+              "matched_users": 72,
+              "strata": 457,
+              "overlap": 466,
+              "max_user_share": 0.06437768240343347,
+              "sparse": false,
+              "diff_pp": -0.6258941344778254,
+              "macro_pp": -2.5330551522716984,
+              "ci95": [
+                -3.203984298222723,
+                1.8469831102727268
+              ],
+              "macro_ci95": [
+                -7.062661933034095,
+                1.4213641329788762
+              ],
+              "left_rows": 28068,
+              "matched_left_rows": 536,
+              "left_percent": 5.203862660944206,
+              "left_gap_seconds": 229.4349125536481,
+              "right_percent": 5.829756795422031,
+              "right_gap_seconds": 229.64909155937048
+            }
+          },
+          "middle": {
+            "base": {
+              "rows": 4226,
+              "users": 95,
+              "matched_rows": 571,
+              "matched_users": 35,
+              "strata": 188,
+              "overlap": 215,
+              "max_user_share": 0.11162790697674418,
+              "sparse": false,
+              "diff_pp": 5.0775193798449605,
+              "macro_pp": 5.981379731379732,
+              "ci95": [
+                -0.36243854944774295,
+                11.056182157130468
+              ],
+              "macro_ci95": [
+                -0.8601190476190481,
+                13.436309523809523
+              ],
+              "left_rows": 2680,
+              "matched_left_rows": 279,
+              "left_percent": 16.472868217054263,
+              "left_gap_seconds": 54561.74806201552,
+              "right_percent": 11.395348837209303,
+              "right_gap_seconds": 54844.29787797746
+            },
+            "paired": {
+              "rows": 4226,
+              "users": 95,
+              "matched_rows": 128,
+              "matched_users": 24,
+              "strata": 52,
+              "overlap": 53,
+              "max_user_share": 0.09433962264150944,
+              "sparse": false,
+              "diff_pp": 24.528301886792452,
+              "macro_pp": 20.27777777777778,
+              "ci95": [
+                10.740740740740742,
+                37.931340180973336
+              ],
+              "macro_ci95": [
+                3.125,
+                37.291666666666664
+              ],
+              "left_rows": 2680,
+              "matched_left_rows": 63,
+              "left_percent": 31.761006289308177,
+              "left_gap_seconds": 60980.96083333334,
+              "right_percent": 7.232704402515723,
+              "right_gap_seconds": 60880.09136163521
+            },
+            "fine": {
+              "rows": 4226,
+              "users": 95,
+              "matched_rows": 93,
+              "matched_users": 20,
+              "strata": 37,
+              "overlap": 38,
+              "max_user_share": 0.13157894736842105,
+              "sparse": true,
+              "diff_pp": 22.36842105263158,
+              "macro_pp": 24.333333333333336,
+              "ci95": [
+                8.85340073529412,
+                36.036297925832805
+              ],
+              "macro_ci95": [
+                3.8291666666666693,
+                45.00000000000001
+              ],
+              "left_rows": 2680,
+              "matched_left_rows": 43,
+              "left_percent": 29.82456140350877,
+              "left_gap_seconds": 61915.14997368421,
+              "right_percent": 7.456140350877193,
+              "right_gap_seconds": 61771.054039473696
+            },
+            "streak_one": {
+              "rows": 829,
+              "users": 78,
+              "matched_rows": 9,
+              "matched_users": 4,
+              "strata": 4,
+              "overlap": 4,
+              "max_user_share": 0.25,
+              "sparse": true,
+              "diff_pp": 75.0,
+              "macro_pp": 75.0,
+              "left_rows": 764,
+              "matched_left_rows": 5,
+              "left_percent": 75.0,
+              "left_gap_seconds": 46376.62625,
+              "right_percent": 0.0,
+              "right_gap_seconds": 45649.949
+            },
+            "streak_many": {
+              "rows": 3397,
+              "users": 93,
+              "matched_rows": 119,
+              "matched_users": 24,
+              "strata": 48,
+              "overlap": 49,
+              "max_user_share": 0.10204081632653061,
+              "sparse": true,
+              "diff_pp": 20.408163265306122,
+              "macro_pp": 15.879629629629632,
+              "ci95": [
+                5.555555555555556,
+                35.18518518518518
+              ],
+              "macro_ci95": [
+                -0.5804398148148141,
+                33.032407407407405
+              ],
+              "left_rows": 1916,
+              "matched_left_rows": 58,
+              "left_percent": 28.2312925170068,
+              "left_gap_seconds": 62173.15141156463,
+              "right_percent": 7.82312925170068,
+              "right_gap_seconds": 62123.36828911565
+            }
+          },
+          "day": {
+            "base": {
+              "rows": 6653,
+              "users": 95,
+              "matched_rows": 1185,
+              "matched_users": 52,
+              "strata": 382,
+              "overlap": 453,
+              "max_user_share": 0.17880794701986755,
+              "sparse": false,
+              "diff_pp": 13.898369842078452,
+              "macro_pp": 11.524942030006542,
+              "ci95": [
+                8.203408454647258,
+                20.667852112676048
+              ],
+              "macro_ci95": [
+                2.9743238007293833,
+                20.219257029482876
+              ],
+              "left_rows": 3877,
+              "matched_left_rows": 593,
+              "left_percent": 31.466434595573666,
+              "left_gap_seconds": 307776.601035589,
+              "right_percent": 17.568064753495218,
+              "right_gap_seconds": 305933.5627659677
+            },
+            "paired": {
+              "rows": 6653,
+              "users": 95,
+              "matched_rows": 319,
+              "matched_users": 41,
+              "strata": 123,
+              "overlap": 130,
+              "max_user_share": 0.2076923076923077,
+              "sparse": false,
+              "diff_pp": 17.07051282051282,
+              "macro_pp": 14.21973803071364,
+              "ci95": [
+                9.096495416348358,
+                25.558456931702338
+              ],
+              "macro_ci95": [
+                -3.0752314814814805,
+                29.73246951219512
+              ],
+              "left_rows": 3877,
+              "matched_left_rows": 161,
+              "left_percent": 36.71153846153846,
+              "left_gap_seconds": 300437.0439317949,
+              "right_percent": 19.64102564102564,
+              "right_gap_seconds": 298542.4853182051
+            },
+            "fine": {
+              "rows": 6653,
+              "users": 95,
+              "matched_rows": 228,
+              "matched_users": 33,
+              "strata": 91,
+              "overlap": 95,
+              "max_user_share": 0.14736842105263157,
+              "sparse": false,
+              "diff_pp": 14.105263157894736,
+              "macro_pp": 8.282828282828284,
+              "ci95": [
+                4.190120415982484,
+                23.372019537480057
+              ],
+              "macro_ci95": [
+                -11.498617123617123,
+                27.15758778258778
+              ],
+              "left_rows": 3877,
+              "matched_left_rows": 114,
+              "left_percent": 35.71929824561404,
+              "left_gap_seconds": 302229.9830733334,
+              "right_percent": 21.614035087719294,
+              "right_gap_seconds": 303781.1050529825
+            },
+            "streak_one": {
+              "rows": 1159,
+              "users": 82,
+              "matched_rows": 30,
+              "matched_users": 9,
+              "strata": 13,
+              "overlap": 13,
+              "max_user_share": 0.23076923076923078,
+              "sparse": true,
+              "diff_pp": 5.128205128205128,
+              "macro_pp": 3.0864197530864192,
+              "left_rows": 1072,
+              "matched_left_rows": 17,
+              "left_percent": 35.8974358974359,
+              "left_gap_seconds": 486780.1476923076,
+              "right_percent": 30.76923076923077,
+              "right_gap_seconds": 479931.8496153846
+            },
+            "streak_many": {
+              "rows": 5494,
+              "users": 94,
+              "matched_rows": 289,
+              "matched_users": 38,
+              "strata": 110,
+              "overlap": 117,
+              "max_user_share": 0.2222222222222222,
+              "sparse": false,
+              "diff_pp": 18.397435897435898,
+              "macro_pp": 15.882615191825717,
+              "ci95": [
+                10.184670781893002,
+                27.083541666666665
+              ],
+              "macro_ci95": [
+                -0.12964201368806566,
+                30.942896102435558
+              ],
+              "left_rows": 2805,
+              "matched_left_rows": 144,
+              "left_percent": 36.801994301994306,
+              "left_gap_seconds": 279732.2546250712,
+              "right_percent": 18.4045584045584,
+              "right_gap_seconds": 278388.1115074074
+            }
+          }
+        }
+      }
+    }
+  }
+}
