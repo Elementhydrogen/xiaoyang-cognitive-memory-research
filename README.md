@@ -2,6 +2,8 @@
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Phase Papers & Reproducibility Package
 
+**After an error** · [Elapsed time and consecutive correct answers](ERROR_RECOVERY.md)
+
 **Practice history** · [Do past errors still matter after a correct response?](HISTORY_SIGNAL.md)
 
 **New results** · [Early warning for delayed errors](EARLY_WARNING.md) · [Combined forecasting and measurements](CHANGELOG.md)

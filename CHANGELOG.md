@@ -1,5 +1,14 @@
 # 更新日志 · Changelog
 
+## 2026-12-22 · 末错距今多久和错后连对次数
+
+- [课程日志分层比较](ERROR_RECOVERY.md)限定此前错过且当前答对。连对次数等条件相同时，距上次错误不足五分钟组的跨天再测错误率比至少五分钟组高 13.23 和 15.50 个百分点。两年分别只保留 301 和 337 条，按学生等权时区间均包含零。
+- 匹配距末错时间后，跨天记录不足以判断只连对一次和至少两次的差别。不能据此规定等待时长或连对达标线。新增 6 项测试，只公开聚合结果。另存[后续跨年预测检查方案](ERROR_RECOVERY_PLAN.md)。
+
+### English
+
+[Time since the last error and correct runs](ERROR_RECOVERY.md) were compared within learners. Sparse overlap and sensitivity to learner weighting limit the delayed estimates. The analysis does not establish a waiting rule or required streak.
+
 ## 2026-12-22 · 答对以后，更早的错误仍能提示风险吗？
 
 - [课程日志分层比较](HISTORY_SIGNAL.md)在本次答对后，按同一人、相同作答次数、题型和等待间隔分层。2018 年可比跨天再测共 6,510 条，早前有过错误的题下次错误率高 13.89 个百分点，2017 年高 13.91 个百分点。当前答错的跨天比较不确定。
