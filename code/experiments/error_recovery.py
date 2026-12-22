@@ -24,7 +24,7 @@ def origins(data):
     """The first actual attempt may be a miss. Recover it before filtering origins."""
     a = prepare(data)
     a = a.loc[(a.correct == 1) & a.prior, ["User", "attempt",
-        "choices", "next_choices", "eligible", "hour", "middle", "day", "gap", "next_error"]].copy()
+        "choices", "reactionTime", "next_choices", "eligible", "hour", "middle", "day", "gap", "next_error"]].copy()
     x = data[["User", "factId", "presentationStartTime", "correct"]].sort_values(
         ["User", "presentationStartTime"], kind="stable").reset_index(drop=True)
     g = x.groupby(["User", "factId"], observed=True, sort=False)
@@ -34,6 +34,7 @@ def origins(data):
     x["when"] = x.presentationStartTime.where(x.miss)
     if not np.array_equal(a.attempt.to_numpy(), n.loc[a.index].to_numpy()):
         raise ValueError("Original and filtered histories differ")
+    a["past_gap"] = g.presentationStartTime.diff().loc[a.index]/1000
     a["errors"] = g.miss.cumsum().loc[a.index]
     a["streak"] = a.attempt - g.position.ffill().loc[a.index]
     a["age"] = (x.presentationStartTime.loc[a.index]-g.when.ffill().loc[a.index])/1000

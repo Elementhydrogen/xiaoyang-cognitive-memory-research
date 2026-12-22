@@ -3,6 +3,7 @@ import unittest
 
 import pandas as pd
 
+from error_forecast import design
 from error_recovery import add_bin, origins, summarize
 
 
@@ -60,6 +61,26 @@ class RecoveryTests(unittest.TestCase):
         a = origins(x)
         self.assertEqual(a.attempt.tolist(), [2])
         self.assertFalse(a.eligible.iloc[0])
+
+    def test_design_uses_only_history_at_the_origin(self):
+        f = history("a", [0,10,20,40,90], [1,0,1,1,0])
+        before = design(origins(f))["both"]
+        f.loc[4, ["presentationStartTime", "correct", "reactionTime", "Number.Of.Alternatives"]] = [
+            103400000, 1, 42000, 5]
+        after = design(origins(f))["both"]
+        pd.testing.assert_frame_equal(before, after)
+        pd.testing.assert_frame_equal(before, design(origins(f.iloc[:-1]))["both"])
+
+    def test_independent_feature_blocks(self):
+        a = origins(history("a", [0,10,20,40,90], [1,0,1,1,0]))
+        matrices = design(a)
+        self.assertEqual(a.past_gap.tolist(), [10,20])
+        self.assertEqual(a.age.tolist(), [10,30])
+        base = set(matrices["base"])
+        self.assertEqual(set(matrices["both"]) - base, {"log_age", "log_streak"})
+        self.assertEqual(set(matrices["run"]) - base, {"log_streak"})
+        self.assertEqual(set(matrices["age"]) - base, {"log_age"})
+        self.assertFalse(base & {"age", "streak", "gap", "next_choices", "next_error"})
 
     def test_exact_bin_boundaries(self):
         edges = pd.Series([299.9,300,3599.9,3600,86399.9,86400])
