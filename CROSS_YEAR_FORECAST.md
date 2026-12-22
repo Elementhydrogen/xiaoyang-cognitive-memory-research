@@ -53,3 +53,11 @@ SLIMSTAMPEN_DATA_DIR=/path/to/files bash reproduce_all.sh --forecast
 ```
 
 [脚本](code/experiments/cross_year_forecast.py) · [防止答案泄漏的测试](code/experiments/test_cross_year_forecast.py) · [主结果](data/cross_year_forecast.json) · [严格筛选](data/cross_year_strict.json) · [连续权重](data/forecast_boundary.json)。文件保留各组参数、抽样设定、校准平均偏差、Brier 分数和子集对照，不含个人作答。
+
+### 合并运行与结果核对
+
+`--forecast` 依次读取两个年度。每年先构造按首次展示过滤的历史，再单独构造忽略前两次结果的历史。仅在同一套历史、特征不含分界交互项时，主模型与连续权重模型复用拟合及预测。训练、测试数据各自生成，标准化参数仅从训练年取得。单组命令及 L-BFGS-B 求解器保留。
+
+在 Python 3.10、指定依赖和单线程数值库下，对 f7263aa 与 51fc002 各运行一次完整命令，包含单测和文件读写。用 `/usr/bin/time -f '%e %M'` 记录墙钟秒数和峰值常驻内存 KiB，用 `cmp` 比对三份 JSON。详见[更新日志](CHANGELOG.md)。不同环境可能有浮点差异。不需要下载额外学习记录或加开训练进程。
+
+[两次作答后的独立预警分析](EARLY_WARNING.md)单独运行，使用同一批课程数据，不能视为新的人群验证。

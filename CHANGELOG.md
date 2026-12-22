@@ -1,5 +1,15 @@
 # 更新日志 · Changelog
 
+## 2026-12-22 · 跨天预警与跨年复算提速
+
+- [两次作答后的预警](EARLY_WARNING.md)覆盖 2018 年跨天样本中 132/424 次错误。预警组错误率更高，相同错误次数下反应时门槛的额外价值仍不确定。日志不能估计更换练习的因果收益。
+- [跨年预测](CROSS_YEAR_FORECAST.md)的 `--forecast` 只读两份课程文件各一次，三组比较共拟合 16 次，原为 21 次。保留原优化器、阈值及独立运行入口，新增合并与独立计算一致性测试。
+- 相同本地数据和单线程设置下各计一次，完整命令从 100.80 秒降至 76.83 秒，峰值常驻内存从 713,048 降至 529,312 KiB。三份 JSON 与合并前逐字节相同。耗时受机器负载影响。
+
+### English
+
+[Early warning](EARLY_WARNING.md) captured 132 of 424 observed errors after gaps of at least a day. The combined forecasting command now reads each cohort once and shares five identical fits. All three reports matched the archived bytes on the tested environment.
+
 ## 2026-12-22 · 跨年作答预测
 
 - 新增[跨年预测实验](CROSS_YEAR_FORECAST.md)。用 2017 年课程记录拟合，在 2018 年的 111,866 次作答上检验。加入上次对错和用时，平均对数损失从 0.32430 降至 0.32132。每名学生等权时，改善仍不确定。

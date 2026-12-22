@@ -2,6 +2,8 @@
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Phase Papers & Reproducibility Package
 
+**New results** · [Early warning for delayed errors](EARLY_WARNING.md) · [Combined forecasting and measurements](CHANGELOG.md)
+
 > The Xiaoyang AI Research Group used GPT-6.3 Astra in Codex on local Linux for this revision. The Antigravity attribution applies to the original edition.
 
 > **100% Pure AI Multi-Agent Research Statement**: All five phase papers (Chinese & English editions), mathematical derivations, simulation code, empirical benchmark scripts, JSON data snapshots, and the offline interactive web application in this repository were produced independently by **Xiaoyang AI Research Group (`小样AI研究组`)** on the **Google Antigravity Multi-Agent Swarm platform (Linux local sandbox, December 2026)**. Human involvement was limited to setting strategic research directions. Author lists strictly use the underlying AI model names of the collaborating agents.
