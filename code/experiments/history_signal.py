@@ -1,6 +1,7 @@
 """Compare next-error rates within learner, attempt count, format and lag strata."""
 import argparse
 import json
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -54,7 +55,8 @@ def prepare(data):
 
 def bins(gaps, ratio=1.25, width=86400):
     edges = [1.]
-    while edges[-1] <= gaps.max():
+    maximum = gaps.max()
+    while edges[-1] <= maximum:
         edges.append(min(edges[-1]*ratio, edges[-1]+width))
     return np.searchsorted(np.unique(edges+[3600., 86400.]), gaps, side="right")
 
@@ -125,4 +127,8 @@ if __name__ == "__main__":
         result = analyze(read(args.rda_dir/(year+".rda"), year))
         out["cohorts"][year] = result
         print(year, result["correct"]["day"]["standard"], flush=True)
-    (ROOT/"data/history_signal.json").write_text(json.dumps(out, indent=2, allow_nan=False)+"\n")
+    target = ROOT/"data/history_signal.json"
+    payload = json.dumps(out, indent=2, allow_nan=False)+"\n"
+    with tempfile.NamedTemporaryFile("w", dir=target.parent, delete=False) as f:
+        f.write(payload)
+    Path(f.name).replace(target)
