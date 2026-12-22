@@ -4,6 +4,18 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PYTHONDONTWRITEBYTECODE=1
 
 MODE="${1:---fast}"
+if [[ "$MODE" == "--forecast" ]]; then
+  : "${SLIMSTAMPEN_DATA_DIR:?Set SLIMSTAMPEN_DATA_DIR to the directory containing 2017.rda and 2018.rda}"
+  export OPENBLAS_NUM_THREADS=1
+  python3 -B "$ROOT/code/experiments/test_cross_year_forecast.py"
+  for variant in base strict smooth; do
+    args=()
+    if [[ "$variant" != base ]]; then args=("--$variant"); fi
+    python3 -B "$ROOT/code/experiments/cross_year_forecast.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR" "${args[@]}"
+  done
+  exit 0
+fi
+
 echo "=== 小样AI研究组 · 一键可复现验证 ($MODE) ==="
 
 echo "[1/4] 运行非循环神经认知仿真器单元测试 (neuro_sim)..."

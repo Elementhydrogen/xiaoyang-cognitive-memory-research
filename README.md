@@ -1,4 +1,4 @@
-**English** | [中文](README.zh-CN.md)
+**English** | [中文](README.zh-CN.md) | [Changelog](CHANGELOG.md)
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Phase Papers & Reproducibility Package
 
@@ -52,7 +52,7 @@ bash reproduce_all.sh --full
 
 ## Reanalysis and limitations
 
-**Does last-minute targeting transfer across tasks?** Prioritizing the least practiced items increased mean day-60 recall by 0.692 points for standard knowledge and 1.050 for arbitrary facts. Neither set of 32 seeds showed the short-term gain followed by a long-term loss seen in the historical L2 model. With 80 flashcards per day the gain in arbitrary facts fell to 0.031 points. These simulations use different tasks. [Paired study and reproduction](REVERSAL_TRANSFER.md)
+**Does last-minute targeting transfer across tasks?** Prioritizing the least practiced items increased mean day-60 recall by 0.692 points for standard knowledge and 1.050 for arbitrary facts. Short-term gains followed by long-term losses occurred in 0/64 main comparisons but 8/64 with a four-day spacing threshold (5 standard and 3 arbitrary). With 80 flashcards per day the gain in arbitrary facts fell to 0.031 points. These simulations use different tasks. [Paired study and reproduction](REVERSAL_TRANSFER.md)
 
 Sprint-3 used a nominal daily budget of 720 seconds. Total study exceeded six hours in 72 of 600 runs. Across two environments and three policies, 902 of 2,700 days exceeded the target. With 5 or 25 seconds reserved, none of 5,400 days exceeded it. The D90 advantage for flat facts persisted. In the standard environment v2 and v3 exchanged ranks as the budget changed. [Daily budget reanalysis](DAILY_BUDGET_AUDIT.md)
 
@@ -64,3 +64,9 @@ Sprint-3 used a nominal daily budget of 720 seconds. Total study exceeded six ho
    - `OSF:2nph5` Emotional Forgetting: `Lure/Emo` adds `AUC +0.0473`; concurrent `RT` degrades calibration under 24h shift.
    - Small-N/non-timestamped sets: `OSF:wghbc` (`N_train=189`), `v4.1` trails `Prior-Recall-Only-EB` (`LL +0.0026`, `AUC -0.0075`); `DV:XPYPMF` and `OSF:k9q8r` trail simpler baselines on `ECE`.
 4. **High-Dimensional Theory & Paper 5 Residual Boundaries**: Passive IPW Soft-Impute (Route A) **fails** across `5%/10%/20%` (`0.0264 / 0.1057 / 0.3961`); Route B pure co-observation repair (`Delta_D == 1`) reaches `0.9265 / 0.8715` on synthetic and **`0.8192 / 0.7898`** on real MaiMemo `1,200`-word `d=768` embeddings at `15%` total obs (passive `20%` drops to `0.6325`). In Paper 5, `C3-Hybrid-Partial` yields `FPR=0.0550` (`> 0.01`) on 16 flat noise items, and `C2` (`rho_tet=0.35, K_max=3`) hits `0.320% / 0.352%` escaped hallucination with `-49.09%` distortion reduction (`0.91 pp` shy of `-50%`).
+
+## Cross-cohort forecasts
+
+Trained on 2017 and tested on 111,866 responses in 2018, last-answer correctness and response time reduced row-weighted log loss from 0.32430 to 0.32132. The learner-weighted interval crossed zero. [Results](CROSS_YEAR_FORECAST.md). These observations do not identify causal learning gains from errors.
+
+With Python 3.10, install the packages in `requirements-forecast.txt` and follow the [data instructions](CROSS_YEAR_FORECAST.md). Run `SLIMSTAMPEN_DATA_DIR=/path/to/files bash reproduce_all.sh --forecast`.
