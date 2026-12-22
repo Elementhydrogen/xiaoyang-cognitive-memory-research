@@ -1,5 +1,6 @@
 """Frozen next-answer prediction across cohorts. Never export individual data."""
 import argparse
+import gc
 import json
 from hashlib import sha256
 from pathlib import Path
@@ -26,11 +27,12 @@ def read(path, year):
     return pyreadr.read_r(str(path), use_objects=["data"])["data"]
 
 
-def examples(data, skip=1, smooth=False):
-    x = data[["User", "factId", "Fact", "presentationStartTime", "Time",
+def histories(data, skip):
+    x = data[["User", "factId", "Fact", "presentationStartTime",
               "Number.Of.Alternatives", "reactionTime", "correct", "repetition"]].copy()
-    x.columns = ["u", "i", "text", "t", "server", "choices", "rt", "y", "rep"]
-    if x.drop(columns="rt").isna().any().any() or not x.y.isin([0, 1]).all():
+    x.columns = ["u", "i", "text", "t", "choices", "rt", "y", "rep"]
+    if (data.Time.isna().any() or x.drop(columns="rt").isna().any().any()
+            or not x.y.isin([0, 1]).all()):
         raise ValueError("Incomplete input or nonbinary labels")
     x = x.sort_values(["u", "t"], kind="stable").reset_index(drop=True)
     keys = ["u", "i"]
@@ -74,45 +76,65 @@ def examples(data, skip=1, smooth=False):
     speed = pd.DataFrame({"log_rt": np.log(rt.fillna(4000).clip(500, 60000) / 4000),
                           "missing_rt": rt.isna().astype(float)})
     inter = pd.DataFrame({"last_x_gap": (1-previous)*a, "last_x_prev": (1-previous)*b})
-    # Exploratory extension after the first test. Give the baseline the same
-    # contextual slopes to isolate the value of the last response and speed.
-    day = x.gap/(x.gap+86400) if smooth else (x.gap >= 86400).astype(float)
-
-    def crossed(frame):
-        return pd.concat([(frame * z.to_numpy()[:, None]).add_prefix(prefix)
-                          for prefix, z in [("mc_", x.multi), ("day_", day)]],
-                         axis=1)
-
-    core = crossed(base.drop(columns="multiple"))
-    core["day_cut"] = day
-    core["day_mc"] = core.day_cut * x.multi
-    recent = crossed(pd.concat([last, speed, inter], axis=1))
-    recent["rt_x_gap"] = speed.log_rt*a
-    recent["rt_x_error"] = speed.log_rt*last.last_wrong
     meta = x[["u", "y", "gap", "multi"]].copy()
     meta["wrong"] = previous == 0
     meta["within"] = (x.rep > 1) & (g.rep.shift() > 1)
     meta["index"] = x.index
-    blocks = [f.loc[keep].reset_index(drop=True) for f in [base, last, speed, inter, core, recent]]
     info = dict(rows=len(x), first=int((n == 0).sum()), ambiguous_history=int((~valid).sum()),
                 included=int(keep.sum()), users=int(x.loc[keep, "u"].nunique()))
-    return blocks, meta[keep].reset_index(drop=True), info
+    # Build the wide interaction blocks only for eligible rows. Release the
+    # full histories before allocating them, especially in the combined run.
+    return ([f.loc[keep].reset_index(drop=True) for f in (base, last, speed, inter)],
+            meta[keep].reset_index(drop=True), info)
+
+
+def context_blocks(features, meta, smooth):
+    base, last, speed, inter = features
+    day = meta.gap/(meta.gap+86400) if smooth else (meta.gap >= 86400).astype(float)
+
+    def crossed(frame):
+        return pd.concat([(frame * z.to_numpy()[:, None]).add_prefix(prefix)
+                          for prefix, z in [("mc_", meta.multi), ("day_", day)]],
+                         axis=1)
+
+    core = crossed(base.drop(columns="multiple"))
+    core["day_cut"] = day
+    core["day_mc"] = core.day_cut * meta.multi
+    recent = crossed(pd.concat([last, speed, inter], axis=1))
+    recent["rt_x_gap"] = speed.log_rt*base.gap
+    recent["rt_x_error"] = speed.log_rt*last.last_wrong
+    return [*features, core, recent]
+
+
+def examples(data, skip=1, smooth=False):
+    features, meta, info = histories(data, skip)
+    return context_blocks(features, meta, smooth), meta, info
 
 
 def matrix(blocks, model):
-    return pd.concat([blocks[j] for j in MODELS[model]], axis=1)
+    return pd.DataFrame({c: blocks[j][c] for j in MODELS[model] for c in blocks[j]}, copy=False)
 
 
 def train(frame, y):
-    x = frame.to_numpy(float)
-    center = x.mean(axis=0)
-    scale = x.std(axis=0)
-    scale[scale < 1e-10] = 1.
-    z = np.column_stack((np.ones(len(x)), (x-center)/scale))
+    # The model matrices have contiguous columns. Standardize into the
+    # final Fortran-order design, avoiding a second full-size temporary.
+    z = np.empty((len(frame), len(frame.columns)+1), order="F")
+    z[:, 0] = 1.
+    center, scale = [], []
+    for j, col in enumerate(frame, 1):
+        x = frame[col].to_numpy(float)
+        mean, sd = x.mean(), x.std()
+        if sd < 1e-10:
+            sd = 1.
+        center.append(float(mean))
+        scale.append(float(sd))
+        np.subtract(x, mean, out=z[:, j])
+        z[:, j] /= sd
+    sign = 1.-2.*y
 
     def objective(w):
         logit = z @ w
-        value = np.logaddexp(0., (1.-2.*y)*logit).sum() + .5*(w[1:] @ w[1:])
+        value = np.logaddexp(0., sign*logit).sum() + .5*(w[1:] @ w[1:])
         grad = z.T @ (expit(logit)-y)
         grad[1:] += w[1:]
         return value, grad
@@ -121,14 +143,17 @@ def train(frame, y):
                    jac=True, options={"ftol": 1e-13, "maxiter": 4000})
     if not fit.success or not np.isfinite(fit.fun):
         raise RuntimeError(fit.message)
-    return dict(columns=list(frame), mean=center.tolist(), scale=scale.tolist(),
+    return dict(columns=list(frame), mean=center, scale=scale,
                 weights=fit.x.tolist(), iterations=int(fit.nit))
 
 
 def forecast(fit, frame):
     if list(frame) != fit["columns"]:
         raise ValueError("Column mismatch")
-    x = (frame.to_numpy(float)-fit["mean"])/fit["scale"]
+    x = np.empty(frame.shape, order="F")
+    for j, col in enumerate(frame):
+        np.subtract(frame[col].to_numpy(float), fit["mean"][j], out=x[:, j])
+        x[:, j] /= fit["scale"][j]
     return x @ fit["weights"][1:] + fit["weights"][0]
 
 
@@ -168,14 +193,40 @@ def evaluate(meta, logits):
     return out
 
 
-def main(folder, skip, smooth=False):
-    fits = {}
-    blocks, meta, train_info = examples(read(folder/"2017.rda", "2017"), skip, smooth)
-    for m in MODELS:
-        fits[m] = train(matrix(blocks, m), meta.y.to_numpy(float))
-    print("Training complete", train_info, flush=True)
-    blocks, meta, test_info = examples(read(folder/"2018.rda", "2018"), skip, smooth)
-    logits = {m: forecast(fits[m], matrix(blocks, m)) for m in MODELS}
+def run_year(data, variants, fits=None):
+    """Share histories by skip count and reuse only boundary-independent models."""
+    outputs = {}
+    for skip in dict.fromkeys(skip for skip, _ in variants):
+        features, meta, info = histories(data, skip)
+        gc.collect()
+        common = {}
+        for key in variants:
+            if key[0] != skip:
+                continue
+            blocks = context_blocks(features, meta, key[1])
+            values = {}
+            for m, indices in MODELS.items():
+                if m in common:
+                    values[m] = common[m]
+                    continue
+                if fits is None:
+                    values[m] = train(matrix(blocks, m), meta.y.to_numpy(float))
+                else:
+                    values[m] = forecast(fits[key][0][m], matrix(blocks, m))
+                if max(indices) < len(features):
+                    common[m] = values[m]
+            del blocks
+            gc.collect()
+            if fits is None:
+                outputs[key] = values, info
+                print("Training complete", key, info, flush=True)
+            else:
+                write_report(*key, *fits[key], meta, info, values)
+        del features, meta
+    return outputs
+
+
+def write_report(skip, smooth, fits, train_info, meta, test_info, logits):
     results = evaluate(meta, logits)
     report = dict(smooth=smooth, ignore_first=skip, sha256=DIGESTS, training=train_info, test=test_info,
                   fit=fits, bootstrap_seed=7981, draws=5000, results=results)
@@ -188,11 +239,18 @@ def main(folder, skip, smooth=False):
         print(k, v["rows"], v["users"], v["contrasts"]["both-counts"])
 
 
+def main(folder, skip=1, smooth=False, all_variants=False):
+    variants = [(1, False), (1, True), (2, False)] if all_variants else [(skip, smooth)]
+    fits = run_year(read(folder/"2017.rda", "2017"), variants)
+    run_year(read(folder/"2018.rda", "2018"), variants, fits)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rda-dir", required=True, type=Path)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--all-variants", action="store_true", help="Run all forecasts with one read per cohort")
     group.add_argument("--smooth", action="store_true", help="Replace day indicator by gap/(gap+1 day)")
     group.add_argument("--strict", action="store_true", help="Ignore first two outcomes for each item")
     args = parser.parse_args()
-    main(args.rda_dir, 2 if args.strict else 1, args.smooth)
+    main(args.rda_dir, 2 if args.strict else 1, args.smooth, args.all_variants)

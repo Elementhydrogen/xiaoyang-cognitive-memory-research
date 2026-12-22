@@ -6,13 +6,9 @@ export PYTHONDONTWRITEBYTECODE=1
 MODE="${1:---fast}"
 if [[ "$MODE" == "--forecast" ]]; then
   : "${SLIMSTAMPEN_DATA_DIR:?Set SLIMSTAMPEN_DATA_DIR to the directory containing 2017.rda and 2018.rda}"
-  export OPENBLAS_NUM_THREADS=1
+  export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
   python3 -B "$ROOT/code/experiments/test_cross_year_forecast.py"
-  for variant in base strict smooth; do
-    args=()
-    if [[ "$variant" != base ]]; then args=("--$variant"); fi
-    python3 -B "$ROOT/code/experiments/cross_year_forecast.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR" "${args[@]}"
-  done
+  python3 -B "$ROOT/code/experiments/cross_year_forecast.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR" --all-variants
   exit 0
 fi
 
