@@ -5,9 +5,14 @@ export PYTHONDONTWRITEBYTECODE=1
 
 MODE="${1:---fast}"
 case "$MODE" in
-  --forecast|--history-signal|--error-recovery|--item-recovery|--error-ranking|--live-pair|--pair-fit|--pair-visibility)
+  --forecast|--history-signal|--error-recovery|--item-recovery|--error-ranking|--live-pair|--pair-fit|--pair-visibility|--relative-speed)
   : "${SLIMSTAMPEN_DATA_DIR:?Set SLIMSTAMPEN_DATA_DIR to the directory containing 2017.rda and 2018.rda}"
   export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
+  if [[ "$MODE" == "--relative-speed" ]]; then
+    python3 -B "$ROOT/code/experiments/test_relative_speed.py"
+    python3 -B "$ROOT/code/experiments/relative_speed.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR"
+    exit 0
+  fi
   if [[ "$MODE" == "--pair-visibility" ]]; then
     python3 -B "$ROOT/code/experiments/test_pair_visibility.py"
     python3 -B "$ROOT/code/experiments/pair_visibility.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR"
