@@ -1,5 +1,14 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 用冻结模型给同一学生的两道题排序
+
+- [二选一复核](ERROR_RANKING.md)比较 2018 年同一个人、同题型、相近再测间隔的题对。加入末错时间和连对次数后，跨天每百对多选中 0.90 次后测错误题。改为学生等权则少 0.73 次，区间包含零。
+- 限定两题等待期重叠后，按人等权仍未确认有改善。运行 `SLIMSTAMPEN_DATA_DIR=/path/to/files bash reproduce_all.sh --error-ranking` 可复算，沿用已存的 2017 年参数。
+
+### English
+
+The [within-student ranking check](ERROR_RANKING.md) found that the pooled gain in delayed error detection did not hold up under equal learner weighting. It does not estimate the effect of extra practice.
+
 ## 2026-12-23 · 同题复查末错时间
 
 - [严格同题比较](ITEM_RECOVERY.md)保留 2018 年跨天记录 42/5,508，2017 年 8/6,653。学生差异与时间信号无法分离。收紧间隔箱后，2018 年差值由 −9.52 变为 +7.14 个百分点。
