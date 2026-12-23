@@ -1,5 +1,14 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 未知后测间隔时直接训练二选一
+
+- [成对训练](PAIR_FIT.md)用 2017 年全部时长的题对拟合，2018 年按人等权。加入末错时间和连对次数，每百对改变 6.10 次选择，完整对多命中 −0.04 道下次错误题，区间包含零。
+- 两次出题时间差在 10 分钟内完整对上有增量，收紧至 1 分钟或考虑缺失结果后仍不确定。运行 `SLIMSTAMPEN_DATA_DIR=/path/to/files bash reproduce_all.sh --pair-fit` 复算。
+
+### English
+
+[Pairwise training](PAIR_FIT.md) did not establish additional value for error recency and run length. The apparent benefit of elapsed time between questions was sensitive to missing retests and the pairing window.
+
 ## 2026-12-23 · 不知道再测安排时先配题
 
 - [时间顺序回放](LIVE_PAIR.md)先配成 25,144 对题，20,048 对有完整后测。使用冻结跨天模型，按人等权，每百对换选 13.69 次。完整对每百对少选中 0.17 道下次错误题，区间包含零。

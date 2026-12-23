@@ -2,7 +2,7 @@
 
 # 小样AI研究组 · 阶段性论文与全量可复现工程包
 
-**错误之后** · [距上次错误的时间和连续答对次数](ERROR_RECOVERY.md) · [跨年预测对照](ERROR_FORECAST.md) · [同题复查](ITEM_RECOVERY.md) · [同人二选一](ERROR_RANKING.md) · [先配题再看后测](LIVE_PAIR.md)
+**错误之后** · [距上次错误的时间和连续答对次数](ERROR_RECOVERY.md) · [跨年预测对照](ERROR_FORECAST.md) · [同题复查](ITEM_RECOVERY.md) · [同人二选一](ERROR_RANKING.md) · [先配题再看后测](LIVE_PAIR.md) · [直接训练二选一](PAIR_FIT.md)
 
 **训练历史** · [本次答对后，更早的错误还有用吗？](HISTORY_SIGNAL.md)
 
