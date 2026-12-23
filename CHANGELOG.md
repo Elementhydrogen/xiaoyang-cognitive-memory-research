@@ -1,5 +1,14 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 不知道再测安排时先配题
+
+- [时间顺序回放](LIVE_PAIR.md)先配成 25,144 对题，20,048 对有完整后测。使用冻结跨天模型，按人等权，每百对换选 13.69 次。完整对每百对少选中 0.17 道下次错误题，区间包含零。
+- 新增缺失结果的极端补全范围和不重复使用起点的测试。使用 `SLIMSTAMPEN_DATA_DIR=/path/to/files bash reproduce_all.sh --live-pair` 复算。
+
+### English
+
+[Chronological pairing](LIVE_PAIR.md) used no future retest schedule to form pairs. Neither complete outcomes nor extreme completions of the missing answers established a reliable advantage.
+
 ## 2026-12-23 · 用冻结模型给同一学生的两道题排序
 
 - [二选一复核](ERROR_RANKING.md)比较 2018 年同一个人、同题型、相近再测间隔的题对。加入末错时间和连对次数后，跨天每百对多选中 0.90 次后测错误题。改为学生等权则少 0.73 次，区间包含零。
