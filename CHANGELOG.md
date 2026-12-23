@@ -1,4 +1,12 @@
 # 更新日志 · Changelog
+## 2026-12-23 · 同题用时变化和再测时机
+
+- [真人记录跨年比较](RELATIVE_SPEED.md)覆盖 41,605 个测试起点。本次用时改善了对再测窗口的预测。扣除附近五道题的速度变化后，4,131 条跨天记录的错误预测没有稳定改善。
+- 增加未完成作答的时钟检查、两种分母的手算样例及 `SLIMSTAMPEN_DATA_DIR=/path/to/files bash reproduce_all.sh --relative-speed`。保持原调度。
+
+### English
+
+[Response times within questions](RELATIVE_SPEED.md) helped distinguish retest windows. Adjusting for changes in local response speed did not reliably improve next-error predictions after a day or more.
 
 ## 2026-12-23 · 分开检查后测可见性和有记录的错误
 

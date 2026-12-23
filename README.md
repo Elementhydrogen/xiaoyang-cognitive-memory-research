@@ -6,7 +6,7 @@
 
 **Follow-up** · [Retest availability and observed errors](PAIR_VISIBILITY.md)
 
-**Practice history** · [Do past errors still matter after a correct response?](HISTORY_SIGNAL.md)
+**Practice history** · [Do past errors still matter after a correct response?](HISTORY_SIGNAL.md) · [Within-question response times](RELATIVE_SPEED.md)
 
 **New results** · [Early warning for delayed errors](EARLY_WARNING.md) · [Combined forecasting and measurements](CHANGELOG.md)
 

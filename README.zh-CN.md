@@ -6,7 +6,7 @@
 
 **错题换选** · [多看到了后测，还是多找到了错题](PAIR_VISIBILITY.md)
 
-**训练历史** · [本次答对后，更早的错误还有用吗？](HISTORY_SIGNAL.md)
+**训练历史** · [本次答对后，更早的错误还有用吗？](HISTORY_SIGNAL.md) · [同题答慢能否预警跨天错误](RELATIVE_SPEED.md)
 
 **相关研究** · [提前识别跨天错题](EARLY_WARNING.md) · [合并复算与性能记录](CHANGELOG.md)
 
