@@ -1,6 +1,7 @@
 **English** | [中文](README.zh-CN.md) | [Changelog](CHANGELOG.md)
 
 # Xiaoyang AI Research Group (`小样AI研究组`) — Phase Papers & Reproducibility Package
+[Evidence review and new-cohort validation design · 九组证据与新队列验证（draft）](docs/evidence_and_validation.md)
 
 **After an error** · [Elapsed time and consecutive correct answers](ERROR_RECOVERY.md) · [Cross-year prediction](ERROR_FORECAST.md) · [Same-item comparisons](ITEM_RECOVERY.md) · [Ranking two questions](ERROR_RANKING.md) · [Pairing before the retest](LIVE_PAIR.md) · [Training on paired questions](PAIR_FIT.md)
 
