@@ -11,6 +11,7 @@ case "$MODE" in
   if [[ "$MODE" == "--pair-visibility" ]]; then
     python3 -B "$ROOT/code/experiments/test_pair_visibility.py"
     python3 -B "$ROOT/code/experiments/pair_visibility.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR"
+    python3 -B "$ROOT/code/experiments/pair_sensitivity.py"
     exit 0
   fi
   if [[ "$MODE" == "--pair-fit" ]]; then

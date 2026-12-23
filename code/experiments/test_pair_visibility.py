@@ -5,6 +5,7 @@ import unittest
 import numpy as np
 
 from pair_visibility import summarize
+from pair_sensitivity import sensitivity
 
 
 class VisibilityTest(unittest.TestCase):
@@ -29,6 +30,20 @@ class VisibilityTest(unittest.TestCase):
                     return p*test(y)+(1-p)*test(z)
                 self.assertEqual(r[name]["macro"], 100*(chosen(a)-chosen(b)))
             self.assertEqual(r["complete"]["pairs"], int(np.isfinite(y) and np.isfinite(z)))
+
+    def test_tipping_points_on_both_edges(self):
+        # .25 + 2p - r vanishes first at p=0, r=.25.
+        left = sensitivity(.25, -.75, 2.25, -1.)
+        self.assertEqual(left["minimum_displaced_minus_new"], .25)
+        self.assertEqual(left["grid"][1]["displaced"], .75)
+        self.assertIsNone(left["grid"][2]["displaced"])
+        # 1.25 + p - 2r has the smallest r-p at r=1, p=.75.
+        top = sensitivity(1.25, -.75, 2.25, 1.)
+        self.assertEqual(top["minimum_displaced_minus_new"], .25)
+        self.assertEqual(top["equal_rate_range"], [.25, 1.25])
+        self.assertIsNone(sensitivity(3., 2., 4., 0.)["minimum_displaced_minus_new"])
+        with self.assertRaises(ValueError):
+            sensitivity(1., -1., 3., 1.)
 
     def test_invalid_answer(self):
         with self.assertRaises(ValueError):

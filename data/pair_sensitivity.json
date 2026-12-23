@@ -1,0 +1,200 @@
+{
+  "all": {
+    "macro": {
+      "recorded": 0.3189221484353626,
+      "new_unknown": 1.1368214405372155,
+      "displaced_unknown": 1.0444729237962709,
+      "equal_rate_range": [
+        0.3189221484353626,
+        0.41127066517630717
+      ],
+      "grid": [
+        {
+          "new": 0.0,
+          "displaced": 0.3053426672624496
+        },
+        {
+          "new": 0.25,
+          "displaced": 0.5774467626958889
+        },
+        {
+          "new": 0.5,
+          "displaced": 0.8495508581293282
+        },
+        {
+          "new": 0.75,
+          "displaced": null
+        },
+        {
+          "new": 1.0,
+          "displaced": null
+        }
+      ],
+      "minimum_displaced_minus_new": 0.3053426672624496
+    },
+    "pooled": {
+      "recorded": 0.13919821826280623,
+      "new_unknown": 0.886891504931594,
+      "displaced_unknown": 0.9545020680878141,
+      "equal_rate_range": [
+        0.07158765510658605,
+        0.13919821826280623
+      ],
+      "grid": [
+        {
+          "new": 0.0,
+          "displaced": 0.14583333333333334
+        },
+        {
+          "new": 0.25,
+          "displaced": 0.37812500000000004
+        },
+        {
+          "new": 0.5,
+          "displaced": 0.6104166666666666
+        },
+        {
+          "new": 0.75,
+          "displaced": 0.8427083333333334
+        },
+        {
+          "new": 1.0,
+          "displaced": null
+        }
+      ],
+      "minimum_displaced_minus_new": 0.08071748878923768
+    }
+  },
+  "within_60": {
+    "macro": {
+      "recorded": 0.24572130423644692,
+      "new_unknown": 0.9022021334405398,
+      "displaced_unknown": 0.946885112138303,
+      "equal_rate_range": [
+        0.20103832553868373,
+        0.24572130423644692
+      ],
+      "grid": [
+        {
+          "new": 0.0,
+          "displaced": 0.2595048766597955
+        },
+        {
+          "new": 0.25,
+          "displaced": 0.4977075165247159
+        },
+        {
+          "new": 0.5,
+          "displaced": 0.7359101563896363
+        },
+        {
+          "new": 0.75,
+          "displaced": 0.9741127962545566
+        },
+        {
+          "new": 1.0,
+          "displaced": null
+        }
+      ],
+      "minimum_displaced_minus_new": 0.22283069180076742
+    },
+    "pooled": {
+      "recorded": 0.11992005329780146,
+      "new_unknown": 0.7417277370641795,
+      "displaced_unknown": 0.8838552076393515,
+      "equal_rate_range": [
+        -0.022207417277370634,
+        0.11992005329780146
+      ],
+      "grid": [
+        {
+          "new": 0.0,
+          "displaced": 0.135678391959799
+        },
+        {
+          "new": 0.25,
+          "displaced": 0.3454773869346734
+        },
+        {
+          "new": 0.5,
+          "displaced": 0.5552763819095478
+        },
+        {
+          "new": 0.75,
+          "displaced": 0.7650753768844221
+        },
+        {
+          "new": 1.0,
+          "displaced": 0.9748743718592965
+        }
+      ],
+      "minimum_displaced_minus_new": -0.025125628140703515
+    }
+  },
+  "over_60": {
+    "macro": {
+      "recorded": 0.4906610401612023,
+      "new_unknown": 3.240238844969658,
+      "displaced_unknown": 1.7451581232237032,
+      "equal_rate_range": [
+        0.4906610401612023,
+        1.985741761907157
+      ],
+      "grid": [
+        {
+          "new": 0.0,
+          "displaced": 0.28115563491452567
+        },
+        {
+          "new": 0.25,
+          "displaced": 0.7453311732010222
+        },
+        {
+          "new": 0.5,
+          "displaced": null
+        },
+        {
+          "new": 0.75,
+          "displaced": null
+        },
+        {
+          "new": 1.0,
+          "displaced": null
+        }
+      ],
+      "minimum_displaced_minus_new": 0.28115563491452567
+    },
+    "pooled": {
+      "recorded": 0.304298212248003,
+      "new_unknown": 2.1300874857360212,
+      "displaced_unknown": 1.5595283377710154,
+      "equal_rate_range": [
+        0.304298212248003,
+        0.8748573602130088
+      ],
+      "grid": [
+        {
+          "new": 0.0,
+          "displaced": 0.1951219512195122
+        },
+        {
+          "new": 0.25,
+          "displaced": 0.5365853658536586
+        },
+        {
+          "new": 0.5,
+          "displaced": 0.878048780487805
+        },
+        {
+          "new": 0.75,
+          "displaced": null
+        },
+        {
+          "new": 1.0,
+          "displaced": null
+        }
+      ],
+      "minimum_displaced_minus_new": 0.1951219512195122
+    }
+  }
+}
