@@ -4,9 +4,14 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export PYTHONDONTWRITEBYTECODE=1
 
 MODE="${1:---fast}"
-if [[ "$MODE" == "--forecast" || "$MODE" == "--history-signal" || "$MODE" == "--error-recovery" || "$MODE" == "--item-recovery" || "$MODE" == "--error-ranking" || "$MODE" == "--live-pair" ]]; then
+if [[ "$MODE" == "--forecast" || "$MODE" == "--history-signal" || "$MODE" == "--error-recovery" || "$MODE" == "--item-recovery" || "$MODE" == "--error-ranking" || "$MODE" == "--live-pair" || "$MODE" == "--pair-fit" ]]; then
   : "${SLIMSTAMPEN_DATA_DIR:?Set SLIMSTAMPEN_DATA_DIR to the directory containing 2017.rda and 2018.rda}"
   export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1
+  if [[ "$MODE" == "--pair-fit" ]]; then
+    python3 -B "$ROOT/code/experiments/test_pair_fit.py"
+    python3 -B "$ROOT/code/experiments/pair_fit.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR"
+    exit 0
+  fi
   if [[ "$MODE" == "--live-pair" ]]; then
     python3 -B "$ROOT/code/experiments/test_live_pair.py"
     python3 -B "$ROOT/code/experiments/live_pair.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR"

@@ -79,6 +79,15 @@ def aggregate(user, values, uncertainty=False):
 
 
 def evaluate(a, pairs, logits):
+    margins = {k: v.loc[pairs[:, 0]].to_numpy()-v.loc[pairs[:, 1]].to_numpy()
+               for k, v in logits.items()}
+    return evaluate_margins(a, pairs, margins, PAIRS)
+
+
+def evaluate_margins(a, pairs, margins, comparisons):
+    """Positive margins select the earlier question. Ties split the slot."""
+    if not all(v.shape == (len(pairs),) and np.isfinite(v).all() for v in margins.values()):
+        raise ValueError("Invalid margins")
     first, second = (a.loc[ix] for ix in pairs.T)
     user = first.User.to_numpy()
     if (len(np.unique(pairs)) != pairs.size or not np.array_equal(user, second.User.to_numpy())
@@ -89,10 +98,9 @@ def evaluate(a, pairs, logits):
     windows = {"complete": valid}
     for key in ("hour", "day"):
         windows[key] = first[key].to_numpy() & second[key].to_numpy()
-    scores = {k: .5+.5*np.sign(v.loc[pairs[:, 0]].to_numpy()-v.loc[pairs[:, 1]].to_numpy())
-              for k, v in logits.items()}
+    scores = {k: .5+.5*np.sign(v) for k, v in margins.items()}
     contrasts = {}
-    for left, ref in PAIRS:
+    for left, ref in comparisons:
         q = scores[left]-scores[ref]
         lo, hi = bounds(q, y, z)
         diff = q*(y-z)
