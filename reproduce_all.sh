@@ -10,6 +10,7 @@ if [[ "$MODE" == "--forecast" || "$MODE" == "--history-signal" || "$MODE" == "--
   if [[ "$MODE" == "--pair-fit" ]]; then
     python3 -B "$ROOT/code/experiments/test_pair_fit.py"
     python3 -B "$ROOT/code/experiments/pair_fit.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR"
+    python3 -B "$ROOT/code/experiments/pair_turnover.py" --rda-dir "$SLIMSTAMPEN_DATA_DIR"
     exit 0
   fi
   if [[ "$MODE" == "--live-pair" ]]; then

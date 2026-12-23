@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from live_pair import evaluate_margins
+from pair_turnover import contributions, decompose
 from pair_fit import differences, training_labels
 
 
@@ -35,6 +36,20 @@ class PairTests(unittest.TestCase):
         self.assertAlmostEqual(d["complete"]["macro"], 200/3)
         self.assertEqual(d["low"]["macro"], 50.)
         self.assertEqual(d["high"]["macro"], 75.)
+
+    def test_turnover_uses_original_denominators(self):
+        scores = {"wait_both": np.array([1., -1., 1., 1.]),
+                  "pair_both": np.array([-1., 1., -1., -1.])}
+        u, rows = contributions(self.a, self.pairs, scores)
+        self.assertEqual(len(rows), 3)
+        self.assertAlmostEqual(rows[1, 3][0], 100/3)
+        wide = (u, {(1, 2): (3., False), (3, 4): (5., True), (5, 6): (4., False)})
+        narrow = (u, {(1, 2): (7., False), (4, 6): (2., False)})
+        out = decompose(wide, narrow)
+        self.assertEqual(out["parts"]["shared"]["contribution"], -4.)
+        self.assertEqual(out["parts"]["removed_long"]["contribution"], 5.)
+        self.assertEqual(out["parts"]["added"]["contribution"], -2.)
+        self.assertEqual(out["difference"], 3.)
 
     def test_invalid_score_is_not_a_tie(self):
         with self.assertRaises(ValueError):

@@ -1,0 +1,24 @@
+{
+  "common_users": 115,
+  "wide_users": 115,
+  "narrow_users": 115,
+  "parts": {
+    "shared": {
+      "pairs": 13971,
+      "contribution": -0.016709004774204266
+    },
+    "removed_short": {
+      "pairs": 3948,
+      "contribution": -0.0036534475090994594
+    },
+    "removed_long": {
+      "pairs": 2129,
+      "contribution": 0.19518118590728573
+    },
+    "added": {
+      "pairs": 4843,
+      "contribution": 0.04923505354969575
+    }
+  },
+  "difference": 0.22405378717367774
+}
