@@ -4,6 +4,8 @@
 
 **After an error** · [Elapsed time and consecutive correct answers](ERROR_RECOVERY.md) · [Cross-year prediction](ERROR_FORECAST.md) · [Same-item comparisons](ITEM_RECOVERY.md) · [Ranking two questions](ERROR_RANKING.md) · [Pairing before the retest](LIVE_PAIR.md) · [Training on paired questions](PAIR_FIT.md)
 
+**Follow-up** · [Retest availability and observed errors](PAIR_VISIBILITY.md)
+
 **Practice history** · [Do past errors still matter after a correct response?](HISTORY_SIGNAL.md)
 
 **New results** · [Early warning for delayed errors](EARLY_WARNING.md) · [Combined forecasting and measurements](CHANGELOG.md)

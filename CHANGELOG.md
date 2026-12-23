@@ -1,5 +1,14 @@
 # 更新日志 · Changelog
 
+## 2026-12-23 · 分开检查后测可见性和有记录的错误
+
+- [固定题对](PAIR_VISIBILITY.md)回放 25,144 对题。计入两题出题时间差，按学生等权每百对多选中 0.32 道有记录的错题，有效后测总数变化不确定。补全未知结果后，命中差范围仍包含零。
+- 使用 `SLIMSTAMPEN_DATA_DIR=/path/to/files bash reproduce_all.sh --pair-visibility` 复算。新增两种分母手算样例和三种后测状态穷举。
+
+### English
+
+The [fixed-pair check](PAIR_VISIBILITY.md) separated recorded errors from retest availability. Missing outcomes still allow the overall result to change sign.
+
 ## 2026-12-23 · 未知后测间隔时直接训练二选一
 
 - [成对训练](PAIR_FIT.md)用 2017 年全部时长的题对拟合，2018 年按人等权。加入末错时间和连对次数，每百对改变 6.10 次选择，完整对多命中 −0.04 道下次错误题，区间包含零。

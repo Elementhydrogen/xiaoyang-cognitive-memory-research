@@ -4,6 +4,8 @@
 
 **错误之后** · [距上次错误的时间和连续答对次数](ERROR_RECOVERY.md) · [跨年预测对照](ERROR_FORECAST.md) · [同题复查](ITEM_RECOVERY.md) · [同人二选一](ERROR_RANKING.md) · [先配题再看后测](LIVE_PAIR.md) · [直接训练二选一](PAIR_FIT.md)
 
+**错题换选** · [多看到了后测，还是多找到了错题](PAIR_VISIBILITY.md)
+
 **训练历史** · [本次答对后，更早的错误还有用吗？](HISTORY_SIGNAL.md)
 
 **相关研究** · [提前识别跨天错题](EARLY_WARNING.md) · [合并复算与性能记录](CHANGELOG.md)
